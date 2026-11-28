@@ -22801,9 +22801,9 @@ class SetupSmartBlockLayer : FLAlertLayer, SelectArtDelegate {
 
 [[link(android)]]
 class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
-    virtual ~SetupSmartTemplateLayer() = win 0x5ebf40, ios 0x78c90;
+    virtual ~SetupSmartTemplateLayer() = win 0x5ebf40, imac 0x4e2020, m1 0x4411e4, ios 0x78c90;
 
-    static SetupSmartTemplateLayer* create(GJSmartTemplate* smartTemplate) = win 0x5ee410;
+    static SetupSmartTemplateLayer* create(GJSmartTemplate* smartTemplate) = win 0x5ee410, imac 0x4e2310, m1 0x4413dc, ios 0x78cc8;
 
     virtual void keyBackClicked() = win 0x5ef740, imac 0x4e3530, m1 0x44252c, ios 0x79b18;
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x5ef160, imac 0x4e3230, m1 0x4421d0, ios 0x79838;
@@ -22811,10 +22811,10 @@ class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
     virtual void textInputClosed(CCTextInputNode* node) = win 0x5ef240, imac 0x4e3310, m1 0x4422b4, ios 0x7989c;
     virtual void textChanged(CCTextInputNode* node) = win 0x164f00, imac 0x4e3510, m1 0x44250c, ios 0x79af8;
 
-    bool init(GJSmartTemplate* smartTemplate) = win 0x5ee530, imac 0x4e2520, m1 0x441558;
-    void onBack(cocos2d::CCObject* sender) = win 0x5ef640, imac 0x4e2e00, m1 0x441e30;
-    void onClick(cocos2d::CCObject* sender) = win 0x5eef90, imac 0x4e2e30, m1 0x441e58;
-    void onClose(cocos2d::CCObject* sender) = win 0x5ef670, imac 0x4e3160, m1 0x442100;
+    bool init(GJSmartTemplate* smartTemplate) = win 0x5ee530, imac 0x4e2520, m1 0x441558, ios 0x78d94;
+    void onBack(cocos2d::CCObject* sender) = win 0x5ef640, imac 0x4e2e00, m1 0x441e30, ios 0x79570;
+    void onClick(cocos2d::CCObject* sender) = win 0x5eef90, imac 0x4e2e30, m1 0x441e58, ios 0x79598;
+    void onClose(cocos2d::CCObject* sender) = win 0x5ef670, imac 0x4e3160, m1 0x442100, ios 0x79768;
 
     GJSmartTemplate* m_smartTemplate;
     CCTextInputNode* m_nameInput;
