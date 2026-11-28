@@ -5229,13 +5229,14 @@ class EditorSoundsLayer : TabbedPopupLayer {
 [[link(android)]]
 class EditorSoundsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
     virtual ~EditorSoundsSettingsPopup() = win 0x5a3f0;
+    EditorSoundsSettingsPopup() = win inline;
 
-    static EditorSoundsSettingsPopup* create(EditorSoundsLayer*);
+    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x8ffde0, m1 0x7e7314, ios 0x4d9208;
     virtual void FLAlert_Clicked(FLAlertLayer*, bool) = win 0x3d5130, imac 0x8ffd10, m1 0x7e7238, ios 0x4d9194;
 
-    bool init(EditorSoundsLayer*) = win 0x3d4970;
+    bool init(EditorSoundsLayer* layer) = win 0x3d4970;
     void onClearAll(cocos2d::CCObject* sender) = win 0x3d4ff0;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void onDownloadAll(cocos2d::CCObject* sender) = win 0x3d4dc0;
