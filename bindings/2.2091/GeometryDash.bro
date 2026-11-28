@@ -4404,7 +4404,7 @@ class DownloadMessageDelegate {
 }
 
 [[link(android)]]
-class DpadMenu : cocos2d::CCMenu {
+class DpadMenu : win cocos2d::CCMenu, mac cocos2d::CCMenu, android CCMenuExtra, ios CCMenuExtra {
     DpadMenu() = inline;
 
     static DpadMenu* create(cocos2d::CCPoint point, cocos2d::CCSize size, cocos2d::CCSize gap) = win inline, android64 inline, imac 0x63ade0, m1 0x5774a0, ios 0x1868f8;
