@@ -1724,11 +1724,12 @@ class CCLightStrip : cocos2d::CCNode {
 
 [[link(android), missing(win, mac)]]
 class CCMenuExtra : cocos2d::CCMenu {
+    CCMenuExtra() = inline;
 	virtual ~CCMenuExtra();
 
 	static CCMenuExtra* create();
 
-	virtual void onExit();
+	virtual void onExit() = ios 0x2affc0;
 	virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
 	virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
 	virtual void ccTouchEnded(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = ios 0x2afe9c;
@@ -1738,7 +1739,7 @@ class CCMenuExtra : cocos2d::CCMenu {
 	void enableRepeatPress() = ios 0x2afe18;
 	void enableRepeatPress(float delay, float interval);
 	void fireSelectedItem();
-	void repeatSelectionChanged();
+	void repeatSelectionChanged() = ios 0x2afe28;
 	void repeatTick(float dt) = ios 0x2afff4;
 	void stopRepeat();
 
