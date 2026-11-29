@@ -10945,7 +10945,7 @@ class GJCommentListLayer : cocos2d::CCLayerColor {
 
 [[link(android)]]
 class GJCompactUserCell : TableViewCell {
-    GJCompactUserCell(char const*, float, float) = imac 0x23f370, m1 0x1ea5dc;
+    GJCompactUserCell(char const* identifier, float width, float height) = imac 0x23f370, m1 0x1ea5dc, inline;
     virtual ~GJCompactUserCell() = win 0x157bc0, imac 0x23f150, m1 0x1ea464, ios 0x1391b0;
 
     virtual bool init() = win 0x400c0, imac 0x23f3e0, m1 0x1ea620, ios 0x1391e8;
