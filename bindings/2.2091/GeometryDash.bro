@@ -6288,7 +6288,7 @@ class EndPortalObject : GameObject {
 
     cocos2d::CCPoint getSpawnPos() = win 0x209330, imac 0x386200, m1 0x3110c0, ios 0x47f484;
     void triggerObject(GJBaseGameLayer* layer) = win inline, imac 0x386180, m1 0x311050, ios 0x47f414;
-    void updateColors(cocos2d::ccColor3B color) = win inline, imac 0x3860c0, m1 0x310f84, ios 0x2630c;
+    void updateColors(cocos2d::ccColor3B color) = win inline, imac 0x3860c0, m1 0x310f84, ios 0x47f348;
     void updateEndPos(bool updateParticle) = win 0x2095a0, imac 0x3863f0, m1 0x311280, ios 0x47f644;
 
     cocos2d::CCSprite* m_gradientBar;
