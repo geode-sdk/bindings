@@ -24466,9 +24466,9 @@ class SongUsageDelegate {
 
 [[link(android)]]
 class SongUsagePopup : FLAlertLayer, SongUsageDelegate {
-    virtual ~SongUsagePopup() = win 0x101c00, ios 0x52a020;
+    virtual ~SongUsagePopup() = win 0x101c00, imac 0x9753b0, m1 0x84ff94, ios 0x52a020;
 
-    static SongUsagePopup* create(int, std::string const&, std::string const&) = win 0x101d30;
+    static SongUsagePopup* create(int, std::string const&, std::string const&) = win 0x101d30, imac 0x9756a0, m1 0x850190, ios 0x52a058;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x977400, m1 0x851cac, ios 0x52b494;
     virtual void songUsageFinished(int, std::string) = win 0x102570, imac 0x975d70, m1 0x850824, ios 0x52a670;
@@ -24476,7 +24476,7 @@ class SongUsagePopup : FLAlertLayer, SongUsageDelegate {
 
     void buildStatRow(std::string const*, std::string const*, int, float) = win 0x1033d0;
     TodoReturn buildUsageGrid(std::vector<SongUsageEntry> const&) = win 0x103030;
-    bool init(int, std::string const&, std::string const&) = win 0x101e80;
+    bool init(int, std::string const&, std::string const&) = win 0x101e80, imac 0x975720, m1 0x85022c, ios 0x52a0e4;
     void layoutPopup(float) = win 0x102320;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void showStatus(char const*) = win 0x103740;
