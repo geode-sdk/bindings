@@ -10927,7 +10927,8 @@ class GJComment : cocos2d::CCNode {
     bool m_canDelete;
     int m_commentType;
     bool m_isSelected;
-    int m_unk1d4;
+    [[renamed_from(m_unk1d4)]]
+    int m_uploadDateUnix;
     GJUserScore* m_userScore;
 }
 
