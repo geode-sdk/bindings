@@ -5232,7 +5232,7 @@ class EditorSoundsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
     virtual ~EditorSoundsSettingsPopup() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
     EditorSoundsSettingsPopup() = win inline;
 
-    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline = imac 0x8ff3e0, m1 0x7e69f0, ios 0x4d8ad0;
+    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline, imac 0x8ff3e0, m1 0x7e69f0, ios 0x4d8ad0;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x8ffde0, m1 0x7e7314, ios 0x4d9208;
     virtual void FLAlert_Clicked(FLAlertLayer*, bool) = win 0x3d5130, imac 0x8ffd10, m1 0x7e7238, ios 0x4d9194;
