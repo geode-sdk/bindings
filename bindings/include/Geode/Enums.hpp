@@ -1215,7 +1215,27 @@ enum class GameObjectClassType {
 
 // 2.209 Additions
 
-enum class EditorCommand {};
+enum class EditorCommand {
+    Regroup = 1,
+    BuildHelper = 2,
+    CreateLoop = 3,
+    AlignX = 4,
+    AlignY = 5,
+    DistributeX = 6,
+    DistributeY = 7,
+    SelectAll = 8,
+    SelectAllLeft = 9,
+    SelectAllRight = 10,
+    NewGroupX = 11,
+    NewGroupY = 12,
+    CopyWithColor = 13,
+    PasteWithColor = 14,
+    CreateExtras = 15,
+    UnlockLayers = 16,
+    ResetUnused = 17,
+    UncheckPortals = 18,
+    CreateGradient = 19,
+};
 enum class EditorSoundBrowseMode {};
 enum class EditorSoundInfoKind {};
 enum class AdminDeleteScope {};
