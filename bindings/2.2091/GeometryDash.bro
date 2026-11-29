@@ -6288,7 +6288,7 @@ class EndPortalObject : GameObject {
 
     cocos2d::CCPoint getSpawnPos() = win 0x209330, imac 0x386200, m1 0x3110c0, ios 0x47f484;
     void triggerObject(GJBaseGameLayer* layer) = win inline, imac 0x386180, m1 0x311050, ios 0x47f414;
-    void updateColors(cocos2d::ccColor3B color) = win inline, imac 0x3860c0, m1 0x310f84;
+    void updateColors(cocos2d::ccColor3B color) = win inline, imac 0x3860c0, m1 0x310f84, ios 0x2630c;
     void updateEndPos(bool updateParticle) = win 0x2095a0, imac 0x3863f0, m1 0x311280, ios 0x47f644;
 
     cocos2d::CCSprite* m_gradientBar;
@@ -9325,7 +9325,7 @@ class GameStatsManager : cocos2d::CCNode {
     bool isDailyRecall(int) = win 0x2e7080, imac 0x36fd0, m1 0x30cac, ios 0x3d0b78;
     bool isGauntletChestUnlocked(int id) = win inline, imac 0x3d280, m1 0x36d9c;
     bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc;
-    bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494;
+    bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494, ios 0x3d4738;
     bool isItemUnlocked(UnlockType type, int id) = win 0x2e9470, imac 0x30ff0, m1 0x2aaa8, ios 0x3cdb40;
     bool isPathChestUnlocked(int path) = win inline, imac 0x3e870, m1 0x384bc;
     bool isPathUnlocked(StatKey key) = win inline, imac 0x30fd0, m1 0x2aa80, ios inline;
