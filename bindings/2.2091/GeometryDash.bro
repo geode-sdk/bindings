@@ -2945,7 +2945,7 @@ class CommentCell : TableViewCell, LikeItemDelegate, FLAlertLayerProtocol {
 
 [[link(android)]]
 class CommentOptionsPopup : SetupTriggerPopup {
-    virtual ~CommentOptionsPopup() = win 0xbe650, ios 0x522220;
+    virtual ~CommentOptionsPopup() = win 0xbe650, imac 0x967740, m1 0x844854, ios 0x522220;
 
     static CommentOptionsPopup* create(GJComment*, bool) = imac 0x967a70, m1 0x844a64, ios 0x522258;
 
@@ -5230,13 +5230,14 @@ class EditorSoundsLayer : TabbedPopupLayer {
 [[link(android)]]
 class EditorSoundsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
     virtual ~EditorSoundsSettingsPopup() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
+    EditorSoundsSettingsPopup() = win inline;
 
-    static EditorSoundsSettingsPopup* create(EditorSoundsLayer*) = imac 0x8ff3e0, m1 0x7e69f0, ios 0x4d8ad0;
+    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline = imac 0x8ff3e0, m1 0x7e69f0, ios 0x4d8ad0;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x8ffde0, m1 0x7e7314, ios 0x4d9208;
     virtual void FLAlert_Clicked(FLAlertLayer*, bool) = win 0x3d5130, imac 0x8ffd10, m1 0x7e7238, ios 0x4d9194;
 
-    bool init(EditorSoundsLayer*) = win 0x3d4970, imac 0x8ff5f0, m1 0x7e6b78, ios 0x4d8ba4;
+    bool init(EditorSoundsLayer* layer) = win 0x3d4970, imac 0x8ff5f0, m1 0x7e6b78, ios 0x4d8ba4;
     void onClearAll(cocos2d::CCObject* sender) = win 0x3d4ff0;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void onDownloadAll(cocos2d::CCObject* sender) = win 0x3d4dc0;
@@ -14090,11 +14091,11 @@ class HardStreak : cocos2d::CCDrawNode {
     virtual bool init() = win 0x3bfa70, imac 0x64080, m1 0x5d0a8, ios 0x65fa0;
 
     void addPoint(cocos2d::CCPoint point) = win 0x3c0710, imac 0x64dd0, m1 0x5dbbc, ios 0x66810;
-    void appendQuad(cocos2d::CCPoint const* vertices, cocos2d::ccColor4F const& color) = win 0x3c0560;
+    void appendQuad(cocos2d::CCPoint const* vertices, cocos2d::ccColor4F const& color) = win 0x3c0560, ios 0x669dc, m1 0x5dc68, imac 0x64e90;
     void clearAboveXPos(float x) = win inline, imac 0x651b0, m1 0x5df34, ios 0x66c64;
     void clearBehindXPos(float x) = win inline, imac 0x65110, m1 0x5de9c, ios 0x66bcc;
     HardStreak* createDuplicate() = win inline, imac 0x65360, m1 0x5e118;
-    TodoReturn ensureQuadCapacity(unsigned int);
+    void ensureQuadCapacity(unsigned int capacity) = ios 0x66acc;
     void firstSetup() = win inline, ios 0x65fe0;
     double normalizeAngle(double angle) = win inline, imac 0x65330, m1 0x5e0e4, ios inline;
     cocos2d::CCPoint quadCornerOffset(cocos2d::CCPoint start, cocos2d::CCPoint end, float width) = win inline, imac 0x65250, m1 0x5dfcc;
@@ -14327,7 +14328,7 @@ class InfoLayer : FLAlertLayer, LevelCommentDelegate, CommentUploadDelegate, FLA
     bool canToggleModRoom() = win 0x3d2b70, imac 0x8940a0, m1 0x787ccc, ios 0x3f0194;
     void clearBulkSelection() = win 0x3d3870;
     void confirmBulkDelete(std::string const&, std::vector<int> const&) = win 0x3d3e60;
-    void confirmReport(cocos2d::CCObject* sender) = win 0x3d04a0, imac 0x893f60, m1 0x787bc8;
+    void confirmReport(cocos2d::CCObject* sender) = win 0x3d04a0, imac 0x893f60, m1 0x787bc8, ios 0x3f00a8;
     int getAccountID() = win inline, imac 0x895900, m1 0x789364, ios inline;
     int getID() = win 0x3cff60, imac 0x8945e0, m1 0x7881d4, ios inline;
     int getRealID() = win inline, imac 0x8958a0, m1 0x789314, ios inline;
@@ -14335,31 +14336,31 @@ class InfoLayer : FLAlertLayer, LevelCommentDelegate, CommentUploadDelegate, FLA
     bool init(GJGameLevel*, GJUserScore*, GJLevelList*, GJEditorSoundConfig*) = win 0x3cdd50, imac 0x891550, m1 0x785518, ios 0x3ede98;
     bool isCorrect(char const* key) = win 0x3d1420;
     void loadPage(int page, bool noSetup) = win 0x3d1560, imac 0x894640, m1 0x788228, ios 0x3f05b0;
-    void onBulkDelete(cocos2d::CCObject* sender) = win 0x3d3bd0;
-    void onBulkSelectAll(cocos2d::CCObject* sender) = win 0x3d3970;
-    void onClose(cocos2d::CCObject* sender) = win 0x3d1380;
-    void onComment(cocos2d::CCObject* sender) = win 0x3d0780, imac 0x893a60, m1 0x7876cc;
-    void onCommentCellToggled(cocos2d::CCObject* sender) = win 0x3d2f80;
-    void onCopyLevelID(cocos2d::CCObject* sender) = win 0x3d0520, imac 0x895950, m1 0x7893a4;
-    void onGetComments(cocos2d::CCObject* sender) = win 0x3d0cf0;
+    void onBulkDelete(cocos2d::CCObject* sender) = win 0x3d3bd0, imac 0x897ba0, m1 0x78b434, ios 0x3f24c0;
+    void onBulkSelectAll(cocos2d::CCObject* sender) = win 0x3d3970, imac 0x8977c0, m1 0x78b074, ios 0x3f236c;
+    void onClose(cocos2d::CCObject* sender) = win 0x3d1380, imac 0x893fd0, m1 0x787c34, ios 0x3f00fc;
+    void onComment(cocos2d::CCObject* sender) = win 0x3d0780, imac 0x893a60, m1 0x7876cc, ios 0x3efd70;
+    void onCommentCellToggled(cocos2d::CCObject* sender) = win 0x3d2f80, imac 0x8970c0, m1 0x78aa78, ios 0x3f20ac;
+    void onCopyLevelID(cocos2d::CCObject* sender) = win 0x3d0520, imac 0x895950, m1 0x7893a4, ios 0x3f13c4;
+    void onGetComments(cocos2d::CCObject* sender) = win 0x3d0cf0, imac 0x8945d0, m1 0x7881c8, ios 0x3f0550;
     void onLevelInfo(cocos2d::CCObject* sender) = win 0x3d0d00, imac 0x894ef0, m1 0x7889a8, ios 0x3f0b5c;
     void onMore(cocos2d::CCObject* sender) = win 0x3d0650, imac 0x893680, m1 0x787318, ios 0x3efa44;
-    void onNextPage(cocos2d::CCObject* sender) = win 0x3d2320, imac 0x894080, m1 0x787cbc;
-    void onOriginal(cocos2d::CCObject* sender) = win 0x3d06c0, imac 0x893910, m1 0x787598;
-    void onPrevPage(cocos2d::CCObject* sender) = win 0x3d2330, imac 0x894060, m1 0x787cac;
-    void onRefreshComments(cocos2d::CCObject* sender) = win 0x3d0330, imac 0x895480, m1 0x788f08;
+    void onNextPage(cocos2d::CCObject* sender) = win 0x3d2320, imac 0x894080, m1 0x787cbc, ios 0x3f0184;
+    void onOriginal(cocos2d::CCObject* sender) = win 0x3d06c0, imac 0x893910, m1 0x787598, ios 0x3efcb0;
+    void onPrevPage(cocos2d::CCObject* sender) = win 0x3d2330, imac 0x894060, m1 0x787cac, ios 0x3f0174;
+    void onRefreshComments(cocos2d::CCObject* sender) = win 0x3d0330, imac 0x895480, m1 0x788f08, ios 0x3f0ff0;
     void onSimilar(cocos2d::CCObject* sender) = win inline, imac 0x895bd0, m1 0x789638, ios inline;
     bool parentalCommentsDisabled() = win 0x3cfe30, imac 0x893520, m1 0x7871c0, ios 0x3ef8f8;
     void refreshBulkUI() = win 0x3d36e0, imac 0x895fa0, m1 0x7899a0, ios 0x3f15f0;
     TodoReturn refreshUserTitle() = win 0x3d2c40;
     void reloadWindow() = win 0x3d2740;
-    void setupBulkUI() = win 0x3d33b0, m1 0x788ff4, imac 0x895580;
+    void setupBulkUI() = win 0x3d33b0, m1 0x788ff4, imac 0x895580, ios 0x3f10b4;
     void setupCommentsBrowser(cocos2d::CCArray* comments) = win 0x3d1af0, imac 0x894ad0, m1 0x788630, ios 0x3f0894;
-    void setupLevelInfo() = win 0x3d0110, imac 0x8936f0, m1 0x787388;
-    void toggleCommentMode(cocos2d::CCObject* sender) = win 0x3d29b0, imac 0x8941e0, m1 0x787e18;
-    void toggleExtendedMode(cocos2d::CCObject* sender) = win 0x3d2550, imac 0x8942c0, m1 0x787ef8;
-    TodoReturn toggleModRoom(cocos2d::CCObject*) = win 0x3d2d30;
-    void toggleSmallCommentMode(cocos2d::CCObject* sender) = win 0x3d25b0, imac 0x8942f0, m1 0x787f28;
+    void setupLevelInfo() = win 0x3d0110, imac 0x8936f0, m1 0x787388, ios 0x3efaa4;
+    void toggleCommentMode(cocos2d::CCObject* sender) = win 0x3d29b0, imac 0x8941e0, m1 0x787e18, ios 0x3f02d8;
+    void toggleExtendedMode(cocos2d::CCObject* sender) = win 0x3d2550, imac 0x8942c0, m1 0x787ef8, ios 0x3f0334;
+    TodoReturn toggleModRoom(cocos2d::CCObject*) = win 0x3d2d30, imac 0x894470, m1 0x788080, ios 0x3f0408;
+    void toggleSmallCommentMode(cocos2d::CCObject* sender) = win 0x3d25b0, imac 0x8942f0, m1 0x787f28, ios 0x3f0364;
     void updateCommentModeButtons() = win 0x3d2a70, imac 0x894520, m1 0x788124;
     void updateLevelsLabel() = win inline, imac 0x8967d0, m1 0x78a294;
 
@@ -22801,9 +22802,9 @@ class SetupSmartBlockLayer : FLAlertLayer, SelectArtDelegate {
 
 [[link(android)]]
 class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
-    virtual ~SetupSmartTemplateLayer() = win 0x5ebf40, ios 0x78c90;
+    virtual ~SetupSmartTemplateLayer() = win 0x5ebf40, imac 0x4e2020, m1 0x4411e4, ios 0x78c90;
 
-    static SetupSmartTemplateLayer* create(GJSmartTemplate* smartTemplate) = win 0x5ee410;
+    static SetupSmartTemplateLayer* create(GJSmartTemplate* smartTemplate) = win 0x5ee410, imac 0x4e2310, m1 0x4413dc, ios 0x78cc8;
 
     virtual void keyBackClicked() = win 0x5ef740, imac 0x4e3530, m1 0x44252c, ios 0x79b18;
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x5ef160, imac 0x4e3230, m1 0x4421d0, ios 0x79838;
@@ -22811,10 +22812,10 @@ class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
     virtual void textInputClosed(CCTextInputNode* node) = win 0x5ef240, imac 0x4e3310, m1 0x4422b4, ios 0x7989c;
     virtual void textChanged(CCTextInputNode* node) = win 0x164f00, imac 0x4e3510, m1 0x44250c, ios 0x79af8;
 
-    bool init(GJSmartTemplate* smartTemplate) = win 0x5ee530, imac 0x4e2520, m1 0x441558;
-    void onBack(cocos2d::CCObject* sender) = win 0x5ef640, imac 0x4e2e00, m1 0x441e30;
-    void onClick(cocos2d::CCObject* sender) = win 0x5eef90, imac 0x4e2e30, m1 0x441e58;
-    void onClose(cocos2d::CCObject* sender) = win 0x5ef670, imac 0x4e3160, m1 0x442100;
+    bool init(GJSmartTemplate* smartTemplate) = win 0x5ee530, imac 0x4e2520, m1 0x441558, ios 0x78d94;
+    void onBack(cocos2d::CCObject* sender) = win 0x5ef640, imac 0x4e2e00, m1 0x441e30, ios 0x79570;
+    void onClick(cocos2d::CCObject* sender) = win 0x5eef90, imac 0x4e2e30, m1 0x441e58, ios 0x79598;
+    void onClose(cocos2d::CCObject* sender) = win 0x5ef670, imac 0x4e3160, m1 0x442100, ios 0x79768;
 
     GJSmartTemplate* m_smartTemplate;
     CCTextInputNode* m_nameInput;
@@ -24466,9 +24467,9 @@ class SongUsageDelegate {
 
 [[link(android)]]
 class SongUsagePopup : FLAlertLayer, SongUsageDelegate {
-    virtual ~SongUsagePopup() = win 0x101c00, ios 0x52a020;
+    virtual ~SongUsagePopup() = win 0x101c00, imac 0x9753b0, m1 0x84ff94, ios 0x52a020;
 
-    static SongUsagePopup* create(int, std::string const&, std::string const&) = win 0x101d30;
+    static SongUsagePopup* create(int, std::string const&, std::string const&) = win 0x101d30, imac 0x9756a0, m1 0x850190, ios 0x52a058;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x977400, m1 0x851cac, ios 0x52b494;
     virtual void songUsageFinished(int, std::string) = win 0x102570, imac 0x975d70, m1 0x850824, ios 0x52a670;
@@ -24476,7 +24477,7 @@ class SongUsagePopup : FLAlertLayer, SongUsageDelegate {
 
     void buildStatRow(std::string const*, std::string const*, int, float) = win 0x1033d0;
     TodoReturn buildUsageGrid(std::vector<SongUsageEntry> const&) = win 0x103030;
-    bool init(int, std::string const&, std::string const&) = win 0x101e80;
+    bool init(int, std::string const&, std::string const&) = win 0x101e80, imac 0x975720, m1 0x85022c, ios 0x52a0e4;
     void layoutPopup(float) = win 0x102320;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void showStatus(char const*) = win 0x103740;
