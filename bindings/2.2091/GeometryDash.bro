@@ -7609,7 +7609,7 @@ class GameLevelManager : cocos2d::CCNode {
     GJGameLevel* getSavedGauntletLevel(int id) = win 0x2208c0, imac 0x5490b0, m1 0x49f1b8, ios 0xacea0;
     GJGameLevel* getSavedLevel(GJGameLevel* level) = win inline, imac 0x542e90, m1 0x4997ec, ios 0xa92cc;
     GJGameLevel* getSavedLevel(int id) = win 0x220700, imac 0x5491b0, m1 0x49f2cc, ios 0xacf24;
-    GJLevelList* getSavedLevelList(int listID) = win inline, imac 0x55b550, m1 0x4af934;
+    GJLevelList* getSavedLevelList(int listID) = win inline, imac 0x55b550, m1 0x4af934, ios 0xb7968;
     cocos2d::CCArray* getSavedLevelLists(int folder) = win 0x21f120, imac 0x5468e0, m1 0x49cdec;
     cocos2d::CCArray* getSavedLevels(bool favorite, int folder) = win 0x21ef40, imac 0x5466f0, m1 0x49cc18, ios 0xab770;
     GJMapPack* getSavedMapPack(int id) = win inline, imac 0x559a60, m1 0x4adfd8;
@@ -7880,7 +7880,7 @@ class GameLevelManager : cocos2d::CCNode {
     void updateLevelOrders() = win 0x21f1d0, imac 0x546a30, m1 0x49cf2c;
     bool updateLevelRankAdmin(int id, int rank) = win inline;
     void updateLevelRewards(GJGameLevel* level) = win 0x21dde0, imac 0x540930, m1 0x49776c;
-    void updateSavedLevelList(GJLevelList* list) = win 0x230a70, imac 0x55b430, m1 0x4af840;
+    void updateSavedLevelList(GJLevelList* list) = win 0x230a70, imac 0x55b430, m1 0x4af840, ios 0xb7884;
     bool updateThread(int, int, std::string const&) = win 0x2527b0, imac 0x5780e0, m1 0x4ca540;
     void updateUsernames() = win inline, imac 0x54e4e0, m1 0x4a40d4;
     void updateUserScore() = win 0x236270, imac 0x5634a0, m1 0x4b6e44, ios 0xbbf84;
@@ -15726,7 +15726,7 @@ class LevelListCell : TableViewCell {
     virtual void draw() = win 0x1487a0, imac 0x243340, m1 0x1edca0, ios 0x13b868;
 
     void loadFromList(GJLevelList* list) = win 0x15e330, imac 0x22b1a0, m1 0x1d7ab4, ios 0x128b48;
-    void onClick(cocos2d::CCObject* sender) = win 0x15f850, imac 0x2431e0, m1 0x1edb64;
+    void onClick(cocos2d::CCObject* sender) = win 0x15f850, imac 0x2431e0, m1 0x1edb64, ios 0x13b72c;
     void onListInfo(cocos2d::CCObject* sender) = win 0x15fa50, imac 0x243320, m1 0x1edc90;
     void onViewProfile(cocos2d::CCObject* sender) = win 0x15fa70, imac 0x2432f0, m1 0x1edc5c;
     void updateBGColor(int index) = win inline, imac 0x22c6f0, m1 0x1d9070, ios 0x12a044;
