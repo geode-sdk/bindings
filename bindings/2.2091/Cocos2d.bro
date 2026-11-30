@@ -2913,7 +2913,7 @@ class cocos2d::CCNotificationCenter : cocos2d::CCObject {
     static void purgeNotificationCenter() = imac 0x272c10, m1 0x219668, ios 0x306878;
     static cocos2d::CCNotificationCenter* sharedNotificationCenter() = imac 0x272b80, m1 0x2195d0;
 
-    void addObserver(cocos2d::CCObject*, cocos2d::SEL_CallFuncO, char const*, cocos2d::CCObject*) = imac 0x272cd0, m1 0x219754;
+    void addObserver(cocos2d::CCObject*, cocos2d::SEL_CallFuncO, char const*, cocos2d::CCObject*) = imac 0x272cd0, m1 0x219754, ios 0x306950;
     int getObserverHandlerByName(char const*) = imac 0x273290, m1 0x219d44;
     bool observerExisted(cocos2d::CCObject*, char const*) = imac 0x272c40, m1 0x219694;
     void postNotification(char const*) = imac 0x273280, m1 0x219d3c;
