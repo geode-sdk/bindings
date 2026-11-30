@@ -42,6 +42,10 @@ GJRewardItem* GameStatsManager::getRewardForSecretChest(int id) {
     return static_cast<GJRewardItem*>(m_allTreasureRoomChests->objectForKey(id));
 }
 
+GJRewardItem* GameStatsManager::getRewardForSpecialChest(std::string key) {
+    return static_cast<GJRewardItem*>(m_allSpecialChests->objectForKey(key));
+}
+
 const char* GameStatsManager::getSecretCoinKey(char const* key) {
     return cocos2d::CCString::createWithFormat("unique_%s", key)->getCString();
 }
@@ -271,10 +275,6 @@ int GameStatsManager::getNextGoldChestID() {
         if (!this->isSecretChestUnlocked(i)) return i;
     }
     return 0;
-}
-
-GJRewardItem* GameStatsManager::getRewardForSpecialChest(std::string key) {
-    return static_cast<GJRewardItem*>(m_allSpecialChests->objectForKey(key));
 }
 
 GJRewardItem* GameStatsManager::getRewardItem(GJRewardType type) {
