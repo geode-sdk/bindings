@@ -1411,7 +1411,7 @@ class ButtonSprite : cocos2d::CCSprite {
     void setString(char const* text) = win 0x43550, imac 0x5a280, m1 0x5372c, ios 0x682fc;
     void updateBGImage(char const* filename) = win 0x42fc0, imac 0x5a690, m1 0x53afc, ios 0x686cc;
     void updateSpriteBGSize() = win 0x430e0, imac 0x599c0, m1 0x52f38, ios 0x67be4;
-    void updateSpriteOffset(cocos2d::CCPoint offset) = win inline, imac 0x5a7a0, m1 0x53c18;
+    void updateSpriteOffset(cocos2d::CCPoint offset) = win inline, imac 0x5a7a0, m1 0x53c18, ios 0x687dc;
 
     int m_mode;
     float m_width;
@@ -3983,7 +3983,7 @@ class DailyLevelNode : cocos2d::CCNode, FLAlertLayerProtocol {
 [[link(android)]]
 class DailyLevelPage : FLAlertLayer, FLAlertLayerProtocol, GJDailyLevelDelegate, LevelDownloadDelegate {
     DailyLevelPage() = win inline, imac 0x217cd0, m1 0x1c7440, ios 0x2518b8;
-    virtual ~DailyLevelPage() = win 0x16f0a0, ios 0x24eb58;
+    virtual ~DailyLevelPage() = win 0x16f0a0, imac 0x2147f0, m1 0x1c3a7c, ios 0x24eb58;
 
     static DailyLevelPage* create(GJTimedLevelType type) = win 0x16f2e0, imac 0x214870, m1 0x1c3ab4, ios 0x24eb90;
 
@@ -7579,7 +7579,7 @@ class GameLevelManager : cocos2d::CCNode {
     void getLevelLeaderboard(GJGameLevel* level, LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x238790, imac 0x5659e0, m1 0x4b8ee4;
     const char* getLevelLeaderboardKey(int levelID, LevelLeaderboardType type, LevelLeaderboardMode mode) = win inline, imac 0x566b40, m1 0x4b9cec, ios inline;
     const char* getLevelListKey(int listID) = win inline, imac 0x53f7c0, m1 0x49669c, ios inline;
-    void getLevelLists(GJSearchObject* object) = win 0x22db00, imac 0x55b030, m1 0x4af484;
+    void getLevelLists(GJSearchObject* object) = win 0x22db00, imac 0x55b030, m1 0x4af484, ios 0xb7618;
     void getLevelRateInfo(int id) = win 0x2538d0;
     void getLevelSaveData() = win 0x22bfa0, imac 0x559470, m1 0x4ad9e4, ios 0xb6690;
     const char* getLikeAccountItemKey(LikeItemType type, int id, bool liked, int parentID) = win inline, imac 0x57f850, m1 0x4d1608, ios inline;
@@ -13676,7 +13676,7 @@ class GJUserMessage : cocos2d::CCNode {
 [[link(android)]]
 class GJUserScore : cocos2d::CCNode {
     GJUserScore() = win 0x218550, ios 0xd8c78, inline;
-    virtual ~GJUserScore() = win 0x218bc0, ios 0xd4fa4;
+    virtual ~GJUserScore() = win 0x218bc0, imac 0x58cd00, m1 0x4dd488, ios 0xd4fa4;
 
     static GJUserScore* create() = win inline, imac 0x575270, m1 0x4c7904, ios 0xc6cc8;
     static GJUserScore* create(cocos2d::CCDictionary* dict) = win 0x26c000, imac 0x5448c0, m1 0x49b0a0, ios 0xaa284;
@@ -15718,7 +15718,7 @@ class LevelLeaderboard : FLAlertLayer, LeaderboardManagerDelegate, FLAlertLayerP
 [[link(android)]]
 class LevelListCell : TableViewCell {
     LevelListCell(char const* identifier, float width, float height) = win 0x15e2b0, imac 0x243150, m1 0x1edb14, ios inline;
-    ~LevelListCell() = win 0x15e210, ios 0x13b650;
+    ~LevelListCell() = win 0x15e210, imac 0x242e60, m1 0x1ed900, ios 0x13b650;
 
     static LevelListCell* create(float width, float height) = win inline, imac 0x243080, m1 0x1eda78, ios inline;
 
@@ -15992,21 +15992,21 @@ class LevelSearchLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtoc
     void onBack(cocos2d::CCObject* sender) = win 0x43a300, imac 0x7080d0, m1 0x619230;
     void onClearFreeSearch(cocos2d::CCObject* sender) = win 0x43a2c0, imac 0x707360, m1 0x618468, ios 0x5be90;
     void onClose(cocos2d::CCObject* sender) = win inline, imac 0x708eb0, m1 0x619f8c, ios inline;
-    void onFollowed(cocos2d::CCObject* sender) = win 0x439d40, ios 0x5c454;
-    void onFriends(cocos2d::CCObject* sender) = win 0x439c80, imac 0x707790, m1 0x6188bc, ios 0x5c4f8;
-    void onHyped(cocos2d::CCObject* sender) = win 0x4398c0, ios 0x5c120;
-    void onLatestStars(cocos2d::CCObject* sender) = win 0x439bc0, ios 0x5c3b0;
-    void onMagic(cocos2d::CCObject* sender) = win 0x439a40, ios 0x5c30c;
+    void onFollowed(cocos2d::CCObject* sender) = win 0x439d40, imac 0x707790, m1 0x6188bc, ios 0x5c454;
+    void onFriends(cocos2d::CCObject* sender) = win 0x439c80, imac 0x707800, m1 0x618928, ios 0x5c4f8;
+    void onHyped(cocos2d::CCObject* sender) = win 0x4398c0, imac 0x707560, m1 0x6186a0, ios 0x5c120;
+    void onLatestStars(cocos2d::CCObject* sender) = win 0x439bc0, imac 0x707720, m1 0x618850, ios 0x5c3b0;
+    void onMagic(cocos2d::CCObject* sender) = win 0x439a40, imac 0x7076b0, m1 0x6187e4, ios 0x5c30c;
     void onMoreOptions(cocos2d::CCObject* sender) = win 0x436b20, imac 0x706cd0, m1 0x617e14, ios 0x5b9bc;
-    void onMostDownloaded(cocos2d::CCObject* sender) = win 0x439740, ios 0x5bfd8;
-    void onMostLikes(cocos2d::CCObject* sender) = win 0x439800, ios 0x5c07c;
-    void onMostRecent(cocos2d::CCObject* sender) = win 0x439b00, ios 0x5c268;
+    void onMostDownloaded(cocos2d::CCObject* sender) = win 0x439740, imac 0x707480, m1 0x6185c8, ios 0x5bfd8;
+    void onMostLikes(cocos2d::CCObject* sender) = win 0x439800, imac 0x7074f0, m1 0x618634, ios 0x5c07c;
+    void onMostRecent(cocos2d::CCObject* sender) = win 0x439b00, imac 0x707640, m1 0x618778, ios 0x5c268;
     void onSearch(cocos2d::CCObject* sender) = win 0x439e00, imac 0x7070c0, m1 0x6181a8, ios 0x5bc10;
     void onSearchMode(cocos2d::CCObject* sender) = win 0x436ad0, imac 0x706cf0, m1 0x617e30, ios 0x5b9d8;
     void onSearchUser(cocos2d::CCObject* sender) = win 0x43a060, imac 0x707230, m1 0x618330, ios 0x5bd54;
     void onSpecialDemon(cocos2d::CCObject* sender) = win 0x4366f0, imac 0x707d50, m1 0x618e84, ios 0x5c828;
-    void onStarAward(cocos2d::CCObject* sender) = imac 0x707800, m1 0x618928;
-    void onTrending(cocos2d::CCObject* sender) = win 0x439980, ios 0x5c1c4;
+    void onStarAward(cocos2d::CCObject* sender);
+    void onTrending(cocos2d::CCObject* sender) = win 0x439980, imac 0x7075d0, m1 0x61870c, ios 0x5c1c4;
     void toggleDifficulty(cocos2d::CCObject* sender) = win 0x43abe0, imac 0x707870, m1 0x618994, ios 0x5c59c;
     void toggleDifficultyNum(int diff, bool enabled) = win 0x43af60, imac 0x708120, m1 0x619288, ios 0x5cba8;
     void toggleNoStar(cocos2d::CCObject* sender) = win 0x43a740, imac 0x708000, m1 0x619150, ios 0x5ca70;
