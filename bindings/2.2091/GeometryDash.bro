@@ -9321,7 +9321,7 @@ class GameStatsManager : cocos2d::CCNode {
     void incrementStat(char const* key) = win inline, imac 0x2c650, m1 0x2696c, ios 0x3ca18c;
     void incrementStat(char const* key, int amount) = win 0x2da460, imac 0x2c660, m1 0x26974, ios 0x3ca194;
     bool isDailyRecall(int) = win 0x2e7080, imac 0x36fd0, m1 0x30cac, ios 0x3d0b78;
-    bool isGauntletChestUnlocked(int id) = win inline, imac 0x3d280, m1 0x36d9c;
+    bool isGauntletChestUnlocked(int id) = win inline, imac 0x3d280, m1 0x36d9c, ios 0x3d44a0;
     bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc;
     bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494;
     bool isItemUnlocked(UnlockType type, int id) = win 0x2e9470, imac 0x30ff0, m1 0x2aaa8, ios 0x3cdb40;
@@ -9382,7 +9382,7 @@ class GameStatsManager : cocos2d::CCNode {
     void uncompleteLevel(GJGameLevel* level) = win 0x2e2450, imac 0x33b70, m1 0x2d8b0;
     bool unlockDailyRecall(int) = imac 0x3a500, m1 0x34370;
     void unlockGauntlet(int id) = win inline, imac 0x3e630, m1 0x3823c, ios inline;
-    GJRewardItem* unlockGauntletChest(int id) = win inline, imac 0x3e790, m1 0x383c4;
+    GJRewardItem* unlockGauntletChest(int id) = win inline, imac 0x3e790, m1 0x383c4, ios 0x3d4ecc;
     GJRewardItem* unlockGoldChest(int id) = win inline, imac 0x52d40, m1 0x4cd78;
     GJRewardItem* unlockOnlineChest(std::string key) = win 0x2eeb30, imac 0x3a3c0, m1 0x34204;
     GJRewardItem* unlockPathChest(int id) = win inline, imac 0x3e950, m1 0x385c0;
