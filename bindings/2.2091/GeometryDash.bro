@@ -17332,7 +17332,7 @@ class MusicDownloadDelegate {
 [[link(android), depends(cocos2d::extension::CCHttpRequest, GJLinkObject, NewsItem)]]
 class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     MusicDownloadManager() = win 0x480540, ios 0x1e5aa0;
-    virtual ~MusicDownloadManager() = win 0x482350, ios 0x1d2b8c;
+    virtual ~MusicDownloadManager() = win 0x482350, m1 0x585eb0, ios 0x1d2b8c;
 
     static std::string customSFXPathDisplay(std::string const&) = win 0x486b20, imac 0x652b50, m1 0x58d370, ios 0x1d729c;
     static std::string customSFXPathLeaf(std::string const&) = win 0x4868c0, imac 0x6529f0, m1 0x58d200, ios 0x1d70f0;
