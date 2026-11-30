@@ -20475,7 +20475,7 @@ class ScrollViewPopup : FLAlertLayer {
 
 [[link(android)]]
 class SearchButton : cocos2d::CCSprite {
-    virtual ~SearchButton() = win 0x43b6d0;
+    // virtual ~SearchButton() = win 0x43b6d0;
 
     static SearchButton* create(char const*, char const*, float, char const*, float) = win 0x43b5e0, imac 0x7073b0, m1 0x6184d8;
 
