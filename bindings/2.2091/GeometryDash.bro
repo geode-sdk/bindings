@@ -5229,15 +5229,15 @@ class EditorSoundsLayer : TabbedPopupLayer {
 
 [[link(android)]]
 class EditorSoundsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
-    virtual ~EditorSoundsSettingsPopup() = win 0x5a3f0;
+    virtual ~EditorSoundsSettingsPopup() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
     EditorSoundsSettingsPopup() = win inline;
 
-    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline;
+    static EditorSoundsSettingsPopup* create(EditorSoundsLayer* layer) = win inline, imac 0x8ff3e0, m1 0x7e69f0, ios 0x4d8ad0;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x8ffde0, m1 0x7e7314, ios 0x4d9208;
     virtual void FLAlert_Clicked(FLAlertLayer*, bool) = win 0x3d5130, imac 0x8ffd10, m1 0x7e7238, ios 0x4d9194;
 
-    bool init(EditorSoundsLayer* layer) = win 0x3d4970;
+    bool init(EditorSoundsLayer* layer) = win 0x3d4970, imac 0x8ff5f0, m1 0x7e6b78, ios 0x4d8ba4;
     void onClearAll(cocos2d::CCObject* sender) = win 0x3d4ff0;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60;
     void onDownloadAll(cocos2d::CCObject* sender) = win 0x3d4dc0;
@@ -13591,7 +13591,7 @@ class GJTransformControlDelegate {
 
 [[link(android)]]
 class GJUINode : cocos2d::CCNode {
-    virtual ~GJUINode() = win 0x1107a0;
+    virtual ~GJUINode() = win 0x1107a0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
     GJUINode() = ios 0x53c38;
 
     static GJUINode* create(UIButtonConfig& config) = win 0x673b50, imac 0x4c26d0, m1 0x425c30, ios 0x50ac0;
@@ -16070,9 +16070,9 @@ class LevelSettingsDelegate {
 [[link(android)]]
 class LevelSettingsLayer : FLAlertLayer, ColorSelectDelegate, SelectArtDelegate, SelectSettingDelegate, FLAlertLayerProtocol, CustomSongLayerDelegate {
     LevelSettingsLayer() = imac 0x25e3f0, m1 0x2061c8, ios 0x210ed0;
-    virtual ~LevelSettingsLayer() = win 0x457620, ios 0x20a8b4;
+    virtual ~LevelSettingsLayer() = win 0x457620, imac 0x2555d0, m1 0x1fe048, ios 0x20a8b4;
 
-    static LevelSettingsLayer* create(LevelSettingsObject* object, LevelEditorLayer* layer) = imac 0x255650, m1 0x1fe080, ios 0x20a8ec;
+    static LevelSettingsLayer* create(LevelSettingsObject* object, LevelEditorLayer* layer) = win inline, imac 0x255650, m1 0x1fe080, ios 0x20a8ec;
 
     virtual void registerWithTouchDispatcher() = win 0x45a4d0, imac 0x258c00, m1 0x2012b0, ios 0x20d4b0;
     virtual void keyBackClicked() = win 0x45b3d0, ios 0x20d9f4, m1 0x201b44, imac 0x2595f0;
@@ -22826,7 +22826,7 @@ class SetupSmartTemplateLayer : FLAlertLayer, FLAlertLayerProtocol {
 [[link(android)]]
 class SetupSongTriggerPopup : SetupAudioTriggerPopup, MusicDownloadDelegate, SongPlaybackDelegate {
     SetupSongTriggerPopup() = ios 0x25935c;
-    virtual ~SetupSongTriggerPopup() = win 0x5f2340, ios 0x25837c;
+    virtual ~SetupSongTriggerPopup() = win 0x5f2340, imac 0x2bf830, m1 0x25f968, ios 0x25837c;
 
     static SetupSongTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f2480, imac 0x2bfbe0, m1 0x25fbc0, ios 0x2583b4;
 
@@ -25610,9 +25610,9 @@ class ToggleTriggerAction {
 [[link(android)]]
 class TopArtistsLayer : FLAlertLayer, OnlineListDelegate {
     TopArtistsLayer() = inline;
-    ~TopArtistsLayer() = win 0x66dea0, ios 0x2395b0;
+    ~TopArtistsLayer() = win 0x66dea0, imac 0x2fad70, m1 0x28f5a0, ios 0x2395b0;
 
-    static TopArtistsLayer* create() = win inline;
+    static TopArtistsLayer* create() = win inline, imac 0x2fb0c0, m1 0x28f828, ios 0x2395e8;
 
     virtual bool init() = win 0x66dfc0, imac 0x2fb2d0, m1 0x28f9a0, ios 0x2396b0;
     virtual void registerWithTouchDispatcher() = win 0x46290, imac 0x2fbc70, m1 0x2902c8, ios 0x239ef8;
@@ -25648,9 +25648,9 @@ class TopArtistsLayer : FLAlertLayer, OnlineListDelegate {
 [[link(android)]]
 class TOSPopup : FLAlertLayer {
     TOSPopup() = inline;
-    virtual ~TOSPopup() = win 0x399bc0, ios 0x37e72c;
+    virtual ~TOSPopup() = win 0x399bc0, imac 0x29cfa0, m1 0x240530, ios 0x37e72c;
 
-    static TOSPopup* create() = win inline, imac 0x29d020, m1 0x240568;
+    static TOSPopup* create() = win inline, imac 0x29d020, m1 0x240568, ios inline;
 
     virtual bool init() = win 0x3a9290, imac 0x29d200, m1 0x2406cc, ios 0x37e814;
     virtual void keyBackClicked() = win inline, imac 0x29d880, m1 0x240d1c, ios 0x37ee28;
@@ -25663,9 +25663,9 @@ class TOSPopup : FLAlertLayer {
 [[link(android), depends(UIButtonConfig)]]
 class TouchControlEditLayer : SetupTriggerPopup {
     TouchControlEditLayer() = imac 0x97c420, m1 0x856a34;
-    virtual ~TouchControlEditLayer() = win 0x452460, ios 0x52cd1c;
+    virtual ~TouchControlEditLayer() = win 0x452460, imac 0x979600, m1 0x853bb8, ios 0x52cd1c;
 
-    static TouchControlEditLayer* create(bool, LevelControlConfig*) = win 0x452140, imac 0x979480, m1 0x853a74;
+    static TouchControlEditLayer* create(bool, LevelControlConfig*) = win 0x452140, imac 0x979480, m1 0x853a74, ios 0x52cbe8;
 
     virtual void onEnter() = win 0x4566d0, imac 0x97bb00, m1 0x855e38, ios 0x52e7cc;
     virtual void onExit() = win 0x4567c0, imac 0x97bc10, m1 0x855f48, ios 0x52e8bc;
@@ -25687,7 +25687,7 @@ class TouchControlEditLayer : SetupTriggerPopup {
     void copyTouchFrom(LevelControlConfig*) = win 0x456500;
     TodoReturn globalDpad(int);
     TodoReturn hideSiblings();
-    bool init(bool, LevelControlConfig*) = imac 0x977d10, m1 0x85251c;
+    bool init(bool, LevelControlConfig*) = imac 0x977d10, m1 0x85251c, ios 0x52bc30;
     void onApplyGlobal(cocos2d::CCObject* sender) = win 0x456590, imac 0x979c20, m1 0x854078;
     void onCopy(cocos2d::CCObject* sender) = win 0x4559f0, imac 0x979d90, m1 0x8541d0;
     void onOK(cocos2d::CCObject* sender) = win 0x454f30, imac 0x979770, m1 0x853cd4;
@@ -25740,9 +25740,9 @@ class TouchToggleAction {
 class TransformTriggerGameObject : EffectGameObject {
     TransformTriggerGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~TransformTriggerGameObject() = win 0x637a40, ios 0x42b2e8;
+    virtual ~TransformTriggerGameObject() = win 0x637a40, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
-    static TransformTriggerGameObject* create(char const* frame) = win inline, imac 0x1ba470, m1 0x17465c;
+    static TransformTriggerGameObject* create(char const* frame) = win inline, imac 0x1ba470, m1 0x17465c, ios 0x437dc0;
 
     virtual void triggerObject(GJBaseGameLayer* layer, int uniqueID, std::vector<int> const* remapKeys) = win 0x65d130, imac 0x1ba5a0, m1 0x174778, ios 0x437e88;
     virtual void customObjectSetup(std::vector<std::string>& values, std::vector<void*>& exists) = win 0x65d150, imac 0x1ba5d0, m1 0x174798, ios 0x437eac;
@@ -25773,15 +25773,15 @@ class TransformTriggerGameObject : EffectGameObject {
 [[link(android)]]
 class TriggerControlGameObject : EffectGameObject {
     TriggerControlGameObject() = inline;
-    virtual ~TriggerControlGameObject() = win 0x638620, ios 0x440cf0;
+    virtual ~TriggerControlGameObject() = win 0x638620, imac 0x1d62e0, m1 0x18ac20, ios 0x440cf0;
 
-    static TriggerControlGameObject* create(char const* frame) = win inline, imac 0x1d12c0, m1 0x1869c4;
+    static TriggerControlGameObject* create(char const* frame) = win inline, imac 0x1d12c0, m1 0x1869c4, ios inline;
 
     virtual void triggerObject(GJBaseGameLayer* layer, int uniqueID, std::vector<int> const* remapKeys) = win 0x664310, imac 0x1d1f80, m1 0x1874e0, ios 0x43f530;
     virtual void customObjectSetup(std::vector<std::string>& values, std::vector<void*>& exists) = win 0x664220, imac 0x1d1d30, m1 0x187288, ios 0x43f378;
     virtual std::string getSaveString(GJBaseGameLayer* layer) = win 0x664000, imac 0x1d1400, m1 0x186afc, ios 0x43f12c;
 
-    bool init(char const* frame) = win inline, imac 0x1d13a0, m1 0x186aa0;
+    bool init(char const* frame) = win inline, imac 0x1d13a0, m1 0x186aa0, ios 0x43f0d0;
     void updateTriggerControlFrame() = win 0x664340, imac 0x1d1e20, m1 0x187378, ios 0x43f454;
 
     std::string m_triggerControlFrame;
@@ -25799,9 +25799,9 @@ class TriggerEffectDelegate {
 
 [[link(android)]]
 class TutorialLayer : FLAlertLayer {
-    virtual ~TutorialLayer() = win 0x66f030, ios 0x252c90;
+    virtual ~TutorialLayer() = win 0x66f030, imac 0x4d75b0, m1 0x43839c, ios 0x252c90;
 
-    static TutorialLayer* create() = win 0x66f0e0, imac 0x4d7630, m1 0x4383d4;
+    static TutorialLayer* create() = win 0x66f0e0, imac 0x4d7630, m1 0x4383d4, ios 0x252cc8;
 
     virtual bool init() = win 0x66f200, imac 0x4d7830, m1 0x438548, ios 0x252d8c;
     virtual void keyBackClicked() = win 0x66fe50, imac 0x4d8260, m1 0x438fe0, ios 0x253688;
@@ -25930,13 +25930,13 @@ class UILayer : cocos2d::CCLayerColor, cocos2d::CCKeyboardDelegate {
 
 [[link(android)]]
 class UIObjectSettingsPopup : SetupTriggerPopup {
-    virtual ~UIObjectSettingsPopup() = win 0x60ac50;
+    virtual ~UIObjectSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
-    static UIObjectSettingsPopup* create(UISettingsGameObject* object, cocos2d::CCArray* objects) = win 0x5ffc10;
+    static UIObjectSettingsPopup* create(UISettingsGameObject* object, cocos2d::CCArray* objects) = win 0x5ffc10, imac 0x5a9a20, m1 0x4f7d24, ios 0x48b454;
 
     virtual void onCustomToggleTriggerValue(cocos2d::CCObject* sender) = win 0x6008f0, imac 0x5aa6d0, m1 0x4f8824, ios 0x48be4c;
 
-    bool init(UISettingsGameObject* object, cocos2d::CCArray* objects) = win 0x5ffd20, imac 0x5a9b30, m1 0x4f7e0c;
+    bool init(UISettingsGameObject* object, cocos2d::CCArray* objects) = win 0x5ffd20, imac 0x5a9b30, m1 0x4f7e0c, ios 0x48b52c;
 }
 
 [[link(android), missing(win)]]
@@ -26012,9 +26012,9 @@ class UISaveLoadLayer : SetupTriggerPopup {
 [[link(android)]]
 class UISettingsGameObject : EffectGameObject {
     UISettingsGameObject() = inline;
-    virtual ~UISettingsGameObject() = win 0x637aa0;
+    virtual ~UISettingsGameObject() = win 0x637aa0, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
-    static UISettingsGameObject* create() = win inline, imac 0x1bdb60, m1 0x1771f8;
+    static UISettingsGameObject* create() = win inline, imac 0x1bdb60, m1 0x1771f8, ios 0x438ea4;
 
     virtual bool init() = win 0x65e160, imac 0x1bdc30, m1 0x1772c0, ios 0x438f60;
     virtual void customObjectSetup(std::vector<std::string>& values, std::vector<void*>& exists) = win 0x65e500, imac 0x1bebd0, m1 0x177f44, ios 0x439314;
@@ -26059,15 +26059,15 @@ class UndoObject : cocos2d::CCObject {
 [[link(android)]]
 class UpdateAccountSettingsPopup : FLAlertLayer, GJAccountSettingsDelegate {
     UpdateAccountSettingsPopup() = inline;
-    ~UpdateAccountSettingsPopup() = win 0x399280, ios 0x3767b0;
+    ~UpdateAccountSettingsPopup() = win 0x399280, imac 0x28f070, m1 0x233534, ios 0x3767b0;
 
-    static UpdateAccountSettingsPopup* create(GJAccountSettingsLayer*, int, int, int, int, int, std::string, std::string, std::string, std::string, std::string, std::string, std::string) = win 0x3a00d0, imac 0x28ceb0, m1 0x231788;
+    static UpdateAccountSettingsPopup* create(GJAccountSettingsLayer*, int, int, int, int, int, std::string, std::string, std::string, std::string, std::string, std::string, std::string) = win 0x3a00d0, imac 0x28ceb0, m1 0x231788, ios 0x3753b8;
 
     virtual void keyBackClicked() = win 0x3a0cd0, imac 0x28fed0, m1 0x23419c, ios 0x3770dc;
     virtual void updateSettingsFinished() = win 0x3a0aa0, imac 0x28fcc0, m1 0x233f98, ios 0x376f2c;
     virtual void updateSettingsFailed() = win 0x3a0b90, imac 0x28fde0, m1 0x2340b0, ios 0x377010;
 
-    bool init(GJAccountSettingsLayer*, int, int, int, int, int, std::string, std::string, std::string, std::string, std::string, std::string, std::string) = win 0x3a03e0, imac 0x28f3c0, m1 0x2337bc;
+    bool init(GJAccountSettingsLayer*, int, int, int, int, int, std::string, std::string, std::string, std::string, std::string, std::string, std::string) = win 0x3a03e0, imac 0x28f3c0, m1 0x2337bc, ios 0x3767e8;
     void onClose(cocos2d::CCObject* sender) = win 0x3a0c50, imac 0x28fc30, m1 0x233f00;
 
     bool m_updateSuccess;
@@ -26086,7 +26086,7 @@ class UploadActionDelegate {
 [[link(android)]]
 class UploadActionPopup : FLAlertLayer {
     UploadActionPopup() = win 0x399380;
-    virtual ~UploadActionPopup() = win 0x3a0ce0, ios 0x3770ec;
+    virtual ~UploadActionPopup() = win 0x3a0ce0, imac 0x290010, m1 0x2342d8, ios 0x3770ec;
 
     static UploadActionPopup* create(UploadPopupDelegate* delegate, std::string str) = win 0x3a0d60, imac 0x290090, m1 0x234310, ios 0x377124;
 
@@ -26109,16 +26109,16 @@ class UploadActionPopup : FLAlertLayer {
 [[link(android)]]
 class UploadListPopup : FLAlertLayer, ListUploadDelegate {
     UploadListPopup() = inline;
-    ~UploadListPopup() = win inline, ios 0x2e65c0;
+    ~UploadListPopup() = win inline, imac 0x34f1b0, m1 0x2df3b4, ios 0x2e65c0;
 
-    static UploadListPopup* create(GJLevelList* list) = win inline;
+    static UploadListPopup* create(GJLevelList* list) = win inline, imac 0x34ee60, m1 0x2df118, ios 0x2e63e4;
 
     virtual void keyBackClicked() = win inline, imac 0x34ff00, m1 0x2dffcc, ios 0x2e6f8c;
     virtual void show() = win 0x433f60, imac 0x34fe90, m1 0x2dff6c, ios 0x2e6f2c;
     virtual void listUploadFinished(GJLevelList* list) = win 0x4339e0, imac 0x34f990, m1 0x2dfa70, ios 0x2e6a84;
     virtual void listUploadFailed(GJLevelList* list, int response) = win 0x433bb0, imac 0x34fbb0, m1 0x2dfc74, ios 0x2e6c78;
 
-    bool init(GJLevelList* list) = win 0x4334b0, imac 0x34f480, m1 0x2df5c0;
+    bool init(GJLevelList* list) = win 0x4334b0, imac 0x34f480, m1 0x2df5c0, ios 0x2e65f8;
     void onBack(cocos2d::CCObject* sender) = win 0x433fc0;
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x34fe40, m1 0x2dff28;
     void onReturnToList(cocos2d::CCObject* sender) = win 0x433f10, imac 0x34fb40, m1 0x2dfc20;
@@ -26167,7 +26167,7 @@ class UploadPopupDelegate {
 [[link(android)]]
 class URLCell : TableViewCell {
     URLCell(char const* identifier, float width, float height) = win inline, imac 0x243410, m1 0x1edd4c, ios inline;
-    virtual ~URLCell() = win 0x89d10;
+    virtual ~URLCell() = win 0x89d10, imac 0x2435c0, m1 0x1edea4, ios 0x13ba14;
 
     virtual bool init() = win 0x400c0, imac 0x243480, m1 0x1edd90, ios 0x13b914;
     virtual void draw() = win 0x1487a0, imac 0x2434f0, m1 0x1eddf8, ios 0x13b968;
@@ -26181,7 +26181,7 @@ class URLCell : TableViewCell {
 
 [[link(android)]]
 class URLViewLayer : GJDropDownLayer {
-    virtual ~URLViewLayer() = win 0x399df0, ios 0x37fda4;
+    virtual ~URLViewLayer() = win 0x399df0, imac 0x2a3d80, m1 0x2469f8, ios 0x37fda4;
 
     static URLViewLayer* create(std::string title, cocos2d::CCArray* objects) = win 0x3aaa10, imac 0x2a4010, m1 0x246bb0, ios 0x37fddc;
 
@@ -26233,7 +26233,7 @@ class ValueControlSettings {
 
 [[link(android)]]
 class VideoOptionsLayer : FLAlertLayer {
-    virtual ~VideoOptionsLayer() = win 0x4ca910, ios 0x113b88;
+    virtual ~VideoOptionsLayer() = win 0x4ca910, imac 0x87fe50, m1 0x7751c4, ios 0x113b88;
 
     static VideoOptionsLayer* create() = win 0x4cc770, imac 0x87c320, ios 0x1139bc, m1 0x771978;
 
