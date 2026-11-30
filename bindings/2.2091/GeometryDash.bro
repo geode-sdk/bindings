@@ -12855,11 +12855,11 @@ class GJRotationControl : cocos2d::CCLayer {
     TodoReturn applyFocusedInput();
     void finishTouch() = win 0x1a29b0, imac 0x641260, m1 0x57d3d8, ios 0x157820;
     TodoReturn hasActiveInput();
-    void onApplyAngle(cocos2d::CCObject* sender) = win 0x1a2640;
+    void onApplyAngle(cocos2d::CCObject* sender) = win 0x1a2640, ios 0x157424;
     void onToggleLockRotation(cocos2d::CCObject* sender) = win 0x1a25b0, imac 0x640cc0, m1 0x57ce54;
     TodoReturn releaseInputFocus() = imac 0x6410c0, m1 0x57d278;
-    void setAngle(float angle) = win 0x1a28e0, imac 0x640f20, m1 0x57d0d8;
-    void updateAngleInput(float) = win 0x1a2850;
+    void setAngle(float angle) = win 0x1a28e0, imac 0x640f20, m1 0x57d0d8, ios 0x1575c8;
+    void updateAngleInput(float) = win 0x1a2850, ios 0x15764c;
     void updateSliderPosition(cocos2d::CCPoint position) = win inline, imac 0x641140, m1 0x57d2dc;
 
     cocos2d::CCPoint m_cursorDifference;
