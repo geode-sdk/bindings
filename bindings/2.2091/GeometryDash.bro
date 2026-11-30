@@ -16069,7 +16069,7 @@ class LevelSettingsDelegate {
 
 [[link(android)]]
 class LevelSettingsLayer : FLAlertLayer, ColorSelectDelegate, SelectArtDelegate, SelectSettingDelegate, FLAlertLayerProtocol, CustomSongLayerDelegate {
-    LevelSettingsLayer() = imac 0x25e3f0, m1 0x2061c8, ios 0x210ed0;
+    LevelSettingsLayer() = win inline, imac 0x25e3f0, m1 0x2061c8, ios 0x210ed0;
     virtual ~LevelSettingsLayer() = win 0x457620, imac 0x2555d0, m1 0x1fe048, ios 0x20a8b4;
 
     static LevelSettingsLayer* create(LevelSettingsObject* object, LevelEditorLayer* layer) = win inline, imac 0x255650, m1 0x1fe080, ios 0x20a8ec;
