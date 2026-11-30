@@ -11,7 +11,7 @@ void LevelSettingsLayer::showPicker(ColorAction* action) {
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
-void LevelSettingsLayer::create(LevelSettingsObject* object, LevelEditorLayer* layer) {
+LevelSettingsLayer* LevelSettingsLayer::create(LevelSettingsObject* object, LevelEditorLayer* layer) {
     auto ret = new LevelSettingsLayer();
     if (ret->init(object, layer)) {
         ret->autorelease();
