@@ -147,8 +147,8 @@ class AccountLayer : GJDropDownLayer, GJAccountDelegate, GJAccountBackupDelegate
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x94a50, imac 0x9c0d0, m1 0x8c0d4, ios 0x1efaac;
 
     void createToggleButton(std::string text, cocos2d::SEL_MenuHandler selector, bool toggled, cocos2d::CCMenu* menu, cocos2d::CCPoint position) = win inline, imac 0x9b390, m1 0x8b3cc, ios inline;
-    void doBackup() = win inline, imac 0x9b5a0, m1 0x8b640;
-    void doSync() = win inline, imac 0x9b670, m1 0x8b71c;
+    void doBackup() = win inline, imac 0x9b5a0, m1 0x8b640, ios 0x1ef344;
+    void doSync() = win inline, imac 0x9b670, m1 0x8b71c, ios 0x1ef3cc;
     void exitLayer() = win inline, imac 0x9b6f0, m1 0x8b7a4, ios inline;
     void hideLoadingUI() = win inline, imac 0x9b880, m1 0x8b928, ios inline;
     void onBackup(cocos2d::CCObject* sender) = win 0x936e0, imac 0x9a920, m1 0x8a9ac, ios 0x1eeb58;
