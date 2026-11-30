@@ -17815,6 +17815,7 @@ class NotificationListDelegate {
 
 [[link(android)]]
 class NotificationsPage : FLAlertLayer, NotificationListDelegate {
+    NotificationsPage() = inline
     virtual ~NotificationsPage() = win 0x477bb0, imac 0x98af60, m1 0x8655b4, ios 0x53ad38;
 
     static NotificationsPage* create() = win inline, imac 0x98afe0, m1 0x8655ec, ios 0x53ad70;
