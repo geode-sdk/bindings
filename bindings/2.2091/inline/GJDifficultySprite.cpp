@@ -1,6 +1,9 @@
 #include <Geode/binding/GJDifficultySprite.hpp>
 #include <Geode/binding/GJGameLevel.hpp>
 
+GJDifficultySprite::GJDifficultySprite() {
+    m_featureState = GJFeatureState::None;
+}
 
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)
 #endif
