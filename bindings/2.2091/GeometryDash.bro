@@ -502,7 +502,7 @@ class AchievementsLayer : GJDropDownLayer {
 
 [[link(android)]]
 class AdminAbuseEntry : cocos2d::CCObject {
-    virtual ~AdminAbuseEntry() = win 0x2172b0;
+    virtual ~AdminAbuseEntry() = win 0x2172b0, m1 0x4e0cf8, imac 0x590860, ios 0xd7d4c;
 
     int m_surface;
     int m_filterResult;
@@ -526,7 +526,7 @@ class AdminActionConfirmDelegate {
 
 [[link(android)]]
 class AdminActionConfirmPopup : SetupTriggerPopup {
-    virtual ~AdminActionConfirmPopup() = win 0xa5190, ios 0x54ca58;
+    virtual ~AdminActionConfirmPopup() = win 0xa5190, imac 0x9a5e90, m1 0x87fed8, ios 0x54ca58;
 
     static AdminActionConfirmPopup* create(AdminActionConfirmDelegate* delegate, int actionTag, char const* popupTitle, std::string const& popupText, char const* confirmLabel, std::vector<int> const& categories, std::string const& defaultReason, bool showReasonInputForcedTrueOnWindows) = win 0xa51f0;
 
@@ -550,7 +550,7 @@ class AdminActionConfirmPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class AdminLogEntry : cocos2d::CCObject {
-    virtual ~AdminLogEntry() = win 0x217160;
+    virtual ~AdminLogEntry() = win 0x217160, imac 0x5904c0, m1 0x4e093c, ios 0xd7a80;
 
     std::string m_action;
     std::string m_actionArgument;
@@ -565,7 +565,7 @@ class AdminLogEntry : cocos2d::CCObject {
 
 [[link(android)]]
 class AdminReportedEntry : cocos2d::CCObject {
-    virtual ~AdminReportedEntry() = win 0x2171d0;
+    virtual ~AdminReportedEntry() = win 0x2171d0, imac 0x590610, m1 0x4e0aa4, ios 0xd7b84;
 
     int m_contentType;
     int m_targetID;
@@ -586,7 +586,7 @@ class AdminReportedEntry : cocos2d::CCObject {
 
 [[link(android)]]
 class AdminReportQueueEntry : cocos2d::CCObject {
-    virtual ~AdminReportQueueEntry() = win 0x217240;
+    virtual ~AdminReportQueueEntry() = win 0x217240, imac 0x590740, m1 0x4e0bc0, ios 0xd7c68;
 
     int m_accountID;
     std::string m_userName;
@@ -630,9 +630,9 @@ class AdToolbox {
 [[link(android)]]
 class AdvancedFollowEditObject : AdvancedFollowTriggerObject {
     AdvancedFollowEditObject() = inline;
-    virtual ~AdvancedFollowEditObject() = win 0x637db0;
+    virtual ~AdvancedFollowEditObject() = win 0x637db0, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
-    static AdvancedFollowEditObject* create(char const* frame) = win inline, imac 0x18da00, m1 0x14f200;
+    static AdvancedFollowEditObject* create(char const* frame) = win inline, imac 0x18da00, m1 0x14f200, ios 0x42588c;
 
     virtual void customObjectSetup(std::vector<std::string>& values, std::vector<void*>& exists) = win 0x6408f0, m1 0x14ffec, ios 0x425d78, imac 0x18ebc0;
     virtual std::string getSaveString(GJBaseGameLayer* layer) = win 0x640580, ios 0x4259b0, m1 0x14f37c, imac 0x18dbb0;
@@ -654,9 +654,9 @@ class AdvancedFollowEditObject : AdvancedFollowTriggerObject {
 [[link(android)]]
 class AdvancedFollowTriggerObject : EffectGameObject {
     AdvancedFollowTriggerObject() = win 0x637c20, inline;
-    virtual ~AdvancedFollowTriggerObject() = win 0x637d50;
+    virtual ~AdvancedFollowTriggerObject() = win 0x637d50, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
-    static AdvancedFollowTriggerObject* create(char const* frame) = win inline, imac 0x182b60, m1 0x146a3c;
+    static AdvancedFollowTriggerObject* create(char const* frame) = win inline, imac 0x182b60, m1 0x146a3c, ios 0x42238c;
 
     virtual void customObjectSetup(std::vector<std::string>& values, std::vector<void*>& exists) = win 0x63ef10, m1 0x14d9e8, ios 0x424334, imac 0x18c260;
     virtual std::string getSaveString(GJBaseGameLayer* layer) = win 0x63d2e0, ios 0x4224c8, m1 0x146bcc, imac 0x182d40;
@@ -809,7 +809,7 @@ class AnimatedGameObject : EnhancedGameObject, AnimatedSpriteDelegate, SpritePar
     ~AnimatedGameObject() = win inline, imac 0x196850, m1 0x1569e0, ios 0x429478;
 
     static std::string animationForID(int type, int id) = win 0x647150, imac 0x1992f0, m1 0x1590f4;
-    static AnimatedGameObject* create(int id) = win inline, imac 0x196970, m1 0x156ae0;
+    static AnimatedGameObject* create(int id) = win inline, imac 0x196970, m1 0x156ae0, ios 0x429490;
     static float getTweenTime(int type, int id) = win inline, imac 0x199590, m1 0x159460, ios inline;
 
     virtual void setOpacity(unsigned char opacity) = win 0x6459f0, imac 0x197a10, m1 0x157b1c, ios 0x42a268;
@@ -821,7 +821,7 @@ class AnimatedGameObject : EnhancedGameObject, AnimatedSpriteDelegate, SpritePar
     virtual void animationFinished(char const* key) = win 0x645b00, imac 0x197b20, m1 0x157c1c, ios 0x42a368;
     virtual void displayFrameChanged(cocos2d::CCObject* sprite, std::string frameName) = win 0x646e60, imac 0x198e50, m1 0x158c58, ios 0x42ada4;
 
-    bool init(int id) = win 0x644710, imac 0x196ac0, m1 0x156c04;
+    bool init(int id) = win 0x644710, imac 0x196ac0, m1 0x156c04, ios 0x429554;
     void playAnimation(int type) = win 0x646fd0, imac 0x199190, m1 0x158f78;
     void setupAnimatedSize(int id) = win inline, imac 0x196c60, m1 0x156da0;
     void setupChildSprites() = win 0x644cc0, imac 0x196e20, m1 0x156f30;
@@ -841,13 +841,13 @@ class AnimatedGameObject : EnhancedGameObject, AnimatedSpriteDelegate, SpritePar
 [[link(android)]]
 class AnimatedShopKeeper : CCAnimatedSprite {
     AnimatedShopKeeper() = inline;
-    virtual ~AnimatedShopKeeper() = win 0x3af7d0, ios 0x1ccef0;
+    virtual ~AnimatedShopKeeper() = win 0x3af7d0, imac 0x313df0, m1 0x2a63c4, ios 0x1ccef0;
 
-    static AnimatedShopKeeper* create(ShopType type) = win inline, imac 0x30fdd0, m1 0x2a2ad4;
+    static AnimatedShopKeeper* create(ShopType type) = win inline, imac 0x30fdd0, m1 0x2a2ad4, ios 0x1ca324;
 
     virtual void animationFinished(char const* key) = win 0x3b62d0, imac 0x313ed0, m1 0x2a6490, ios 0x1ccfa8;
 
-    bool init(ShopType type) = win inline, imac 0x313e20, m1 0x2a63dc;
+    bool init(ShopType type) = win inline, imac 0x313e20, m1 0x2a63dc, ios 0x1ccf08;
     void playReactAnimation() = win 0x3b5fa0, imac 0x312b20, m1 0x2a5370;
     void startAnimating() = win 0x3b6240, imac 0x30ff40, m1 0x2a2c18, ios 0x1ca3e0;
 
@@ -929,9 +929,9 @@ class ArtistCell : TableViewCell {
 [[link(android)]]
 class ArtTriggerGameObject : EffectGameObject {
     ArtTriggerGameObject() = inline;
-    virtual ~ArtTriggerGameObject() = win 0x637e10;
+    virtual ~ArtTriggerGameObject() = win 0x637e10, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
-    static ArtTriggerGameObject* create(char const* frame) = win inline, imac 0x1ce2c0, m1 0x1841a4;
+    static ArtTriggerGameObject* create(char const* frame) = win inline, imac 0x1ce2c0, m1 0x1841a4, ios 0x43df10;
 
     virtual void triggerObject(GJBaseGameLayer* layer, int uniqueID, std::vector<int> const* remapKeys) = win 0x663020, imac 0x1ce960, m1 0x184790, ios 0x43e1c0;
     virtual void customObjectSetup(std::vector<std::string>& values, std::vector<void*>& exists) = win 0x662fa0, imac 0x1ce900, m1 0x184718, ios 0x43e158;
@@ -946,7 +946,7 @@ class ArtTriggerGameObject : EffectGameObject {
 [[link(android)]]
 class AudioAssetsBrowser : FLAlertLayer, TableViewCellDelegate, MusicDownloadDelegate {
     AudioAssetsBrowser() = inline;
-    ~AudioAssetsBrowser() = win inline, ios 0x269460;
+    ~AudioAssetsBrowser() = win inline, imac 0x899150, m1 0x78c958, ios 0x269460;
 
     static AudioAssetsBrowser* create(std::vector<int>& songIds, std::vector<int>& sfxIds) = win inline, imac 0x8991d0, m1 0x78c990, ios 0x269498;
 
@@ -994,9 +994,9 @@ class AudioAssetsPopup : SetupTriggerPopup, MusicDownloadDelegate {
 [[link(android)]]
 class AudioEffectsLayer : cocos2d::CCLayerColor {
     AudioEffectsLayer() = inline;
-    ~AudioEffectsLayer() = win inline, ios 0x46dac4;
+    ~AudioEffectsLayer() = win inline, imac 0x4a8160, m1 0x40e6f8, ios 0x46dac4;
 
-    static AudioEffectsLayer* create(std::string audioString) = win inline, imac 0x4a8430, m1 0x40e8e8;
+    static AudioEffectsLayer* create(std::string audioString) = win inline, imac 0x4a8430, m1 0x40e8e8, ios 0x46dafc;
 
     virtual void draw() = win inline, imac 0x4a8e50, m1 0x40f354, ios 0x46e214;
     virtual void updateTweenAction(float value, char const* key) = win 0x9a950, imac 0x4a8d30, m1 0x40f22c, ios 0x46e124;
@@ -1004,9 +1004,9 @@ class AudioEffectsLayer : cocos2d::CCLayerColor {
     void audioStep(float dt) = win 0x9a720, imac 0x4a8b30, m1 0x40f000, ios 0x46df10;
     cocos2d::CCSprite* getBGSquare() = imac 0x4a8e60, m1 0x40f358;
     void goingDown() = win 0x9aad0, imac 0x4a8d20, m1 0x40f220;
-    bool init(std::string audioString) = win 0x9a520, imac 0x4a8580, m1 0x40ea20;
+    bool init(std::string audioString) = win 0x9a520, imac 0x4a8580, m1 0x40ea20, ios 0x46dc1c;
     void resetAudioVars() = win 0x9a6c0, imac 0x4a8ad0, m1 0x40efb8, ios 0x46dec8;
-    void triggerEffect(float pulse) = win inline, imac 0x4a8c00, m1 0x40f0bc;
+    void triggerEffect(float pulse) = win inline, imac 0x4a8c00, m1 0x40f0bc, ios 0x46dfcc;
 
     cocos2d::CCSpriteBatchNode* m_batchNode;
     cocos2d::CCArray* m_masterTicks;
@@ -8683,7 +8683,7 @@ class GameObject : CCSpritePlus {
     const cocos2d::ccColor3B& colorForMode(int id, bool mainColor) = win 0x29ef40, imac 0x69bf20, m1 0x5b9e88, ios 0x2ff4b8;
     void commonInteractiveSetup() = win 0x293ef0, imac 0x686ba0, m1 0x5ab9e4;
     void commonSetup() = win 0x28ae70, imac 0x673760, m1 0x5a6a24, ios 0x2f1d44;
-    void copyGroups(GameObject* object) = win 0x299990, imac 0x68fd00, m1 0x5aff24;
+    void copyGroups(GameObject* object) = win 0x299990, imac 0x68fd00, m1 0x5aff24, ios 0x2fa6e4;
     cocos2d::CCParticleSystemQuad* createAndAddParticle(int objectType, char const* plistName, int tag, cocos2d::tCCPositionType positionType) = win 0x295be0, imac 0x686c60, m1 0x5aba90, ios 0x2f696c;
     void createColorGroupContainer(int size) = win inline, ios inline;
     void createGlow(std::string frame) = win 0x28b8f0, imac 0x675ed0, m1 0x5a7354;
@@ -8706,7 +8706,7 @@ class GameObject : CCSpritePlus {
     cocos2d::ccColor3B editorColorForMode(int id) = win 0x29df70, imac 0x69a9c0, m1 0x5b8c90;
     void fastRotateObject(float rotation) = win inline, imac 0x69b530, m1 0x5b95bc;
     cocos2d::ccColor3B const& getActiveColorForMode(int id, bool mainColor) = win 0x29f070, imac 0x69c550, m1 0x5ba4b8;
-    const char* getBallFrame(int index) = win inline, imac 0x69a2a0, m1 0x5b850c;
+    const char* getBallFrame(int index) = win inline, imac 0x69a2a0, m1 0x5b850c, ios 0x2fdff0;
     cocos2d::CCRect getBoundingRect() = win inline, imac 0x68ccb0, m1 0x5ace4c, ios inline;
     cocos2d::CCPoint const& getBoxOffset() = win 0x29e6e0, imac 0x68cf10, m1 0x5ad058;
     std::string getColorFrame(std::string frame) = win 0x28d580;
@@ -8715,7 +8715,7 @@ class GameObject : CCSpritePlus {
     ZLayer getCustomZLayer() = win inline, imac 0x68fb10, m1 0x5afd28;
     std::string getGlowFrame(std::string frame) = win 0x28d640;
     bool getGroupDisabled() = win inline, imac 0x690000, m1 0x5b0220, ios 0x2fa8ec;
-    int getGroupID(int index) = win inline, imac 0x68fce0, m1 0x5aff04;
+    int getGroupID(int index) = win inline, imac 0x68fce0, m1 0x5aff04, ios inline;
     std::string getGroupString() = win inline, imac 0x690050, m1 0x5b025c;
     cocos2d::CCPoint const& getLastPosition() = win inline, imac 0x69c730, m1 0x5ba678, ios 0x2ff808;
     GJSpriteColor* getMainColor() = win inline, imac 0x69b730, m1 0x5b97ec;
@@ -8784,7 +8784,7 @@ class GameObject : CCSpritePlus {
     void setDefaultSecondaryColorMode(int id) = win 0x29ea70, imac 0x67adf0, m1 0x5a7eb4;
     void setGlowOpacity(unsigned char opacity) = win inline, imac 0x68e060, m1 0x5ae118;
     void setLastPosition(cocos2d::CCPoint const& position) = win inline, imac 0x69c740, m1 0x5ba680, ios 0x2ff810;
-    void setMainColorMode(int id) = win inline, imac 0x69b880, m1 0x5b991c;
+    void setMainColorMode(int id) = win inline, imac 0x69b880, m1 0x5b991c, ios 0x2ff100;
     void setSecondaryColorMode(int id) = win inline, imac 0x69b8b0, m1 0x5b993c, ios inline;
     void setupColorSprite(int id, bool mainColor) = win inline, imac 0x69a460, m1 0x5b86cc, ios inline;
     void setupPixelScale() = win 0x2c16b0, imac 0x45e470, m1 0x3cd9d4;
@@ -16370,7 +16370,7 @@ class LevelTools {
     static std::string fbURLForArtist(int id) = win 0x465f90, imac 0x4feb80, m1 0x45af7c;
     static int getAudioBPM(int id) = win inline, imac 0x4fef00, m1 0x45b2d4, ios inline;
     static std::string getAudioFileName(int id) = win 0x4633d0, imac 0x4fd2c0, m1 0x459948;
-    static std::string getAudioString(int id) = win 0x466470, imac 0x4fef20, m1 0x45b2f4;
+    static std::string getAudioString(int id) = win 0x466470, imac 0x4fef20, m1 0x45b2f4, ios 0x23d2ac;
     static std::string getAudioTitle(int id) = win 0x462870, imac 0x4fcd00, m1 0x4591f8, ios 0x23d14c;
     static bool getLastGameplayReversed() = win inline, imac 0x500520, m1 0x45c820, ios inline;
     static bool getLastGameplayRotated() = win inline, imac 0x500530, m1 0x45c82c, ios 0x23ded0;

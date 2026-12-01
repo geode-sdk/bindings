@@ -154,6 +154,13 @@ cocos2d::CCRect GameObject::getBoundingRect() {
     return cocos2d::CCRectApplyAffineTransform({ 0.f, 0.f, m_width, m_height }, this->nodeToParentTransform());
 }
 
+int GameObject::getGroupID(int index) {
+    if (index < 10 && m_groups) {
+        return (*m_groups)[index];
+    }
+    return 0;
+}
+
 cocos2d::CCRect GameObject::getOuterObjectRect() {
     if (m_isOrientedBoxDirty) this->updateOrientedBox();
     return m_orientedBox->getBoundingRect();
@@ -420,13 +427,6 @@ ZLayer GameObject::getCustomZLayer() {
 
 bool GameObject::getGroupDisabled() {
     return m_isGroupDisabled;
-}
-
-int GameObject::getGroupID(int index) {
-    if (index < 10 && m_groups) {
-        return (*m_groups)[index];
-    }
-    return 0;
 }
 
 std::string GameObject::getGroupString() {
