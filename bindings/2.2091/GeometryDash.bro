@@ -1158,7 +1158,7 @@ class BitmapFontCache : cocos2d::CCObject {
     cocos2d::CCDictionary* m_cache;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class BonusDropdown : cocos2d::CCNode {
     // virtual ~BonusDropdown();
 
@@ -1172,7 +1172,7 @@ class BonusDropdown : cocos2d::CCNode {
     cocos2d::CCScene* m_scene;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class BoomListLayer : cocos2d::CCLayerColor {
     // virtual ~BoomListLayer();
 
@@ -1461,7 +1461,7 @@ class CameraTriggerGameObject : EffectGameObject {
     float m_previewOpacity;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class CCAlertCircle : cocos2d::CCNode {
     // virtual ~CCAlertCircle();
 
@@ -1561,7 +1561,7 @@ class CCBlockLayer : cocos2d::CCLayerColor {
     bool m_forcePrioRegistered;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class CCCircleAlert : CCCircleWave {
     // virtual ~CCCircleAlert();
 
@@ -1615,7 +1615,7 @@ class CCContentLayer : cocos2d::CCLayerColor {
     virtual void setPosition(cocos2d::CCPoint const& position) = win 0x46c80, imac 0x8aa320, m1 0x79caf4, ios 0x221cf8;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class CCCountdown : cocos2d::CCSprite {
     // virtual ~CCCountdown();
 
@@ -2168,7 +2168,7 @@ class CCSpriteWithHue : cocos2d::CCSprite {
     int m_uLumLoc;
 }
 
-[[link(android)]]
+[[link(android), missing(ios)]]
 class CCTextInputMenu : cocos2d::CCLayer {
     virtual ~CCTextInputMenu() = win 0x4d250, imac 0x78fa0, m1 0x70a84;
 
@@ -6701,7 +6701,7 @@ class FileOperation {
     static void saveFile() = imac 0x7022e0, m1 0x6137e8;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class FileSaveManager : GManager {
     // virtual ~FileSaveManager();
 
@@ -7421,7 +7421,7 @@ class GameCell : TableViewCell {
     std::string m_gameLink;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class GameEffectsManager : cocos2d::CCNode {
     // virtual ~GameEffectsManager();
 
@@ -10797,7 +10797,7 @@ class GJBaseGameLayer : cocos2d::CCLayer, TriggerEffectDelegate {
     std::unordered_map<int, GameObject*> m_unk3680;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class GJBigSprite : cocos2d::CCNode {
     // virtual ~GJBigSprite();
 
@@ -10819,7 +10819,7 @@ class GJBigSprite : cocos2d::CCNode {
     bool m_unloadingAll;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class GJBigSpriteNode : cocos2d::CCNode {
     // virtual ~GJBigSpriteNode();
 
@@ -11274,7 +11274,7 @@ class GJEffectManager : cocos2d::CCNode {
     bool m_unk798;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class GJFlyGroundLayer : GJGroundLayer {
     // virtual ~GJFlyGroundLayer();
 
@@ -12210,7 +12210,7 @@ class GJLocalScore : cocos2d::CCObject {
     bool m_currentScore;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class GJMapObject : cocos2d::CCNode {
     // virtual ~GJMapObject();
 
@@ -12411,7 +12411,7 @@ class GJMGLayer : cocos2d::CCLayer {
     float m_ground2Offset;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class GJMoreGamesLayer : GJDropDownLayer {
     // virtual ~GJMoreGamesLayer();
     // GJMoreGamesLayer();
@@ -12697,7 +12697,7 @@ class GJPurchaseDelegate {
     virtual void didPurchaseItem(GJStoreItem* item) = inline;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class GJRateEditorSoundLayer : SetupTriggerPopup, UploadPopupDelegate, UploadActionDelegate, FLAlertLayerProtocol {
     // virtual ~GJRateEditorSoundLayer();
 
@@ -12754,7 +12754,7 @@ class GJRateLevelLayer : SetupTriggerPopup, UploadPopupDelegate, UploadActionDel
     cocos2d::CCPoint m_center;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class GJRateLevelListLayer : SetupTriggerPopup, UploadPopupDelegate, UploadActionDelegate, FLAlertLayerProtocol {
     // virtual ~GJRateLevelListLayer();
 
@@ -13826,7 +13826,7 @@ class GJValueTween {
     int m_controlID;
 }
 
-[[link(android), missing(ios)]]
+[[link(android), missing(win, ios)]]
 class GJWorldNode : cocos2d::CCNode {
     // virtual ~GJWorldNode();
 
@@ -15583,7 +15583,7 @@ class LevelEditorLayer : GJBaseGameLayer, LevelSettingsDelegate {
     std::string m_lastBackupString;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class LevelFeatureLayer : FLAlertLayer {
     // virtual ~LevelFeatureLayer();
 
@@ -17124,7 +17124,7 @@ class MoveStepPopup : EditorWindowPopup {
     void onReset(cocos2d::CCObject* sender) = win 0x2c9ad0, imac 0x98dbc0, m1 0x867f64;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class MPLobbyLayer : cocos2d::CCLayer, GJMPDelegate, UploadPopupDelegate, UploadActionDelegate, FLAlertLayerProtocol, TextInputDelegate {
     // virtual ~MPLobbyLayer();
 
@@ -17200,7 +17200,7 @@ class MultilineBitmapFont : cocos2d::CCSprite {
     bool m_disableColor;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class MultiplayerLayer : cocos2d::CCLayer {
     // virtual ~MultiplayerLayer();
 
@@ -19685,7 +19685,7 @@ class PointNode : cocos2d::CCObject {
     cocos2d::CCPoint m_point;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class PriceLabel : cocos2d::CCNode {
     // virtual ~PriceLabel();
 
@@ -19813,7 +19813,7 @@ class ProgressGameObject : EffectGameObject {
     bool m_useItemID;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class PromoInterstitial : FLAlertLayer {
     // virtual ~PromoInterstitial();
 
@@ -20550,7 +20550,7 @@ class SearchButton : cocos2d::CCSprite {
     cocos2d::CCSprite* m_icon;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class SecretGame01Layer : cocos2d::CCLayer {
     // virtual ~SecretGame01Layer() = m1 0x3dc158, imac 0x46cd20;
 
@@ -20825,7 +20825,7 @@ class SecretLayer5 : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol, 
     TextArea* m_messageArea;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class SecretLayer6 : cocos2d::CCLayer {
     // virtual ~SecretLayer6() = m1 0x3db294, imac 0x64bc50;
 
@@ -21119,7 +21119,7 @@ class SelectSFXSortLayer : FLAlertLayer {
     SelectSFXSortDelegate* m_delegate;
 }
 
-[[link(android)]]
+[[link(android), missing(win, ios)]]
 class SelectSmartTemplateLayer : GJDropDownLayer {
     // virtual ~SelectSmartTemplateLayer();
 
@@ -21753,7 +21753,7 @@ class SetupCameraOffsetTrigger : SetupTriggerPopup {
     CCMenuItemToggler* m_yOnlyToggler;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class SetupCameraRotatePopup : SetupTriggerPopup {
     // virtual ~SetupCameraRotatePopup();
 
@@ -21773,7 +21773,7 @@ class SetupCameraRotatePopup : SetupTriggerPopup {
     void updateCommandDegrees() = imac 0x4b7590, m1 0x41bd0c;
     void updateDegreesLabel();
     void updateDuration() = imac 0x4b7610, m1 0x41bd7c;
-    void updateDurLabel(bool decimals) = win 0x5ae670;
+    void updateDurLabel(bool decimals);
     void updateEasingLabel() = imac 0x4b7010, m1 0x41b81c;
     void updateEasingRateLabel();
     void updateMoveCommandEasing();
@@ -22004,7 +22004,7 @@ class SetupGradientPopup : SetupTriggerPopup {
     cocos2d::CCArray* m_gradientLabels;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class SetupGravityModPopup : FLAlertLayer {
     // virtual ~SetupGravityModPopup();
 
@@ -22425,7 +22425,7 @@ class SetupPlayerControlPopup : SetupTriggerPopup {
     bool init(PlayerControlGameObject* object, cocos2d::CCArray* objects) = win 0x5fdf40, imac 0x5a7db0, m1 0x4f641c;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class SetupPortalPopup : FLAlertLayer {
     // virtual ~SetupPortalPopup();
 
@@ -24135,7 +24135,7 @@ class SimplePlayer : cocos2d::CCSprite {
     bool m_iconLoaded;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class SlideInLayer : cocos2d::CCLayerColor {
     // virtual ~SlideInLayer();
 
@@ -25882,7 +25882,7 @@ class TutorialLayer : FLAlertLayer {
     CCMenuItemSpriteExtra* m_exitButton;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class TutorialPopup : FLAlertLayer {
     // virtual ~TutorialPopup();
 
@@ -26339,7 +26339,7 @@ class VideoOptionsLayer : FLAlertLayer {
     int m_currentResolution;
 }
 
-[[link(android)]]
+[[link(android), missing(win)]]
 class VirtualKeyboardNode : cocos2d::CCNode {
     // virtual ~VirtualKeyboardNode();
 
@@ -26372,7 +26372,7 @@ class VolumeChangeDelegate {
     virtual void volumeChanged() = inline;
 }
 
-[[link(android), missing(win)]]
+[[link(android), missing(win, ios)]]
 class WorldLevelPage : FLAlertLayer {
     // virtual ~WorldLevelPage();
 
