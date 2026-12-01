@@ -9141,7 +9141,7 @@ class GameOptionsLayer : GJOptionsLayer {
 [[link(android)]]
 class GameOptionsTrigger : EffectGameObject {
     GameOptionsTrigger() = inline;
-    virtual ~GameOptionsTrigger() = win 0x6382e0;
+    virtual ~GameOptionsTrigger() = win 0x6382e0, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static GameOptionsTrigger* create(char const* frame) = win inline, imac 0x18ede0, m1 0x150228;
 
@@ -9667,7 +9667,7 @@ class GauntletSelectLayer : cocos2d::CCLayer, BoomScrollLayerDelegate, LevelMana
 [[link(android)]]
 class GauntletSprite : cocos2d::CCNode {
     GauntletSprite() = inline;
-    virtual ~GauntletSprite() = win 0x80dc0;
+    virtual ~GauntletSprite() = win 0x80dc0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static GauntletSprite* create(GauntletType type, bool locked) = win inline, imac 0x37f480, m1 0x30a9f0, ios 0x2cfa20;
 
@@ -13705,7 +13705,7 @@ class GJUnlockableItem : cocos2d::CCObject {
 [[link(android)]]
 class GJUserMessage : cocos2d::CCNode {
     GJUserMessage() = inline;
-    virtual ~GJUserMessage() = win 0x218d00, ios 0xd5208;
+    virtual ~GJUserMessage() = win 0x218d00, imac 0x58d100, m1 0x4dd870, ios 0xd519c;
 
     static GJUserMessage* create() = win 0x26f3c0, imac 0x58d240, m1 0x4dd9a0;
     static GJUserMessage* create(cocos2d::CCDictionary* dict) = win 0x26e820, imac 0x568190, m1 0x4bb254;
@@ -13954,7 +13954,7 @@ class GooglePlayManager : cocos2d::CCNode {
 class GradientTriggerObject : EffectGameObject {
     GradientTriggerObject() = inline;
     [[unhookable(ios)]]
-    virtual ~GradientTriggerObject() = win 0x637b60, ios 0x42b2e8;
+    virtual ~GradientTriggerObject() = win 0x637b60, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static GradientTriggerObject* create() = win inline, imac 0x17b060, m1 0x140ab8;
 
@@ -14008,7 +14008,7 @@ class GraphicsReloadLayer : cocos2d::CCLayer {
 [[link(android)]]
 class GravityEffectSprite : cocos2d::CCSprite {
     GravityEffectSprite() = inline;
-    virtual ~GravityEffectSprite() = win 0x51b5a0;
+    virtual ~GravityEffectSprite() = win 0x51b5a0, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
     static GravityEffectSprite* create() = win inline, imac 0x7a190, m1 0x719ac, ios 0x13ebac;
 
@@ -19882,7 +19882,7 @@ class PurchaseItemPopup : FLAlertLayer {
 [[link(android)]]
 class RandTriggerGameObject : ChanceTriggerGameObject {
     RandTriggerGameObject() = inline;
-    virtual ~RandTriggerGameObject() = win 0x638130, ios 0x440b50;
+    virtual ~RandTriggerGameObject() = win 0x638130, imac 0x1d61f0, m1 0x18ab60, ios 0x440b50;
 
     static RandTriggerGameObject* create() = win inline, imac 0x1a3860, m1 0x161bc4;
 
@@ -19898,7 +19898,7 @@ class RandTriggerGameObject : ChanceTriggerGameObject {
 [[link(android)]]
 class RateDemonLayer : FLAlertLayer, UploadPopupDelegate, UploadActionDelegate {
     RateDemonLayer() = inline;
-    ~RateDemonLayer() = win inline, ios 0x4a88ec;
+    ~RateDemonLayer() = win inline, imac 0x2701e0, m1 0x216f64, ios 0x4a884c;
 
     static RateDemonLayer* create(int levelID) = win inline, ios 0x4a8924;
 
@@ -19931,7 +19931,7 @@ class RateLevelDelegate {
 [[link(android)]]
 class RateLevelLayer : FLAlertLayer {
     RateLevelLayer() = inline;
-    ~RateLevelLayer() = win inline, ios 0x67198;
+    ~RateLevelLayer() = win inline, imac 0x5946f0, m1 0x4e4600, ios 0x67124;
 
     static RateLevelLayer* create(int levelID) = win inline;
 
@@ -20338,7 +20338,7 @@ class RingObject : EffectGameObject {
 class RotateGameplayGameObject : EffectGameObject {
     RotateGameplayGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~RotateGameplayGameObject() = win 0x6385c0, ios 0x42b2e8;
+    virtual ~RotateGameplayGameObject() = win 0x6385c0, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static RotateGameplayGameObject* create() = win inline, imac 0x1d4010, m1 0x188f88;
 
@@ -21031,7 +21031,7 @@ class SelectListIconDelegate {
 [[link(android)]]
 class SelectListIconLayer : FLAlertLayer {
     SelectListIconLayer() = inline;
-    ~SelectListIconLayer() = win inline, ios 0x2e4b3c;
+    ~SelectListIconLayer() = win inline, imac 0x34cb50, m1 0x2dd118, ios 0x2e4ac8;
 
     static SelectListIconLayer* create(int difficulty) = win inline;
 
@@ -21054,7 +21054,7 @@ class SelectPremadeDelegate {
 [[link(android)]]
 class SelectPremadeLayer : FLAlertLayer {
     SelectPremadeLayer() = inline;
-    virtual ~SelectPremadeLayer() = win 0x599330, ios 0x6bf74;
+    virtual ~SelectPremadeLayer() = win 0x599330, imac 0x2f4a70, m1 0x289b24, ios 0x6bf74;
 
     static SelectPremadeLayer* create() = win inline;
 
@@ -21104,7 +21104,7 @@ class SelectSFXSortDelegate {
 [[link(android)]]
 class SelectSFXSortLayer : FLAlertLayer {
     SelectSFXSortLayer() = inline;
-    virtual ~SelectSFXSortLayer() = win 0x5a3f0;
+    virtual ~SelectSFXSortLayer() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
 
     static SelectSFXSortLayer* create(AudioSortType sortType) = win 0x620a60, imac 0x4342c0, m1 0x3aa9e0;
 
@@ -21163,7 +21163,7 @@ class SequenceTriggerGameObject : ChanceTriggerGameObject {
 [[link(android)]]
 class SetColorIDPopup : SetIDPopup, GJSpecialColorSelectDelegate {
     SetColorIDPopup() = inline;
-    virtual ~SetColorIDPopup() = win 0x399a00, ios 0x37bb9c;
+    virtual ~SetColorIDPopup() = win 0x399a00, imac 0x299020, m1 0x23caac, ios 0x37bb9c;
 
     static SetColorIDPopup* create(int id) = win inline;
 
@@ -23424,7 +23424,7 @@ class SFXChangelogPopup : ScrollViewPopup {
 [[link(android)]]
 class SFXFolderObject : SFXInfoObject {
     SFXFolderObject() = inline;
-    ~SFXFolderObject() = win inline, ios 0x1e3a5c;
+    ~SFXFolderObject() = win inline, imac 0x666ad0, m1 0x59f444, ios 0x1e3a20;
 
     static SFXFolderObject* create(int id, std::string name, int folderID) = win 0x4978a0, imac 0x6515c0, m1 0x58bdb8;
 
@@ -23481,7 +23481,7 @@ class SFXFolderPickerPopup : FLAlertLayer, SetTextPopupDelegate {
 [[link(android)]]
 class SFXInfoObject : cocos2d::CCObject {
     SFXInfoObject() = win 0x480b30, inline;
-    virtual ~SFXInfoObject() = win 0x480bc0, ios 0x1e395c;
+    virtual ~SFXInfoObject() = win 0x480bc0, imac 0x6668e0, m1 0x59f250, ios 0x1e3900;
 
     static SFXInfoObject* create(int id, std::string name, int folderID, int size, int duration) = win 0x4976d0, imac 0x652660, m1 0x58ce30;
 
@@ -23536,7 +23536,7 @@ class SFXSettingsPopup : GJOptionsLayer {
 [[link(android)]]
 class SFXTriggerGameObject : EffectGameObject {
     SFXTriggerGameObject() = win 0x638340, inline;
-    virtual ~SFXTriggerGameObject() = win 0x657870, ios 0x4326b4;
+    virtual ~SFXTriggerGameObject() = win 0x657870, imac 0x1aa460, m1 0x16771c, ios 0x432658;
 
     static SFXTriggerGameObject* create(char const* frame) = win inline, imac 0x1aa540, m1 0x16780c;
 
@@ -24506,7 +24506,7 @@ class SongsLayer : GJDropDownLayer {
 [[link(android)]]
 class SongTriggerGameObject : SFXTriggerGameObject {
     SongTriggerGameObject() = inline;
-    virtual ~SongTriggerGameObject() = win 0x6384c0, imac 0x1b1450, m1 0x16ce0c, ios 0x432658;
+    virtual ~SongTriggerGameObject() = win 0x6384c0, imac 0x1b1450, m1 0x16ce0c, ios 0x434518;
 
     static SongTriggerGameObject* create(char const* frame) = win inline, imac 0x1b1530, m1 0x16cefc;
 
