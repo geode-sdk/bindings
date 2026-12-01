@@ -119,8 +119,8 @@ jobs:
         docker run -d \
           --name builder \
           -v "$GITHUB_WORKSPACE:/src" -w /src \
-          -e GEODE_SDK=/src/geode
-          "ghcr.io/geode-sdk/tools:${{ matrix.config.image }}-latest" \
+          -e GEODE_SDK=/src/geode \
+          ghcr.io/geode-sdk/tools:${{ matrix.config.image }}-latest \
           sleep infinity
 
     - name: Configure CMake
