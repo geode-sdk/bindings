@@ -26,7 +26,7 @@ int scoreCompareUserCoins(void const* a, void const* b) = win 0x219050, imac 0x5
 
 [[link(android)]]
 class AccountBanPopup : SetupTriggerPopup, CommentAdminDelegate, UploadPopupDelegate, DropdownDelegate, AdminActionConfirmDelegate {
-	virtual ~AccountBanPopup();
+	virtual ~AccountBanPopup() = win 0xa65a0, imac 0x98e170, m1 0x868578, ios 0x53cf74;
 
 	static AccountBanPopup* create(int, std::string const&, int, int, int, int, int, int);
 
@@ -1022,7 +1022,7 @@ class AudioEffectsLayer : cocos2d::CCLayerColor {
 class AudioLineGuideGameObject : EffectGameObject {
     AudioLineGuideGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~AudioLineGuideGameObject() = win 0x637aa0, ios 0x42b2e8;
+    virtual ~AudioLineGuideGameObject() = win 0x637aa0, ios 0x42b2e8, imac 0x1d6190, m1 0x18ab30;
 
     static AudioLineGuideGameObject* create() = win inline, imac 0x1cbc80, m1 0x18220c;
 
@@ -1047,7 +1047,7 @@ class AutoBackupOptionsDelegate {
 
 [[link(android)]]
 class AutoBackupOptionsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
-    virtual ~AutoBackupOptionsPopup() = win 0x60ac50;
+    virtual ~AutoBackupOptionsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static AutoBackupOptionsPopup* create(AutoBackupOptionsDelegate*);
 
@@ -1066,7 +1066,7 @@ class AutoBackupOptionsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
 
 [[link(android), depends(CCIndexPath)]]
 class AutoBackupPopup : PagedListPopup, FLAlertLayerProtocol, AutoBackupOptionsDelegate {
-    virtual ~AutoBackupPopup() = win 0xc9870, ios 0x5338a0;
+    virtual ~AutoBackupPopup() = win 0xc9870, ios 0x5338a0, imac 0x983a30, m1 0x85d468;
 
     static AutoBackupPopup* create(int) = win 0xc9650, ios 0x52f9c8;
 
@@ -1118,7 +1118,7 @@ class AutoBackupPopup : PagedListPopup, FLAlertLayerProtocol, AutoBackupOptionsD
 [[link(android)]]
 class AutoSaveSettingsLayer : SetupTriggerPopup {
     AutoSaveSettingsLayer() = ios 0x168570;
-    virtual ~AutoSaveSettingsLayer() = win 0x9ad80, ios 0x167578;
+    virtual ~AutoSaveSettingsLayer() = win 0x9ad80, ios 0x167578, imac 0x5bbfb0, m1 0x5088e8;
 
     static AutoSaveSettingsLayer* create() = win 0x9ae60, ios 0x1675b0;
 
@@ -1310,7 +1310,7 @@ class BoomScrollLayerDelegate {
 [[link(android)]]
 class BrowseSmartKeyLayer : BrowseSmartTemplateLayer {
     BrowseSmartKeyLayer() = inline;
-    virtual ~BrowseSmartKeyLayer() = win 0x5ec120, ios 0x7b1fc;
+    virtual ~BrowseSmartKeyLayer() = win 0x5ec120, ios 0x7b1fc, imac 0x4e5590, m1 0x44423c;
 
     static BrowseSmartKeyLayer* create(GJSmartTemplate* smartTemplate, std::string prefabKey) = win inline, imac 0x4e5270, m1 0x443fa4;
 
@@ -1332,7 +1332,7 @@ class BrowseSmartKeyLayer : BrowseSmartTemplateLayer {
 [[link(android), depends(SmartPrefabResult)]]
 class BrowseSmartTemplateLayer : FLAlertLayer {
     BrowseSmartTemplateLayer() = win 0x5ec020, inline;
-    ~BrowseSmartTemplateLayer() = win 0x5ef780, ios 0x79bb8;
+    ~BrowseSmartTemplateLayer() = win 0x5ef780, ios 0x79bb8, imac 0x4e3670, m1 0x44260c;
 
     static BrowseSmartTemplateLayer* create(GJSmartTemplate* smartTemplate, SmartBrowseFilter browseFilter) = win inline;
 
@@ -1362,7 +1362,7 @@ class BrowseSmartTemplateLayer : FLAlertLayer {
 [[link(android)]]
 class ButtonPage : cocos2d::CCLayer {
     ButtonPage() = inline;
-    virtual ~ButtonPage() = win 0x77c70, imac 0x78fa0, m1 0x70a84;
+    virtual ~ButtonPage() = win 0x77c70, imac 0x78fa0, m1 0x70a84, ios 0x30a50;
 
     static ButtonPage* create(cocos2d::CCArray* objects, cocos2d::CCPoint position, int rows, float spacing) = win 0x177dc0, imac 0x6b48e0, m1 0x5ce0bc;
 
@@ -1509,7 +1509,7 @@ class CCAnimatedSprite : cocos2d::CCSprite {
 
 [[link(android)]]
 class CCAnimateFrameCache : cocos2d::CCObject {
-    virtual ~CCAnimateFrameCache() = win 0x44f00, ios 0x245464;
+    virtual ~CCAnimateFrameCache() = win 0x44f00, ios 0x245464, imac 0x598010, m1 0x4e7840;
 
     static CCAnimateFrameCache* get() = inline;
     static CCAnimateFrameCache* sharedSpriteFrameCache() = win 0x44fe0, imac 0x597e90, m1 0x4e76e8, ios 0x245360;
@@ -1703,7 +1703,7 @@ class CCLightFlash : cocos2d::CCNode {
 [[link(android)]]
 class CCLightStrip : cocos2d::CCNode {
     CCLightStrip() = inline;
-    virtual ~CCLightStrip() = win 0x47080;
+    virtual ~CCLightStrip() = win 0x47080, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static CCLightStrip* create(float width, float toWidth, float toHeight, float duration, float delay) = win inline, imac 0x502cf0, m1 0x45e9a0;
 
@@ -1838,7 +1838,7 @@ class CCMenuItemToggler : cocos2d::CCMenuItem {
 [[link(android)]]
 class CCMoveCNode : cocos2d::CCObject {
     CCMoveCNode() = inline;
-    virtual ~CCMoveCNode() = win 0x362450;
+    virtual ~CCMoveCNode() = win 0x362450, imac 0x2da990, m1 0x2762c4, ios 0x181cc;
 
     static CCMoveCNode* create() = win inline, imac 0x2cf270, m1 0x26d338;
 
@@ -1880,7 +1880,7 @@ class CCMoveCNode : cocos2d::CCObject {
 
 [[link(android)]]
 class CCNodeContainer : cocos2d::CCNode {
-    virtual ~CCNodeContainer() = win 0x353030;
+    virtual ~CCNodeContainer() = win 0x353030, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static CCNodeContainer* create() = win 0x352fa0, imac 0xf0010, m1 0xd0cbc;
 
@@ -2016,7 +2016,7 @@ class CCSpriteGrayscale : CCSpriteWithHue {
 [[link(android)]]
 class CCSpritePart : CCSpritePlus {
     CCSpritePart() = win 0x49580, inline;
-    virtual ~CCSpritePart() = win 0x495f0, ios 0x87f40;
+    virtual ~CCSpritePart() = win 0x495f0, ios 0x87f40, imac 0x35edf0, m1 0x2edcd0;
 
     static CCSpritePart* create(cocos2d::CCTexture2D* texture) = win inline, imac 0x35da90, m1 0x2ec928;
     static CCSpritePart* createWithSpriteFrameName(char const* frame) = win inline, imac 0x35d910, m1 0x2ec7c8;
@@ -2322,7 +2322,7 @@ class CCTextInputNode : cocos2d::CCLayer, cocos2d::CCIMEDelegate, cocos2d::CCTex
 
 [[link(android)]]
 class CCURLObject : cocos2d::CCObject {
-    virtual ~CCURLObject() = win 0x276270;
+    virtual ~CCURLObject() = win 0x276270, imac 0x3778c0, m1 0x303b0c, ios 0x3bbcc0;
 
     static CCURLObject* create(std::string name, std::string url) = win 0x2760e0, imac 0x35fc70, m1 0x2ee998, ios 0x3ae8b4;
 
@@ -2453,7 +2453,7 @@ class CharacterColorPage : FLAlertLayer {
 [[link(android)]]
 class CheckpointGameObject : EffectGameObject {
     CheckpointGameObject() = inline;
-    virtual ~CheckpointGameObject() = win 0x637aa0, ios 0x436054;
+    virtual ~CheckpointGameObject() = win 0x637aa0, ios 0x436054, imac 0x1b5b60, m1 0x170ae8;
 
     static CheckpointGameObject* create() = win inline, imac 0x1b5b90, m1 0x170b00;
 
@@ -2521,7 +2521,7 @@ class CheckpointObject : cocos2d::CCNode {
 
 [[link(android)]]
 class ClearPlatformerSavesOptionsPopup : SetupTriggerPopup {
-    virtual ~ClearPlatformerSavesOptionsPopup() = win 0x60ac50;
+    virtual ~ClearPlatformerSavesOptionsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static ClearPlatformerSavesOptionsPopup* create();
 
@@ -2534,7 +2534,7 @@ class ClearPlatformerSavesOptionsPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class ClearPlatformerSavesPopup : FLAlertLayer, FLAlertLayerProtocol {
-    virtual ~ClearPlatformerSavesPopup() = win 0xa3130, ios 0x4a9b70;
+    virtual ~ClearPlatformerSavesPopup() = win 0xa3130, ios 0x4a9b70, imac 0x8b3f30, m1 0x7a52c0;
 
     static ClearPlatformerSavesPopup* create();
 
@@ -2556,7 +2556,7 @@ class ClearPlatformerSavesPopup : FLAlertLayer, FLAlertLayerProtocol {
 
 [[link(android)]]
 class CollisionBlockPopup : SetupTriggerPopup {
-    virtual ~CollisionBlockPopup() = win 0xa4b10, ios 0x8eb2c;
+    virtual ~CollisionBlockPopup() = win 0xa4b10, ios 0x8eb2c, imac 0x272470, m1 0x218f54;
 
     static CollisionBlockPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0xa4be0, ios 0x8eb64;
 
@@ -2582,7 +2582,7 @@ class CollisionTriggerAction {
 [[link(android)]]
 class ColorAction : cocos2d::CCObject {
     ColorAction() = inline;
-    virtual ~ColorAction() = win 0x3623d0;
+    virtual ~ColorAction() = win 0x3623d0, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static ColorAction* create() = win 0x363310, imac 0x2c3f90, m1 0x263a48, ios 0xd918;
     static ColorAction* create(cocos2d::ccColor3B color, bool blending, int playerColor) = win inline, imac 0x2c4190, m1 0x263bf8, ios inline;
@@ -2664,7 +2664,7 @@ class ColorAction2 {
 [[link(android)]]
 class ColorActionSprite : cocos2d::CCNode {
     ColorActionSprite() = inline;
-    virtual ~ColorActionSprite() = win 0x47080;
+    virtual ~ColorActionSprite() = win 0x47080, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static ColorActionSprite* create() = win inline, imac 0x2c3cf0, m1 0x2637e8;
 
@@ -2680,7 +2680,7 @@ class ColorActionSprite : cocos2d::CCNode {
 
 [[link(android)]]
 class ColorChannelSprite : cocos2d::CCSprite {
-    virtual ~ColorChannelSprite() = win 0x3624a0;
+    virtual ~ColorChannelSprite() = win 0x3624a0, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
     static ColorChannelSprite* create() = win 0x362d80, imac 0x2c3630, m1 0x263150, ios 0xd13c;
 
@@ -2970,7 +2970,7 @@ class CommentUploadDelegate {
 
 [[link(android)]]
 class CommunityCreditNode : cocos2d::CCNode {
-    virtual ~CommunityCreditNode() = win 0x12cd90, ios 0x235090;
+    virtual ~CommunityCreditNode() = win 0x12cd90, ios 0x235090, imac 0x309680, m1 0x29cc28;
 
     static CommunityCreditNode* create(int unlockType, int iconID, int unknown, std::string author) = win 0x12ceb0, imac 0x309700, m1 0x29ccc0;
 
@@ -2985,7 +2985,7 @@ class CommunityCreditNode : cocos2d::CCNode {
 [[link(android)]]
 class CommunityCreditsPage : FLAlertLayer {
     CommunityCreditsPage() = inline;
-    ~CommunityCreditsPage() = win inline, ios 0x23523c;
+    ~CommunityCreditsPage() = win inline, ios 0x23523c, imac 0x309930, m1 0x29ceb8;
 
     static CommunityCreditsPage* create() = win inline;
 
@@ -3051,7 +3051,7 @@ class ConfigureHSVWidget : cocos2d::CCNode, TextInputDelegate {
 
 [[link(android)]]
 class ConfigureValuePopup : FLAlertLayer {
-    virtual ~ConfigureValuePopup() = win 0x1318b0, ios 0x1ce4a8;
+    virtual ~ConfigureValuePopup() = win 0x1318b0, ios 0x1ce4a8, imac 0x700db0, m1 0x612418;
 
     static ConfigureValuePopup* create(ConfigureValuePopupDelegate* delegate, float value, float minimum, float maximum, std::string title, std::string description, int type) = win 0x131960, imac 0x700e30, m1 0x612450;
 
@@ -3084,7 +3084,7 @@ class ConfigureValuePopupDelegate {
 
 [[link(android)]]
 class ControllerInputNode : cocos2d::CCNode {
-    virtual ~ControllerInputNode() = win 0x448080;
+    virtual ~ControllerInputNode() = win 0x448080, imac 0x8b6250, m1 0x7a73f4, ios 0x4ab628;
 
     static ControllerInputNode* create(InputCaptureDelegate*, cocos2d::CCSize const&) = ios 0x4ab4c4;
 
@@ -3119,7 +3119,7 @@ class ControlMenuTouch {
 
 [[link(android)]]
 class ControlSlotsPopup : SetupTriggerPopup {
-    virtual ~ControlSlotsPopup() = win 0x60ac50;
+    virtual ~ControlSlotsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static ControlSlotsPopup* create(TouchControlEditLayer*, bool) = imac 0x97b9d0, m1 0x855d3c;
 
@@ -3180,7 +3180,7 @@ class CountTriggerGameObject : EffectGameObject {
 [[link(android)]]
 class CreateGuidelinesLayer : FLAlertLayer, FLAlertLayerProtocol {
     CreateGuidelinesLayer() = win 0x132b20, inline;
-    ~CreateGuidelinesLayer() = win 0x132ce0, ios 0x84a18;
+    ~CreateGuidelinesLayer() = win 0x132ce0, ios 0x84a18, imac 0x50c720, m1 0x467d5c;
 
     static CreateGuidelinesLayer* create(CustomSongDelegate* delegate, AudioGuidelinesType type) = win inline, imac 0x50c7a0, m1 0x467f68;
 
@@ -3627,7 +3627,7 @@ class CustomizeObjectLayer : FLAlertLayer, HSVWidgetDelegate, ColorSelectDelegat
 [[link(android)]]
 class CustomizeObjectSettingsPopup : SetupTriggerPopup {
     CustomizeObjectSettingsPopup() = inline;
-    virtual ~CustomizeObjectSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4;
+    virtual ~CustomizeObjectSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static CustomizeObjectSettingsPopup* create(GameObject* object, cocos2d::CCArray* objects, CustomizeObjectLayer* layer) = win inline, imac 0x1dab50, m1 0x18ed9c;
 
@@ -3713,7 +3713,7 @@ class CustomSFXImportEntry {
 
 [[link(android)]]
 class CustomSFXRowMenu : cocos2d::CCMenu {
-    virtual ~CustomSFXRowMenu() = win 0x15ff10, ios 0x189760;
+    virtual ~CustomSFXRowMenu() = win 0x15ff10, ios 0x189760, imac 0x2efe50, m1 0x285a80;
 
     static CustomSFXRowMenu* create();
 
@@ -3722,7 +3722,7 @@ class CustomSFXRowMenu : cocos2d::CCMenu {
 
 [[link(android)]]
 class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProtocol {
-    virtual ~CustomSFXWidget() = win 0x15fe40, ios 0x38adb8;
+    virtual ~CustomSFXWidget() = win 0x15fe40, ios 0x38adb8, imac 0x6b4f90, m1 0x5ce704;
 
     static CustomSFXWidget* create(SFXInfoObject*, CustomSFXDelegate*, bool, bool, bool, bool, bool, bool, bool) = win 0x160070, imac 0x6b5270, m1 0x5ce9c8, ios 0x38afe4;
 
@@ -4024,7 +4024,7 @@ class DailyLevelPage : FLAlertLayer, FLAlertLayerProtocol, GJDailyLevelDelegate,
 [[link(android)]]
 class DailyRecallUnlockPopup : FLAlertLayer {
     DailyRecallUnlockPopup() = inline;
-    virtual ~DailyRecallUnlockPopup() = win 0x5a3f0;
+    virtual ~DailyRecallUnlockPopup() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
 
     static DailyRecallUnlockPopup* create(FLAlertLayerProtocol*, GJGameLevel*) = win inline, imac 0x98a160, m1 0x864888, ios 0x53a23c;
 
@@ -4035,7 +4035,7 @@ class DailyRecallUnlockPopup : FLAlertLayer {
 class DashRingObject : RingObject {
     DashRingObject() = inline;
     [[unhookable(ios)]]
-    virtual ~DashRingObject() = win 0x637a40, ios 0x3028ec;
+    virtual ~DashRingObject() = win 0x637a40, ios 0x3028ec, imac 0x1d6190, m1 0x18ab30;
 
     static DashRingObject* create(char const* frame) = win inline, imac 0x195690, m1 0x155b64;
 
@@ -4058,7 +4058,7 @@ class DashRingObject : RingObject {
 
 [[link(android)]]
 class DeathHistogram : cocos2d::CCNode {
-    virtual ~DeathHistogram() = win 0x1107a0;
+    virtual ~DeathHistogram() = win 0x1107a0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static DeathHistogram* create(cocos2d::CCSize) = win 0x111400;
 
@@ -4085,7 +4085,7 @@ class DeathHistogram : cocos2d::CCNode {
 
 [[link(android)]]
 class DeathMarkerLayer : cocos2d::CCNode {
-    virtual ~DeathMarkerLayer() = win 0x114d80, ios 0x4b1004;
+    virtual ~DeathMarkerLayer() = win 0x114d80, ios 0x4b1004, imac 0x8bea00, m1 0x7ae71c;
 
     static DeathMarkerLayer* create(std::vector<int> const&, cocos2d::ccColor3B, bool, bool, cocos2d::CCRect const&, int, int, float, float, float, int, int, cocos2d::CCNode*, bool, bool) = imac 0x8bc170, m1 0x7ac7dc;
 
@@ -4128,7 +4128,7 @@ class DeathMarkerLayer : cocos2d::CCNode {
 
 [[link(android)]]
 class DeathMarkerSettingsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
-    virtual ~DeathMarkerSettingsPopup() = win 0x60ac50;
+    virtual ~DeathMarkerSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static DeathMarkerSettingsPopup* create(GJGameLevel*) = imac 0x8c6640, m1 0x7b5574, ios 0x4b68ac;
 
@@ -4161,7 +4161,7 @@ class DeathMarkerSettingsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
 
 [[link(android)]]
 class DeathStatsPopup : SetupTriggerPopup {
-    virtual ~DeathStatsPopup() = win 0x11e320, ios 0x4b808c;
+    virtual ~DeathStatsPopup() = win 0x11e320, ios 0x4b808c, imac 0x8c86b0, m1 0x7b70ac;
 
     static DeathStatsPopup* create(LevelEditorLayer*) = ios 0x4b80c4;
 
@@ -4187,7 +4187,7 @@ class DeathStatsPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class DeathTrackerOptionsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
-    virtual ~DeathTrackerOptionsPopup() = win 0x60ac50;
+    virtual ~DeathTrackerOptionsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static DeathTrackerOptionsPopup* create(GJGameLevel*, DeathTrackerPopup*);
 
@@ -4298,7 +4298,7 @@ class DemonFilterDelegate {
 [[link(android)]]
 class DemonFilterSelectLayer : FLAlertLayer {
     DemonFilterSelectLayer() = inline;
-    ~DemonFilterSelectLayer() = win inline, ios 0x5f958;
+    ~DemonFilterSelectLayer() = win inline, ios 0x5f958, imac 0x70be80, m1 0x61cba0;
 
     static DemonFilterSelectLayer* create() = win inline, imac 0x708450, m1 0x6195c4, ios 0x5cdb4;
 
@@ -4482,7 +4482,7 @@ class DrawGridLayer : cocos2d::CCLayer {
 
 [[link(android), depends(DropdownListStyle)]]
 class Dropdown : cocos2d::CCNode, DropdownListPopupOwner {
-    virtual ~Dropdown() = win 0x120620, ios 0x4c2268;
+    virtual ~Dropdown() = win 0x120620, ios 0x4c2268, imac 0x8d97a0, m1 0x7c6690;
 
     static Dropdown* create(FLAlertLayer* parent, cocos2d::CCMenu* menu, std::vector<std::string> const& items, int selectedIndex, float width, DropdownDelegate* delegate, int tag) = win 0x120700, imac 0x8d9960, m1 0x7c6828;
 
@@ -4577,7 +4577,7 @@ class DTStatSeg {
 [[link(android)]]
 class DungeonBarsSprite : cocos2d::CCNode {
     DungeonBarsSprite() = inline;
-    virtual ~DungeonBarsSprite() = win 0x80dc0, ios 0x17c58;
+    virtual ~DungeonBarsSprite() = win 0x80dc0, ios 0x17c58, imac 0x56a80, m1 0x505d4;
 
     static DungeonBarsSprite* create() = win inline, imac 0x49dba0, m1 0x405b10;
 
@@ -4855,7 +4855,7 @@ class EditorPauseLayer : CCBlockLayer, FLAlertLayerProtocol, VolumeChangeDelegat
 [[link(android)]]
 class EditorSFXActionConfigLayer : SetupTriggerPopup, SFXBrowserDelegate {
     EditorSFXActionConfigLayer() = win inline, ios 0x4c7364;
-    virtual ~EditorSFXActionConfigLayer() = win 0x183430, ios 0x4c5d84;
+    virtual ~EditorSFXActionConfigLayer() = win 0x183430, ios 0x4c5d84, imac 0x8df140, m1 0x7cb874;
 
     static EditorSFXActionConfigLayer* create(int actionId, EditorSoundsLayer* layer) = win inline, imac 0x8df1c0, m1 0x7cb8ac, ios 0x4c5dbc;
 
@@ -4966,7 +4966,7 @@ class EditorSFXManager {
 
 [[link(android)]]
 class EditorSFXSettingsPopup : SetupTriggerPopup {
-    virtual ~EditorSFXSettingsPopup() = win 0x60ac50;
+    virtual ~EditorSFXSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static EditorSFXSettingsPopup* create(int);
 
@@ -4980,7 +4980,7 @@ class EditorSFXSettingsPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class EditorSoundBrowserLayer : SetupTriggerPopup, EditorSoundListDelegate, EditorSoundConfigCellDelegate, TableViewCellDelegate, SetTextPopupDelegate {
-    virtual ~EditorSoundBrowserLayer() = win 0x18d880, ios 0x4ccf8c;
+    virtual ~EditorSoundBrowserLayer() = win 0x18d880, ios 0x4ccf8c, imac 0x8f0170, m1 0x7d8c1c;
 
     static EditorSoundBrowserLayer* create(std::string, EditorSoundsLayer*) = win 0x18da30;
 
@@ -5033,7 +5033,7 @@ class EditorSoundBrowserLayer : SetupTriggerPopup, EditorSoundListDelegate, Edit
 [[link(android)]]
 class EditorSoundConfigCell : TableViewCell {
     EditorSoundConfigCell(char const*, float, float) = win 0x190600;
-    virtual ~EditorSoundConfigCell() = win 0x190690, ios 0x4ce520;
+    virtual ~EditorSoundConfigCell() = win 0x190690, ios 0x4ce520, imac 0x8f1e40, m1 0x7da634;
 
     static EditorSoundConfigCell* create(float, float);
 
@@ -5058,7 +5058,7 @@ class EditorSoundConfigCellDelegate {
 
 [[link(android)]]
 class EditorSoundConfigInfoLayer : SetupTriggerPopup, EditorSoundDownloadDelegate, EditorSoundDeleteDelegate, FLAlertLayerProtocol, AdminActionConfirmDelegate, LikeItemDelegate, SoundPackDescDelegate, UploadActionDelegate, UploadPopupDelegate, MusicDownloadDelegate {
-    virtual ~EditorSoundConfigInfoLayer() = win 0x191db0, ios 0x4d1700;
+    virtual ~EditorSoundConfigInfoLayer() = win 0x191db0, ios 0x4d1700, imac 0x8f5940, m1 0x7ddc58;
 
     static EditorSoundConfigInfoLayer* create(GJEditorSoundConfig*, EditorSoundInfoKind, EditorSoundBrowserLayer*) = win 0x191b80;
 
@@ -5138,7 +5138,7 @@ class EditorSoundConfigInfoLayer : SetupTriggerPopup, EditorSoundDownloadDelegat
 
 [[link(android)]]
 class EditorSoundConfigUploadPopup : SetupTriggerPopup, EditorSoundUploadDelegate {
-    virtual ~EditorSoundConfigUploadPopup() = win 0x19a690, ios 0x4d6390;
+    virtual ~EditorSoundConfigUploadPopup() = win 0x19a690, ios 0x4d6390, imac 0x8fc170, m1 0x7e3bd0;
 
     static EditorSoundConfigUploadPopup* create(GJEditorSoundConfig*, EditorSoundConfigInfoLayer*);
 
@@ -5195,7 +5195,7 @@ class EditorSoundListDelegate {
 [[link(android)]]
 class EditorSoundsLayer : TabbedPopupLayer {
     EditorSoundsLayer() = ios 0x4d89a8;
-    virtual ~EditorSoundsLayer() = win 0x19c7b0, ios 0x4d7004;
+    virtual ~EditorSoundsLayer() = win 0x19c7b0, ios 0x4d7004, imac 0x8fd200, m1 0x7e4a2c;
 
     static EditorSoundsLayer* create(EditorUI*) = win 0x19ca70, ios 0x4d703c;
 
@@ -6299,7 +6299,7 @@ class EndPortalObject : GameObject {
 [[link(android)]]
 class EndTriggerGameObject : EffectGameObject {
     EndTriggerGameObject() = inline;
-    virtual ~EndTriggerGameObject() = win 0x637e10;
+    virtual ~EndTriggerGameObject() = win 0x637e10, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static EndTriggerGameObject* create() = win inline, imac 0x1bcaa0, m1 0x176408;
 
@@ -6414,7 +6414,7 @@ class EnhancedGameObject : GameObject {
 [[link(android)]]
 class EnhancedTriggerObject : EffectGameObject {
     EnhancedTriggerObject() = inline;
-    virtual ~EnhancedTriggerObject() = win 0x637aa0;
+    virtual ~EnhancedTriggerObject() = win 0x637aa0, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static EnhancedTriggerObject* create(char const* frame) = win inline, imac 0x19d100, m1 0x15c410;
 
@@ -6622,7 +6622,7 @@ class EnterEffectObject : EffectGameObject {
 [[link(android)]]
 class EventLinkTrigger : EffectGameObject {
     EventLinkTrigger() = inline;
-    virtual ~EventLinkTrigger() = win 0x638520, ios 0x434910;
+    virtual ~EventLinkTrigger() = win 0x638520, ios 0x434910, imac 0x1b2190, m1 0x16d908;
 
     static EventLinkTrigger* create() = win inline, imac 0x1b2240, m1 0x16d99c;
 
@@ -6662,7 +6662,7 @@ class ExplodeItemNode : cocos2d::CCNode {
 [[link(android)]]
 class ExplodeItemSprite : cocos2d::CCSprite {
     ExplodeItemSprite() = inline;
-    virtual ~ExplodeItemSprite() = win 0x4dd120;
+    virtual ~ExplodeItemSprite() = win 0x4dd120, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
     static ExplodeItemSprite* create() = win inline, imac 0x1f7b20, m1 0x1a96cc;
 
@@ -6718,7 +6718,7 @@ class FileSaveManager : GManager {
 
 [[link(android)]]
 class FindBPMLayer : CreateGuidelinesLayer {
-    virtual ~FindBPMLayer() = win 0x132ce0, ios 0x86c24;
+    virtual ~FindBPMLayer() = win 0x132ce0, ios 0x86c24, imac 0x50efc0, m1 0x46a6cc;
 
     static FindBPMLayer* create(int songID) = win 0x134e30;
 
@@ -6741,7 +6741,7 @@ class FindBPMLayer : CreateGuidelinesLayer {
 
 [[link(android)]]
 class FindObjectOptionsLayer : GJOptionsLayer {
-    virtual ~FindObjectOptionsLayer() = win 0x39ab40, ios 0x1f8a34;
+    virtual ~FindObjectOptionsLayer() = win 0x39ab40, ios 0x1f8a34, imac 0x25e370, m1 0x206190;
 
     static FindObjectOptionsLayer* create() = ios 0x4ddb8c;
 
@@ -6752,7 +6752,7 @@ class FindObjectOptionsLayer : GJOptionsLayer {
 [[link(android)]]
 class FindObjectPopup : EditorWindowPopup {
     FindObjectPopup() = inline;
-    virtual ~FindObjectPopup() = win 0x180260, ios 0x4dd518;
+    virtual ~FindObjectPopup() = win 0x180260, ios 0x4dd518, imac 0x905e30, m1 0x7ecca4;
 
     static FindObjectPopup* create(EditorUI*) = win inline;
 
@@ -7033,7 +7033,7 @@ class FMODAudioState {
 
 [[link(android)]]
 class FMODLevelVisualizer : cocos2d::CCNode {
-    virtual ~FMODLevelVisualizer() = win 0x80dc0;
+    virtual ~FMODLevelVisualizer() = win 0x80dc0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static FMODLevelVisualizer* create() = win 0x3a9af0, imac 0x29daa0, m1 0x240f5c, ios 0x37efa4;
 
@@ -7078,7 +7078,7 @@ class FMODQueuedEffect {
 
 [[link(android)]]
 class FollowRewardPage : FLAlertLayer, FLAlertLayerProtocol, GameRateDelegate, RewardedVideoDelegate {
-    virtual ~FollowRewardPage() = win 0x20ace0, ios 0x4a6b24;
+    virtual ~FollowRewardPage() = win 0x20ace0, ios 0x4a6b24, imac 0x40bf50, m1 0x3851d0;
 
     static FollowRewardPage* create() = win 0x20ae50;
 
@@ -7108,7 +7108,7 @@ class FollowUserDelegate {
 [[link(android)]]
 class FontObject : cocos2d::CCObject {
     FontObject() = inline;
-    virtual ~FontObject() = win 0x3e130;
+    virtual ~FontObject() = win 0x3e130, imac 0x204a40, m1 0x1b5554, ios 0x3904e0;
 
     static FontObject* createWithConfigFile(char const* font, float scale) = win inline, imac 0x203a00, m1 0x1b4884;
 
@@ -7125,7 +7125,7 @@ class FontObject : cocos2d::CCObject {
 [[link(android)]]
 class FontPreviewCell : TableViewCell {
     FontPreviewCell(char const*, float, float);
-    virtual ~FontPreviewCell() = win 0x89d10, ios 0x13ba14;
+    virtual ~FontPreviewCell() = win 0x89d10, ios 0x13ba14, imac 0x2435c0, m1 0x1edea4;
 
     virtual bool init() = win 0x3ff70, imac 0x96f8a0, m1 0x84ba00, ios 0x315a0c;
     virtual void draw() = win 0x58dd60, imac 0x96fc60, m1 0x84bd94, ios 0x315d98;
@@ -7141,7 +7141,7 @@ class FontPreviewCell : TableViewCell {
 [[link(android)]]
 class ForceBlockGameObject : EffectGameObject {
     ForceBlockGameObject() = inline;
-    virtual ~ForceBlockGameObject() = win 0x637a40;
+    virtual ~ForceBlockGameObject() = win 0x637a40, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static ForceBlockGameObject* create(char const* frame) = win inline, imac 0x1ccca0, m1 0x182f18;
 
@@ -7256,7 +7256,7 @@ class FriendPickerDelegate {
 
 [[link(android)]]
 class FriendPickerPopup : PagedListPopup, VirtualRowSource, UserListDelegate {
-    virtual ~FriendPickerPopup() = win 0xd3780, ios 0x502f50;
+    virtual ~FriendPickerPopup() = win 0xd3780, ios 0x502f50, imac 0x93c3f0, m1 0x81d490;
 
     static FriendPickerPopup* create(FriendPickerDelegate*, bool, bool, bool, bool) = win 0xe6ab0, ios 0x4f6768;
 
@@ -7307,7 +7307,7 @@ class FriendRequestDelegate {
 [[link(android)]]
 class FriendRequestPopup : FLAlertLayer, UploadActionDelegate, UploadPopupDelegate, FLAlertLayerProtocol {
     FriendRequestPopup() = ios 0x38166c;
-    virtual ~FriendRequestPopup() = win 0x399480, ios 0x3779dc;
+    virtual ~FriendRequestPopup() = win 0x399480, ios 0x3779dc, imac 0x290ce0, m1 0x234ea4;
 
     static FriendRequestPopup* create(GJFriendRequest* request, bool sent) = win 0x3a1590, imac 0x291020, m1 0x2350cc, ios 0x377a14;
 
@@ -7337,7 +7337,7 @@ class FriendRequestPopup : FLAlertLayer, UploadActionDelegate, UploadPopupDelega
 
 [[link(android)]]
 class FriendRowEdges : cocos2d::CCNode {
-    virtual ~FriendRowEdges() = win 0x80dc0;
+    virtual ~FriendRowEdges() = win 0x80dc0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     virtual void draw() = win 0x213020, imac 0x738090, m1 0x645e44, ios 0x273e20;
 
@@ -8087,7 +8087,7 @@ class GameLevelOptionsLayer : GJOptionsLayer, FLAlertLayerProtocol {
 [[link(android), depends(UIButtonConfig)]]
 class GameManager : GManager {
     GameManager() = win 0x275a10, ios 0x3bbd64;
-    virtual ~GameManager() = win 0x2880c0, ios 0x3bbca8;
+    virtual ~GameManager() = win 0x2880c0, ios 0x3bbca8, imac 0x377520, m1 0x303838;
 
     /// Gets the active GameManager
     /// @returns The current instance pointer of the GameManager
@@ -9090,7 +9090,7 @@ class GameObject : CCSpritePlus {
 
 [[link(android)]]
 class GameObjectCopy : cocos2d::CCObject {
-    virtual ~GameObjectCopy() = win 0x409dc0, ios 0x40c20c;
+    virtual ~GameObjectCopy() = win 0x409dc0, ios 0x40c20c, imac 0xd69b0, m1 0xbd4e0;
 
     static GameObjectCopy* create(GameObject* object) = win 0x409e20, imac 0xb2d90, m1 0xa0cd0;
 
@@ -10840,7 +10840,7 @@ class GJChallengeDelegate {
 
 [[link(android)]]
 class GJChallengeItem : cocos2d::CCObject {
-    virtual ~GJChallengeItem() = win 0x2d6800, ios 0x3df228;
+    virtual ~GJChallengeItem() = win 0x2d6800, ios 0x3df228, imac 0x56790, m1 0x502ec;
 
     static GJChallengeItem* create() = win inline, imac 0x562e0, m1 0x4fe8c, ios 0x3dedcc;
     static GJChallengeItem* create(GJChallengeType challengeType, int goal, int reward, int timeLeft, std::string questName) = win 0x2f9900, imac 0x56180, m1 0x4fd3c, ios 0x3decc8;
@@ -10867,7 +10867,7 @@ class GJChallengeItem : cocos2d::CCObject {
 
 [[link(android)]]
 class GJChestSprite : cocos2d::CCSprite {
-    virtual ~GJChestSprite() = win 0x561c30, ios 0x25dcb4;
+    virtual ~GJChestSprite() = win 0x561c30, ios 0x25dcb4, imac 0x202f30, m1 0x1b3e88;
 
     static GJChestSprite* create(int chestType) = win 0x566f50, imac 0x200390, m1 0x1b14d8, ios 0x25b6d8;
 
@@ -10884,7 +10884,7 @@ class GJChestSprite : cocos2d::CCSprite {
 
 [[link(android)]]
 class GJColorSetupLayer : FLAlertLayer, ColorSelectDelegate, FLAlertLayerProtocol {
-    virtual ~GJColorSetupLayer() = win 0x35e900, ios 0x220dbc;
+    virtual ~GJColorSetupLayer() = win 0x35e900, ios 0x220dbc, imac 0x1ee570, m1 0x1a077c;
 
     static GJColorSetupLayer* create(LevelSettingsObject* object) = win 0x35ea10, imac 0x1ee850, m1 0x1a095c;
 
@@ -11051,7 +11051,7 @@ class GJDropDownLayerDelegate {
 
 [[link(android)]]
 class GJEditorSoundConfig : cocos2d::CCNode {
-    virtual ~GJEditorSoundConfig() = win 0x360130, ios 0x4decb8;
+    virtual ~GJEditorSoundConfig() = win 0x360130, ios 0x4decb8, imac 0x907f30, m1 0x7eeb7c;
 
     static GJEditorSoundConfig* create() = win 0x3601b0, imac 0x906950, m1 0x7ed6d4, ios 0x4ddd24;
     static GJEditorSoundConfig* create(cocos2d::CCDictionary* dict) = win 0x360310, imac 0x906a30, m1 0x7ed790, ios 0x4dddd4;
@@ -11284,7 +11284,7 @@ class GJFlyGroundLayer : GJGroundLayer {
 
 [[link(android)]]
 class GJFollowCommandLayer : SetupTriggerPopup {
-    virtual ~GJFollowCommandLayer() = win 0x37a9a0, ios 0x1b44f8;
+    virtual ~GJFollowCommandLayer() = win 0x37a9a0, ios 0x1b44f8, imac 0x2c1ca0, m1 0x2619a0;
 
     static GJFollowCommandLayer* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x37aa70;
 
@@ -11296,7 +11296,7 @@ class GJFollowCommandLayer : SetupTriggerPopup {
 [[link(android)]]
 class GJFriendRequest : cocos2d::CCNode {
     GJFriendRequest() = inline;
-    virtual ~GJFriendRequest() = win 0x218ca0, ios 0xd50f4;
+    virtual ~GJFriendRequest() = win 0x218ca0, ios 0xd50f4, imac 0x58cf10, m1 0x4dd670;
 
     static GJFriendRequest* create() = win inline, imac 0x58cfc0, m1 0x4dd740, ios 0xd510c;
     static GJFriendRequest* create(cocos2d::CCDictionary* dict) = win 0x26e090, imac 0x567830, m1 0x4ba9a0, ios 0xbea6c;
@@ -11602,7 +11602,7 @@ class GJGameLevel : cocos2d::CCNode {
 [[link(android)]]
 class GJGameLoadingLayer : cocos2d::CCLayer {
     GJGameLoadingLayer() = inline;
-    virtual ~GJGameLoadingLayer() = win 0x30a5c0, ios 0x2a648c;
+    virtual ~GJGameLoadingLayer() = win 0x30a5c0, ios 0x2a648c, imac 0x144b20, m1 0x117f08;
 
     static GJGameLoadingLayer* create(GJGameLevel* level, bool editor) = win inline, imac 0x1449d0, m1 0x117de4, ios 0x2a6378;
     static GJGameLoadingLayer* transitionToLoadingLayer(GJGameLevel* level, bool editor) = win 0x353110, imac 0x1448b0, m1 0x117cd8, ios 0x2a62ec;
@@ -11926,7 +11926,7 @@ class GJGarageLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol,
 [[link(android)]]
 class GJGradientLayer : cocos2d::CCLayerGradient {
     GJGradientLayer() = inline;
-    virtual ~GJGradientLayer() = win 0x83870;
+    virtual ~GJGradientLayer() = win 0x83870, imac 0x144eb0, m1 0x1181ec, ios 0x221d60;
 
     static GJGradientLayer* create() = win inline, imac 0x116d20, m1 0xf1cc0;
 
@@ -11991,7 +11991,7 @@ class GJGroundLayer : cocos2d::CCLayer {
 [[link(android)]]
 class GJHttpResult : cocos2d::CCNode {
     GJHttpResult() = inline;
-    virtual ~GJHttpResult() = win 0x218ef0, ios 0xd61a0;
+    virtual ~GJHttpResult() = win 0x218ef0, ios 0xd61a0, imac 0x58e710, m1 0x4deb2c;
 
     static GJHttpResult* create(bool success, std::string response, std::string tag, GJHttpType type) = win inline, imac 0x522440, m1 0x47bc68, ios inline;
 
@@ -12032,7 +12032,7 @@ class GJItemIcon : cocos2d::CCSprite {
 
 [[link(android)]]
 class GJKeybindManager : cocos2d::CCKeyboardActionManager {
-    virtual ~GJKeybindManager() = win inline, ios 0x18b1d0;
+    virtual ~GJKeybindManager() = win inline, ios 0x18b1d0, imac 0x613f70, m1 0x552934;
 
     static char const* actionToString(int action) = win 0x38a0e0, imac 0x617450, m1 0x5556b4, ios 0x18c7d0;
     static std::string chordToString(int chord) = win 0x389bc0, imac 0x617360, m1 0x5555cc, ios 0x18c6e8;
@@ -12080,7 +12080,7 @@ class GJKeybindManager : cocos2d::CCKeyboardActionManager {
 [[link(android)]]
 class GJLevelList : cocos2d::CCNode {
     GJLevelList() = inline;
-    virtual ~GJLevelList() = win 0x2184c0, ios 0xd62b0;
+    virtual ~GJLevelList() = win 0x2184c0, ios 0xd62b0, imac 0x58e830, m1 0x4dec68;
 
     static GJLevelList* create() = win 0x272470, imac 0x53f550, m1 0x496444, ios 0xa6f5c;
     static GJLevelList* create(cocos2d::CCDictionary* dict) = win 0x271b10, imac 0x543160, m1 0x499aa0, ios 0xa9474;
@@ -12198,7 +12198,7 @@ class GJLocalLevelScoreCell : TableViewCell {
 [[link(android)]]
 class GJLocalScore : cocos2d::CCObject {
     GJLocalScore() = inline;
-    virtual ~GJLocalScore() = win 0x14e8e0;
+    virtual ~GJLocalScore() = win 0x14e8e0, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static GJLocalScore* create(int points, int type) = win inline, imac 0x58ca70, m1 0x4dd2a0;
 
@@ -12243,7 +12243,7 @@ class GJMapObject : cocos2d::CCNode {
 [[link(android)]]
 class GJMapPack : cocos2d::CCNode {
     GJMapPack() = ios 0xd8bec, inline;
-    ~GJMapPack() = win inline, ios 0xd4a4c;
+    ~GJMapPack() = win inline, ios 0xd4a4c, imac 0x58c390, m1 0x4dcc20;
 
     static GJMapPack* create() = win inline, imac 0x58c470, m1 0x4dcd10, ios 0xd4a64;
     static GJMapPack* create(cocos2d::CCDictionary* dict) = win 0x26af70, imac 0x543bd0, m1 0x49a4f4, ios 0xa9ad0;
@@ -12329,7 +12329,7 @@ class GJMessagePopup : FLAlertLayer, UploadActionDelegate, UploadPopupDelegate, 
 
 [[link(android)]]
 class GJMessageThread : cocos2d::CCObject {
-    virtual ~GJMessageThread() = win 0xabf30;
+    virtual ~GJMessageThread() = win 0xabf30, imac 0x590c20, m1 0x4e1044, ios 0xd7fa8;
     static GJMessageThread* create() = win 0xabdb0;
 
     TodoReturn createRoleBadge(float) = win 0x24f260;
@@ -12371,7 +12371,7 @@ class GJMessageThread : cocos2d::CCObject {
 [[link(android)]]
 class GJMGLayer : cocos2d::CCLayer {
     GJMGLayer() = inline;
-    virtual ~GJMGLayer() = win 0x386c60, imac 0x78fa0, m1 0x70a84;
+    virtual ~GJMGLayer() = win 0x386c60, imac 0x78fa0, m1 0x70a84, ios 0x30a50;
 
     static GJMGLayer* create(int index) = win inline, imac 0x6bece0, m1 0x5d799c;
     static float defaultYOffsetForBG2(int index) = win inline, imac 0x6becc0, m1 0x5d797c, ios inline;
@@ -12435,7 +12435,7 @@ class GJMPDelegate {
 
 [[link(android)]]
 class GJMultiplayerManager : cocos2d::CCNode {
-    virtual ~GJMultiplayerManager() = win 0x390190, ios 0x267040;
+    virtual ~GJMultiplayerManager() = win 0x390190, ios 0x267040, imac 0x739870, m1 0x6474d0;
 
     static GJMultiplayerManager* sharedState() = win 0x390230, imac 0x7381a0, m1 0x645f40, ios 0x266260;
 
@@ -12475,7 +12475,7 @@ class GJMultiplayerManager : cocos2d::CCNode {
 
 [[link(android)]]
 class GJNotification : cocos2d::CCObject {
-    virtual ~GJNotification() = win 0x218d80;
+    virtual ~GJNotification() = win 0x218d80, imac 0x590dc0, m1 0x4e11dc, ios 0xd8154;
     static GJNotification* create();
 
     TodoReturn rewardKey();
@@ -12521,7 +12521,7 @@ class GJNotificationCell : TableViewCell, FLAlertLayerProtocol {
 
 [[link(android)]]
 class GJObjectDecoder : cocos2d::CCNode, ObjectDecoderDelegate {
-    virtual ~GJObjectDecoder() = win 0x80dc0;
+    virtual ~GJObjectDecoder() = win 0x80dc0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static GJObjectDecoder* sharedDecoder() = win 0x391c80, imac 0x803730, m1 0x703d34, ios 0x2b3544;
 
@@ -12584,7 +12584,7 @@ class GJOptionsLayer : SetupTriggerPopup {
 
 [[link(android)]]
 class GJPathPage : FLAlertLayer, FLAlertLayerProtocol, GJPurchaseDelegate {
-    virtual ~GJPathPage() = win 0x392280, ios 0x45f68c;
+    virtual ~GJPathPage() = win 0x392280, ios 0x45f68c, imac 0x2e9d80, m1 0x280084;
 
     static GJPathPage* create(int path, GJPathsLayer* layer) = win 0x3931f0, imac 0x2e96b0, m1 0x27fae0;
 
@@ -12613,7 +12613,7 @@ class GJPathPage : FLAlertLayer, FLAlertLayerProtocol, GJPurchaseDelegate {
 [[link(android)]]
 class GJPathRewardPopup : FLAlertLayer {
     GJPathRewardPopup() = inline;
-    virtual ~GJPathRewardPopup() = win 0x5a3f0;
+    virtual ~GJPathRewardPopup() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
 
     static GJPathRewardPopup* create(int path) = win inline;
 
@@ -12649,7 +12649,7 @@ class GJPathsLayer : FLAlertLayer, FLAlertLayerProtocol {
 
 [[link(android)]]
 class GJPathSprite : CCSpriteCOpacity {
-    virtual ~GJPathSprite() = win 0x7e780;
+    virtual ~GJPathSprite() = win 0x7e780, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
     static GJPathSprite* create(int path) = win 0x396e70, imac 0x2e9480, m1 0x27f888, ios 0x45f190;
 
@@ -12664,7 +12664,7 @@ class GJPathSprite : CCSpriteCOpacity {
 
 [[link(android)]]
 class GJPFollowCommandLayer : SetupTriggerPopup {
-    virtual ~GJPFollowCommandLayer() = win 0x398470, ios 0x1e93d8;
+    virtual ~GJPFollowCommandLayer() = win 0x398470, ios 0x1e93d8, imac 0x3502d0, m1 0x2e0214;
 
     static GJPFollowCommandLayer* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x398540;
 
@@ -12676,7 +12676,7 @@ class GJPFollowCommandLayer : SetupTriggerPopup {
 [[link(android)]]
 class GJPromoPopup : FLAlertLayer {
     GJPromoPopup() = inline;
-    virtual ~GJPromoPopup() = win 0x5a3f0, ios 0x38140c;
+    virtual ~GJPromoPopup() = win 0x5a3f0, ios 0x38140c, imac 0x2a5c10, m1 0x248740;
 
     static GJPromoPopup* create(std::string filename) = win inline;
 
@@ -12836,7 +12836,7 @@ class GJRewardItem : cocos2d::CCObject {
 
 [[link(android)]]
 class GJRewardObject : cocos2d::CCObject {
-    virtual ~GJRewardObject() = win 0x14e8e0, ios 0xc4b8;
+    virtual ~GJRewardObject() = win 0x14e8e0, ios 0xc4b8, imac 0x56760, m1 0x502d4;
 
     static GJRewardObject* create() = win inline, imac 0x557d0, m1 0x4f3ac, ios inline;
     static GJRewardObject* create(SpecialRewardItem type, int total, int itemID) = win 0x2f8a20, imac 0x37af0, m1 0x31820, ios 0x3d1204;
@@ -13026,7 +13026,7 @@ class GJScoreCell : TableViewCell, FLAlertLayerProtocol {
 
 [[link(android)]]
 class GJSearchObject : cocos2d::CCNode {
-    virtual ~GJSearchObject() = win 0x218e00, ios 0xd5310;
+    virtual ~GJSearchObject() = win 0x218e00, ios 0xd5310, imac 0x58d370, m1 0x4ddabc;
 
     static GJSearchObject* create(SearchType searchType) = win 0x26fc30, imac 0x58d7a0, m1 0x4dde64, ios 0xd5574;
     static GJSearchObject* create(SearchType searchType, std::string searchQuery) = win 0x26fd10, imac 0x58d810, m1 0x4dded0, ios 0xd5684;
@@ -13070,7 +13070,7 @@ class GJSearchObject : cocos2d::CCNode {
 
 [[link(android)]]
 class GJSelectionStrip : cocos2d::CCNode {
-    virtual ~GJSelectionStrip() = win 0x3a8f90;
+    virtual ~GJSelectionStrip() = win 0x3a8f90, imac 0x2a6460, m1 0x248d00, ios 0x381900;
 
     static GJSelectionStrip* create(cocos2d::CCMenu*, cocos2d::CCNode*, cocos2d::CCPoint, float, cocos2d::CCObject*, cocos2d::SEL_MenuHandler) = win 0x3a8e00;
 
@@ -13301,7 +13301,7 @@ class GJShopLayer : cocos2d::CCLayer, GJPurchaseDelegate, DialogDelegate, Reward
 
 [[link(android), depends(SmartPrefabResult)]]
 class GJSmartBlockPreview : cocos2d::CCNode {
-    virtual ~GJSmartBlockPreview() = win 0x3b6b50, ios 0x8874;
+    virtual ~GJSmartBlockPreview() = win 0x3b6b50, ios 0x8874, imac 0x4153e0, m1 0x38d6ac;
 
     static GJSmartBlockPreview* create(std::string key) = win 0x3bbef0, imac 0x415460, m1 0x38d744;
 
@@ -13323,7 +13323,7 @@ class GJSmartBlockPreview : cocos2d::CCNode {
 [[link(android)]]
 class GJSmartBlockPreviewSprite : cocos2d::CCNode {
     GJSmartBlockPreviewSprite() = inline;
-    virtual ~GJSmartBlockPreviewSprite() = win 0x3b6ba0, ios 0x9614;
+    virtual ~GJSmartBlockPreviewSprite() = win 0x3b6ba0, ios 0x9614, imac 0x416440, m1 0x38e76c;
 
     static GJSmartBlockPreviewSprite* create() = win inline, imac 0x415e80, m1 0x38e1a0;
 
@@ -13333,7 +13333,7 @@ class GJSmartBlockPreviewSprite : cocos2d::CCNode {
 
 [[link(android)]]
 class GJSmartPrefab : cocos2d::CCObject {
-    virtual ~GJSmartPrefab() = win 0x3b6af0, ios 0x8720;
+    virtual ~GJSmartPrefab() = win 0x3b6af0, ios 0x8720, imac 0x415150, m1 0x38d3dc;
 
     static GJSmartPrefab* create() = win 0x3bbe10, imac 0x40ef30, m1 0x387d88, ios 0x461c;
     static GJSmartPrefab* createWithCoder(DS_Dictionary* dict) = win inline, imac 0x415210, m1 0x38d4d0, ios 0x8740;
@@ -13352,7 +13352,7 @@ class GJSmartPrefab : cocos2d::CCObject {
 
 [[link(android), depends(SmartPrefabResult)]]
 class GJSmartTemplate : cocos2d::CCObject {
-    virtual ~GJSmartTemplate() = win 0x3b69f0, ios 0x4318;
+    virtual ~GJSmartTemplate() = win 0x3b69f0, ios 0x4318, imac 0x40eaf0, m1 0x3879a8;
 
     static void applyTransformationsForType(SmartBlockType type, cocos2d::CCSprite* sprite) = win 0x3b9c20, imac 0x413600, m1 0x38bb18;
     static GJSmartTemplate* create() = win 0x3b6df0, imac 0x40ebf0, m1 0x387a7c, ios 0x4330;
@@ -13420,7 +13420,7 @@ class GJSmartTemplate : cocos2d::CCObject {
 
 [[link(android)]]
 class GJSongBrowser : GJDropDownLayer, FLAlertLayerProtocol, TableViewCellDelegate {
-    virtual ~GJSongBrowser() = win 0x3bd650, ios 0x302d34;
+    virtual ~GJSongBrowser() = win 0x3bd650, ios 0x302d34, imac 0x6d5860, m1 0x5ec4a8;
 
     static GJSongBrowser* create() = win 0x3bd730, imac 0x6d5740, m1 0x5ec3ac;
 
@@ -13451,7 +13451,7 @@ class GJSongBrowser : GJDropDownLayer, FLAlertLayerProtocol, TableViewCellDelega
 
 [[link(android)]]
 class GJSpecialColorSelect : FLAlertLayer {
-    virtual ~GJSpecialColorSelect() = win 0x3be280, ios 0x243d74;
+    virtual ~GJSpecialColorSelect() = win 0x3be280, ios 0x243d74, imac 0x702520, m1 0x613a20;
 
     static GJSpecialColorSelect* create(int id, GJSpecialColorSelectDelegate* delegate, ColorSelectType type) = win 0x3be350, imac 0x7027e0, m1 0x613bf8, ios 0x243dac;
     static const char* textForColorIdx(int index) = win 0x3bf820, imac 0x703430, m1 0x6147bc, ios 0x24463c;
@@ -13476,7 +13476,7 @@ class GJSpecialColorSelectDelegate {
 
 [[link(android)]]
 class GJSpiderSprite : GJRobotSprite {
-    virtual ~GJSpiderSprite() = win 0x3ac630, ios 0x2dd24c;
+    virtual ~GJSpiderSprite() = win 0x3ac630, ios 0x2dd24c, imac 0x6aeb20, m1 0x5c8c94;
 
     static GJSpiderSprite* create(int frame) = win 0x3adc30, imac 0x6aec30, m1 0x5c8d60, ios 0x2dd264;
 
@@ -13502,7 +13502,7 @@ class GJSpriteColor {
 [[link(android)]]
 class GJStoreItem : cocos2d::CCNode {
     GJStoreItem() = inline;
-    virtual ~GJStoreItem() = win 0x2d6850;
+    virtual ~GJStoreItem() = win 0x2d6850, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static GJStoreItem* create(int index, int typeID, int unlockType, int price, ShopType shopType) = win inline, imac 0x2bf10, m1 0x26228;
 
@@ -13538,7 +13538,7 @@ class GJThreadCell : TableViewCell {
 
 [[link(android)]]
 class GJThreadMessage : cocos2d::CCObject {
-    virtual ~GJThreadMessage() = win 0xd2af0;
+    virtual ~GJThreadMessage() = win 0xd2af0, imac 0x590d10, m1 0x4e1124, ios 0xd80b8;
 
     int64_t m_messageID;
     int m_accountID;
@@ -13695,7 +13695,7 @@ class GJUINode : cocos2d::CCNode {
 [[link(android)]]
 class GJUnlockableItem : cocos2d::CCObject {
     GJUnlockableItem() = inline;
-    virtual ~GJUnlockableItem() = win 0x2f9b60;
+    virtual ~GJUnlockableItem() = win 0x2f9b60, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static GJUnlockableItem* create() = win inline, imac 0x2b990, m1 0x25ce4;
 
@@ -13894,7 +13894,7 @@ class GJWriteMessagePopup : FLAlertLayer, UploadMessageDelegate, UploadPopupDele
 
 [[link(android)]]
 class GlobalKeybindSource : KeybindSource {
-    virtual ~GlobalKeybindSource() = win inline;
+    virtual ~GlobalKeybindSource() = win inline, imac 0x2bb0, m1 0x28f0, ios 0x9750;
 
     virtual std::vector<int> chordsForAction(int action) = win 0x3d5200, m1 0x5f9160, imac 0x6e4de0, ios 0x25fb8;
     virtual std::vector<int> actionsForChord(int chord) = win 0x3d5240, m1 0x5f918c, imac 0x6e4e10, ios 0x25fe4;
@@ -13938,7 +13938,7 @@ class GooglePlayDelegate {
 
 [[link(android)]]
 class GooglePlayManager : cocos2d::CCNode {
-    virtual ~GooglePlayManager() = win 0x77b40, ios 0x459cc;
+    virtual ~GooglePlayManager() = win 0x77b40, ios 0x459cc, imac 0x46c740, m1 0x3d81b4;
 
     static GooglePlayManager* sharedState() = win 0x77b90, imac 0x46c7a0, m1 0x3d81f4, ios 0x45a0c;
 
@@ -14020,7 +14020,7 @@ class GravityEffectSprite : cocos2d::CCSprite {
 
 [[link(android)]]
 class GridSettingsLayer : EditorWindowPopup {
-    virtual ~GridSettingsLayer() = win 0x2c8c70, ios 0x4dedb0;
+    virtual ~GridSettingsLayer() = win 0x2c8c70, ios 0x4dedb0, imac 0x908170, m1 0x7eed88;
 
     static GridSettingsLayer* create(EditorUI*);
 
@@ -14226,7 +14226,7 @@ class IDNameBrowserDelegate {
 
 [[link(android)]]
 class IDNameBrowserPopup : FLAlertLayer, VirtualRowSource {
-    virtual ~IDNameBrowserPopup() = win 0x3c1580, ios 0x4df7cc;
+    virtual ~IDNameBrowserPopup() = win 0x3c1580, ios 0x4df7cc, imac 0x908f30, m1 0x7efab0;
 
     static IDNameBrowserPopup* create(int, int, IDNameBrowserDelegate*) = imac 0x909330, m1 0x7efdb0;
 
@@ -14453,7 +14453,7 @@ class InfoLayer : FLAlertLayer, LevelCommentDelegate, CommentUploadDelegate, FLA
 [[link(android)]]
 class InheritanceNode : cocos2d::CCObject {
     InheritanceNode() = inline;
-    virtual ~InheritanceNode() = win 0x362410;
+    virtual ~InheritanceNode() = win 0x362410, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static InheritanceNode* create(int colorID, InheritanceNode* node) = win inline, imac 0x2c3c00, m1 0x263700;
 
@@ -14475,7 +14475,7 @@ class InputCaptureDelegate {
 
 [[link(android)]]
 class InvitesPopup : PagedListPopup, ThreadMessageDelegate, FLAlertLayerProtocol {
-    virtual ~InvitesPopup() = win 0xd3d60, ios 0x50e630;
+    virtual ~InvitesPopup() = win 0xd3d60, ios 0x50e630, imac 0x94bac0, m1 0x82bb00;
 
     static InvitesPopup* create() = ios 0x4f6050;
 
@@ -14514,7 +14514,7 @@ class InvitesPopup : PagedListPopup, ThreadMessageDelegate, FLAlertLayerProtocol
 
 [[link(android)]]
 class ItemInfoPopup : FLAlertLayer {
-    virtual ~ItemInfoPopup() = win 0x37b550, ios 0x3a4e80;
+    virtual ~ItemInfoPopup() = win 0x37b550, ios 0x3a4e80, imac 0x35ade0, m1 0x2e9fc0;
 
     static ItemInfoPopup* create(int id, UnlockType type) = win 0x3841e0, imac 0x358290, m1 0x2e7738, ios 0x3a31e4;
     static std::string nameForUnlockType(int id, UnlockType type) = win 0x3863b0, imac 0x35c180, m1 0x2eb1fc;
@@ -14535,7 +14535,7 @@ class ItemInfoPopup : FLAlertLayer {
 class ItemTriggerGameObject : EffectGameObject {
     ItemTriggerGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~ItemTriggerGameObject() = win 0x6382e0, ios 0x42b2e8;
+    virtual ~ItemTriggerGameObject() = win 0x6382e0, ios 0x42b2e8, imac 0x1d6190, m1 0x18ab30;
 
     static ItemTriggerGameObject* create(char const* frame) = win inline, imac 0x1c63b0, m1 0x17dcf8;
 
@@ -14584,7 +14584,7 @@ class ItemTriggerGameObject : EffectGameObject {
 
 [[link(android)]]
 class KeybindCapturePopup : SetupTriggerPopup, InputCaptureDelegate {
-    virtual ~KeybindCapturePopup() = win 0x44e250, ios 0x1a5174;
+    virtual ~KeybindCapturePopup() = win 0x44e250, ios 0x1a5174, imac 0x5b4c30, m1 0x502294;
 
     static KeybindCapturePopup* create(KeybindSource* source, int action, int chord, KeybindingsLayer* layer, KeybindCaptureMode mode) = win 0x44e090, imac 0x5b49b0, m1 0x5020a4, ios 0x1a4f98;
 
@@ -14676,7 +14676,7 @@ class KeybindingsLayer : TabbedPopupLayer {
 [[link(android), depends(KeybindSettingsEntry)]]
 class KeybindingsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
     KeybindingsSettingsPopup() = win inline;
-    virtual ~KeybindingsSettingsPopup() = win inline, ios 0x4eed28;
+    virtual ~KeybindingsSettingsPopup() = win inline, ios 0x4eed28, imac 0x91ea60, m1 0x802db0;
 
     static KeybindingsSettingsPopup* create(KeybindingsLayer* layer, std::vector<KeybindSettingsEntry> const& entries) = win inline;
 
@@ -14700,7 +14700,7 @@ class KeybindingsSettingsPopup : FLAlertLayer, FLAlertLayerProtocol {
 [[link(android)]]
 class KeybindSet : KeybindSource {
     KeybindSet() = win 0x44a260, inline;
-    virtual ~KeybindSet() = win inline;
+    virtual ~KeybindSet() = win inline, imac 0x925050, m1 0x807e30, ios 0x4f1c3c;
 
     virtual std::vector<int> chordsForAction(int action) = win 0x4493e0, m1 0x807ea8, imac 0x9250b0, ios 0x4f1cb4;
     virtual std::vector<int> actionsForChord(int chord) = win 0x4494d0, m1 0x807f88, imac 0x925190, ios 0x4f1d3c;
@@ -14729,7 +14729,7 @@ class KeybindSource {
 class KeyframeAnimTriggerObject : EffectGameObject {
     KeyframeAnimTriggerObject() = inline;
     [[unhookable(ios)]]
-    virtual ~KeyframeAnimTriggerObject() = win 0x637a40, ios 0x42b2e8;
+    virtual ~KeyframeAnimTriggerObject() = win 0x637a40, ios 0x42b2e8, imac 0x1d6190, m1 0x18ab30;
 
     static KeyframeAnimTriggerObject* create() = win inline, imac 0x19bcd0, m1 0x15b3a4;
 
@@ -14849,7 +14849,7 @@ class KeyframeObject {
 [[link(android)]]
 class LabelGameObject : EffectGameObject {
     LabelGameObject() = inline;
-    virtual ~LabelGameObject() = win 0x638050, ios 0x42eee0;
+    virtual ~LabelGameObject() = win 0x638050, ios 0x42eee0, imac 0x1a15f0, m1 0x15fc34;
 
     static LabelGameObject* create() = win inline, imac 0x1a16b0, m1 0x15fcec, ios 0x42eef8;
 
@@ -15001,7 +15001,7 @@ class LevelAreaLayer : cocos2d::CCLayer, DialogDelegate {
 
 [[link(android)]]
 class LevelBadgePopup : FLAlertLayer, LevelManagerDelegate {
-    virtual ~LevelBadgePopup() = win 0xd3380, ios 0x502500;
+    virtual ~LevelBadgePopup() = win 0xd3380, ios 0x502500, imac 0x93b7a0, m1 0x81c850;
 
     static LevelBadgePopup* create(int id, bool isList) = win 0xe5d70;
 
@@ -15216,7 +15216,7 @@ class LevelCommentDelegate {
 
 [[link(android), depends(KeybindSet, LevelTouchSlot, UIButtonConfig)]]
 class LevelControlConfig : cocos2d::CCObject {
-    virtual ~LevelControlConfig() = win inline;
+    virtual ~LevelControlConfig() = win inline, imac 0x924f60, m1 0x807d54, ios 0x4f1b60;
 
     static LevelControlConfig* create() = win 0x44a1d0;
     static void bindGlobalBinds(KeybindSource* target, bool controller) = win 0x44b3e0, ios 0x4f15f4;
@@ -15726,7 +15726,7 @@ class LevelInfoLayer : cocos2d::CCLayer, LevelDownloadDelegate, LevelUpdateDeleg
 [[link(android)]]
 class LevelLeaderboard : FLAlertLayer, LeaderboardManagerDelegate, FLAlertLayerProtocol {
     LevelLeaderboard() = ios 0x2ee404;
-    virtual ~LevelLeaderboard() = win 0x4281c0, ios 0x2ec4c4;
+    virtual ~LevelLeaderboard() = win 0x4281c0, ios 0x2ec4c4, imac 0x3c6b10, m1 0x34b068;
 
     static LevelLeaderboard* create(GJGameLevel* level, LevelLeaderboardType type, LevelLeaderboardMode mode) = win 0x428300, imac 0x3c6e30, m1 0x34b278, ios 0x2ec4fc;
 
@@ -15871,7 +15871,7 @@ class LevelManagerDelegate {
 [[link(android)]]
 class LevelOptionsLayer : GJOptionsLayer {
     LevelOptionsLayer() = win 0x457900, inline;
-    virtual ~LevelOptionsLayer() = win 0x45d100, ios 0x20ece8;
+    virtual ~LevelOptionsLayer() = win 0x45d100, ios 0x20ece8, imac 0x25b3f0, m1 0x2036b0;
 
     static LevelOptionsLayer* create(LevelSettingsObject* object) = win inline, ios 0x20d184;
 
@@ -15889,7 +15889,7 @@ class LevelOptionsLayer : GJOptionsLayer {
 [[link(android)]]
 class LevelOptionsLayer2 : LevelOptionsLayer {
     LevelOptionsLayer2() = inline;
-    virtual ~LevelOptionsLayer2() = win 0x45d100;
+    virtual ~LevelOptionsLayer2() = win 0x45d100, imac 0x25e370, m1 0x206190, ios 0x1f8a34;
 
     static LevelOptionsLayer2* create(LevelSettingsObject* object) = win inline, ios 0x20f18c;
 
@@ -15957,7 +15957,7 @@ class LevelPickerDelegate {
 
 [[link(android)]]
 class LevelPickerPopup : PagedListPopup, LevelManagerDelegate, TableViewCellDelegate {
-    virtual ~LevelPickerPopup() = win 0xd35d0, ios 0x5048a0;
+    virtual ~LevelPickerPopup() = win 0xd35d0, ios 0x5048a0, imac 0x93e1c0, m1 0x81f118;
 
     static LevelPickerPopup* create(LevelPickerDelegate*) = win 0xe8b60;
 
@@ -16334,7 +16334,7 @@ class LevelSettingsObject : cocos2d::CCNode {
 
 [[link(android)]]
 class LevelStatsInfoPopup : FLAlertLayer {
-    virtual ~LevelStatsInfoPopup() = win 0x5a3f0, ios 0x1c65ac;
+    virtual ~LevelStatsInfoPopup() = win 0x5a3f0, ios 0x1c65ac, imac 0x1fd040, m1 0x1ae6ac;
 
     static LevelStatsInfoPopup* create(GJGameLevel* level) = win 0x4267b0, imac 0x925de0, m1 0x808820, ios 0x4f24ac;
 
@@ -16666,7 +16666,7 @@ class MapSelectLayer : cocos2d::CCLayer {
 
 [[link(android)]]
 class MemberListPopup : PagedListPopup, ThreadMessageDelegate, FriendPickerDelegate, FLAlertLayerProtocol {
-    virtual ~MemberListPopup() = win 0xd3900, ios 0x506d80;
+    virtual ~MemberListPopup() = win 0xd3900, ios 0x506d80, imac 0x9414e0, m1 0x8220ac;
 
     static MemberListPopup* create(GJMessageThread*, ThreadViewPopup*, bool) = win 0xeb970, imac 0x933390, m1 0x8150ac, ios 0x4fc80c;
 
@@ -17071,7 +17071,7 @@ class MoreSearchLayer : FLAlertLayer {
 [[link(android)]]
 class MoreVideoOptionsLayer : FLAlertLayer {
     MoreVideoOptionsLayer() = inline;
-    ~MoreVideoOptionsLayer() = win inline, ios 0x115280;
+    ~MoreVideoOptionsLayer() = win inline, ios 0x115280, imac 0x881e00, m1 0x776e50;
 
     static MoreVideoOptionsLayer* create() = win inline, imac 0x881820, m1 0x776940, ios 0x114fb0;
 
@@ -17110,7 +17110,7 @@ class MoreVideoOptionsLayer : FLAlertLayer {
 
 [[link(android)]]
 class MoveStepPopup : EditorWindowPopup {
-    virtual ~MoveStepPopup() = win 0x60ac50;
+    virtual ~MoveStepPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static MoveStepPopup* create(EditorUI*) = imac 0x98d6d0, m1 0x867a70;
 
@@ -17216,7 +17216,7 @@ class MultiplayerLayer : cocos2d::CCLayer {
 
 [[link(android)]]
 class MultiTriggerPopup : SetupTriggerPopup {
-    virtual ~MultiTriggerPopup() = win 0x60ac50;
+    virtual ~MultiTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static MultiTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ff880;
 
@@ -17225,7 +17225,7 @@ class MultiTriggerPopup : SetupTriggerPopup {
 
 [[link(android), depends(GJLinkObject)]]
 class MusicArtistObject : cocos2d::CCObject {
-    virtual ~MusicArtistObject() = win 0x480e90, ios 0x1e4c78;
+    virtual ~MusicArtistObject() = win 0x480e90, ios 0x1e4c78, imac 0x668c60, m1 0x5a11e4;
 
     static MusicArtistObject* create(int id, std::string name) = win 0x498e50, imac 0x64e3f0, m1 0x588f50;
 
@@ -17316,7 +17316,7 @@ class MusicBrowserDelegate {
 
 [[link(android)]]
 class MusicChangelogEntry : cocos2d::CCObject {
-    virtual ~MusicChangelogEntry() = win 0x480d50, ios 0x1e3bc0;
+    virtual ~MusicChangelogEntry() = win 0x480d50, ios 0x1e3bc0, imac 0x666e20, m1 0x59f788;
 
     static MusicChangelogEntry* create(int, int, int) = imac 0x65ddd0, m1 0x5976f0;
 
@@ -17330,7 +17330,7 @@ class MusicChangelogEntry : cocos2d::CCObject {
 
 [[link(android)]]
 class MusicChangelogLine : cocos2d::CCObject {
-    virtual ~MusicChangelogLine() = win 0x480d00;
+    virtual ~MusicChangelogLine() = win 0x480d00, imac 0x66b8f0, m1 0x5a3b54, ios 0x1e6fcc;
 
     static MusicChangelogLine* create(int, std::string, int) = imac 0x65de50, m1 0x597770;
 
@@ -17343,7 +17343,7 @@ class MusicChangelogLine : cocos2d::CCObject {
 
 [[link(android)]]
 class MusicChangelogPopup : ScrollViewPopup {
-    virtual ~MusicChangelogPopup() = win 0x6218d0;
+    virtual ~MusicChangelogPopup() = win 0x6218d0, imac 0x958430, m1 0x836db0, ios 0x5178b8;
 
     static MusicChangelogPopup* create(cocos2d::CCArray*) = imac 0x957460, m1 0x835ed8;
 
@@ -17633,7 +17633,7 @@ class MusicSearchResult : cocos2d::CCObject, OptionsObjectDelegate {
 
 [[link(android)]]
 class MyStuffPopup : FLAlertLayer {
-    virtual ~MyStuffPopup() = win 0x550070, ios 0x2329b8;
+    virtual ~MyStuffPopup() = win 0x550070, ios 0x2329b8, imac 0x8a94d0, m1 0x79bf44;
 
     static MyStuffPopup* create(GJUserScore* score) = imac 0x8a6660, m1 0x7990c0, ios 0x23088c;
 
@@ -17832,7 +17832,7 @@ class NodePoint : cocos2d::CCObject {
 
 [[link(android)]]
 class NotificationFilterPopup : SetupTriggerPopup {
-    virtual ~NotificationFilterPopup() = win 0x60ac50;
+    virtual ~NotificationFilterPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static NotificationFilterPopup* create(NotificationsPage*) = imac 0x98be40, m1 0x8662dc;
 
@@ -17914,7 +17914,7 @@ class NumberInputDelegate {
 [[link(android)]]
 class NumberInputLayer : FLAlertLayer {
     NumberInputLayer() = win 0x4a1060, inline;
-    virtual ~NumberInputLayer() = win 0x4a11a0, ios 0x11d808;
+    virtual ~NumberInputLayer() = win 0x4a11a0, ios 0x11d808, imac 0x488e40, m1 0x3f268c;
 
     static NumberInputLayer* create() = win inline, ios 0x11d840;
 
@@ -17941,7 +17941,7 @@ class NumberInputLayer : FLAlertLayer {
 
 [[link(android)]]
 class OBB2D : cocos2d::CCNode {
-    virtual ~OBB2D() = win 0x7b440;
+    virtual ~OBB2D() = win 0x7b440, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static OBB2D* create(cocos2d::CCPoint center, float width, float height, float rotationAngle) = win 0x7b2b0, imac 0x6c6240, m1 0x5de79c, ios 0x156624;
 
@@ -17974,7 +17974,7 @@ class ObjectControlGameObject : EffectGameObject {
 
 [[link(android)]]
 class ObjectManager : cocos2d::CCNode {
-    virtual ~ObjectManager() = win 0x7be40, ios 0x2eb154;
+    virtual ~ObjectManager() = win 0x7be40, ios 0x2eb154, imac 0x877eb0, m1 0x76dcbc;
 
     static ObjectManager* instance() = win 0x7bec0, imac 0x876060, m1 0x76c090, ios 0x2ea334;
     static cocos2d::CCDictionary* replaceAllOccurencesOfString(cocos2d::CCString* target, cocos2d::CCString* replacement, cocos2d::CCDictionary* dict) = win 0x7cd70, imac 0x876e90, m1 0x76ce2c;
@@ -17996,7 +17996,7 @@ class ObjectManager : cocos2d::CCNode {
 
 [[link(android)]]
 class ObjectToolbox : cocos2d::CCNode {
-    virtual ~ObjectToolbox() = win 0x4a1b60, ios 0x3166a0;
+    virtual ~ObjectToolbox() = win 0x4a1b60, ios 0x3166a0, imac 0x749340, m1 0x655d88;
 
     static ObjectToolbox* sharedState() = win 0x4a1be0, imac 0x749280, m1 0x655cd4, ios 0x316630;
 
@@ -18088,7 +18088,7 @@ class OptionsLayer : GJDropDownLayer, FLAlertLayerProtocol, VolumeChangeDelegate
 
 [[link(android)]]
 class OptionsObject : cocos2d::CCObject {
-    virtual ~OptionsObject() = win 0x399c70, ios 0x37ee6c;
+    virtual ~OptionsObject() = win 0x399c70, ios 0x37ee6c, imac 0x29d8e0, m1 0x240d68;
 
     static OptionsObject* create(int id, bool enabled, std::string name, OptionsObjectDelegate* delegate) = win 0x3a99e0, imac 0x29d960, m1 0x240e00;
 
@@ -18111,7 +18111,7 @@ class OptionsObjectDelegate {
 
 [[link(android)]]
 class OptionsScrollLayer : FLAlertLayer, TableViewCellDelegate {
-    virtual ~OptionsScrollLayer() = win 0x47a040, ios 0x46adc8;
+    virtual ~OptionsScrollLayer() = win 0x47a040, ios 0x46adc8, imac 0x6eb020, m1 0x5fe8d4;
 
     static OptionsScrollLayer* create(cocos2d::CCArray*, bool, std::string, MusicSearchResult*) = win 0x47e380, imac 0x6ea930, m1 0x5fe33c, ios 0x46a918;
 
@@ -18176,7 +18176,7 @@ class PagedListPopup : FLAlertLayer {
 [[link(android)]]
 class ParentalGateLayer : NumberInputLayer {
     ParentalGateLayer() = win inline;
-    virtual ~ParentalGateLayer() = win 0x4a11a0, ios 0x119084;
+    virtual ~ParentalGateLayer() = win 0x4a11a0, ios 0x119084, imac 0x488d80, m1 0x3f25f0;
 
     static ParentalGateLayer* create() = win 0x4d3ba0, imac 0x87beb0, m1 0x77164c;
 
@@ -18238,7 +18238,7 @@ class ParentalOptionsLayer : FLAlertLayer {
 
 [[link(android)]]
 class ParentalPrivacyPopup : UploadActionPopup, GJAccountSettingsDelegate, UserInfoDelegate {
-    virtual ~ParentalPrivacyPopup() = win 0x4cac00, ios 0x1186e4;
+    virtual ~ParentalPrivacyPopup() = win 0x4cac00, ios 0x1186e4, imac 0x887070, m1 0x77bccc;
 
     static ParentalPrivacyPopup* create(bool) = win 0x4d4010, imac 0x8868c0, m1 0x77b538;
 
@@ -18404,7 +18404,7 @@ class PlatformDownloadDelegate {
 
 [[link(android)]]
 class PlatformerControlsPopup : SetupTriggerPopup, UploadActionDelegate, UploadPopupDelegate, LevelControlsDelegate, FLAlertLayerProtocol {
-    virtual ~PlatformerControlsPopup() = win 0x4502c0, ios 0x51cc5c;
+    virtual ~PlatformerControlsPopup() = win 0x4502c0, ios 0x51cc5c, imac 0x95f260, m1 0x83d1dc;
 
     static PlatformerControlsPopup* create(GJGameLevel*, bool) = win 0x450060, imac 0x95f080, m1 0x83d078, ios 0x51ca10;
 
@@ -18772,7 +18772,7 @@ class PlayerControlGameObject : EffectGameObject {
 
 [[link(android)]]
 class PlayerFireBoostSprite : cocos2d::CCSprite {
-    virtual ~PlayerFireBoostSprite() = win 0x7e780;
+    virtual ~PlayerFireBoostSprite() = win 0x7e780, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
     static PlayerFireBoostSprite* create() = win 0x5023e0, imac 0x3e9470, m1 0x367280;
 
@@ -19799,7 +19799,7 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
 
 [[link(android)]]
 class ProgressGameObject : EffectGameObject {
-    virtual ~ProgressGameObject() = win 0x637e70;
+    virtual ~ProgressGameObject() = win 0x637e70, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static ProgressGameObject* create();
 
@@ -19985,7 +19985,7 @@ class RateStarsLayer : FLAlertLayer, UploadPopupDelegate, UploadActionDelegate {
 
 [[link(android)]]
 class RateStarsModLayer : FLAlertLayer, UploadPopupDelegate, UploadActionDelegate {
-    virtual ~RateStarsModLayer() = win 0x55f360, ios 0x51e828;
+    virtual ~RateStarsModLayer() = win 0x55f360, ios 0x51e828, imac 0x962550, m1 0x83fa14;
 
     static RateStarsModLayer* create(int, bool) = imac 0x9626e0, m1 0x83fb04;
 
@@ -20082,7 +20082,7 @@ class ReadArchive {
 
 [[link(android)]]
 class RenameThreadPopup : SetupTriggerPopup, ThreadMessageDelegate {
-    virtual ~RenameThreadPopup() = win 0xd3fd0, ios 0x510c84;
+    virtual ~RenameThreadPopup() = win 0xd3fd0, ios 0x510c84, imac 0x94f240, m1 0x82e9ac;
 
     static RenameThreadPopup* create(GJMessageThread*, ThreadViewPopup*);
 
@@ -20110,7 +20110,7 @@ class RenameThreadPopup : SetupTriggerPopup, ThreadMessageDelegate {
 
 [[link(android), depends(ReportPopupConfig)]]
 class ReportPopup : SetupTriggerPopup, FLAlertLayerProtocol {
-    virtual ~ReportPopup() = win 0xbe590, ios 0x522d0c;
+    virtual ~ReportPopup() = win 0xbe590, ios 0x522d0c, imac 0x968860, m1 0x845704;
 
     static void buildReasonRows(std::vector<int> const&, cocos2d::CCMenu*, cocos2d::CCNode*, cocos2d::CCObject*, cocos2d::SEL_MenuHandler, float, float, float, float, float, float, std::vector<CCMenuItemToggler*>&, int, float) = win 0xbec10;
     static cocos2d::ccColor3B contentTypeColor(int) = win 0xbea60;
@@ -20160,7 +20160,7 @@ class ReportPopupConfig {
 
 [[link(android)]]
 class ReportQueuePopup : PagedListPopup, CommentAdminDelegate, DropdownDelegate {
-    virtual ~ReportQueuePopup() = win 0xc74e0, ios 0x522fc4;
+    virtual ~ReportQueuePopup() = win 0xc74e0, ios 0x522fc4, imac 0x968a10, m1 0x845854;
 
     static ReportQueuePopup* create() = win inline, imac 0x968ba0, m1 0x845940;
 
@@ -20221,7 +20221,7 @@ class ReviewChoiceDelegate {
 
 [[link(android)]]
 class ReviewChoiceSheet : SetupTriggerPopup {
-    virtual ~ReviewChoiceSheet() = win 0x60ac50, ios 0x31c40;
+    virtual ~ReviewChoiceSheet() = win 0x60ac50, ios 0x31c40, imac 0x1e730, m1 0x1a3f4;
 
     static ReviewChoiceSheet* create(ReviewChoiceDelegate*, int, char const*, std::string const&, std::vector<std::string> const&, std::vector<char const*> const&, bool, char const*) = win 0xae200;
 
@@ -20375,7 +20375,7 @@ class RotateGameplayGameObject : EffectGameObject {
 
 [[link(android)]]
 class RowPressItem : CCMenuItemSpriteExtra {
-    virtual ~RowPressItem() = win 0x159440, ios 0x13ba4c;
+    virtual ~RowPressItem() = win 0x159440, ios 0x13ba4c, imac 0x2638b0, m1 0x20afd8;
 
     static RowPressItem* create(cocos2d::CCNode*, cocos2d::CCObject*, cocos2d::SEL_MenuHandler) = win 0x159380, ios 0x13a240;
 
@@ -20842,7 +20842,7 @@ class SecretLayer6 : cocos2d::CCLayer {
 
 [[link(android)]]
 class SecretNumberLayer : cocos2d::CCLayer {
-    virtual ~SecretNumberLayer() = win 0x577b60, ios 0x3aa900;
+    virtual ~SecretNumberLayer() = win 0x577b60, ios 0x3aa900, imac 0x49c190, m1 0x404280;
 
     static SecretNumberLayer* create() = win 0x57f540, imac 0x49a200, m1 0x4021dc;
 
@@ -20921,7 +20921,7 @@ class SecretRewardsLayer : cocos2d::CCLayer, DialogDelegate, BoomScrollLayerDele
 
 [[link(android)]]
 class SectionedContentNode : cocos2d::CCNode {
-    virtual ~SectionedContentNode() = win 0x80dc0;
+    virtual ~SectionedContentNode() = win 0x80dc0, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     virtual void addChild(cocos2d::CCNode*, int, int) = win 0x80c80, imac 0x96e440, m1 0x84ac70, ios 0x526ba0;
     virtual void removeAllChildrenWithCleanup(bool) = win 0x80ca0, imac 0x96e460, m1 0x84ac88, ios 0x526bb8;
@@ -20936,7 +20936,7 @@ class SelectArtDelegate {
 
 [[link(android)]]
 class SelectArtLayer : FLAlertLayer {
-    virtual ~SelectArtLayer() = win 0x457750, ios 0x20da80;
+    virtual ~SelectArtLayer() = win 0x457750, ios 0x20da80, imac 0x2596e0, m1 0x201bd0;
 
     static SelectArtLayer* create(SelectArtType type, int index) = win 0x45b3e0, imac 0x2590c0, m1 0x201718, ios 0x20d6f4;
 
@@ -21074,7 +21074,7 @@ class SelectSettingDelegate {
 
 [[link(android)]]
 class SelectSettingLayer : FLAlertLayer {
-    virtual ~SelectSettingLayer() = win 0x457830, ios 0x20e608;
+    virtual ~SelectSettingLayer() = win 0x457830, ios 0x20e608, imac 0x25a750, m1 0x202aa4;
 
     static SelectSettingLayer* create(SelectSettingType type, int value) = win 0x45c2e0;
     static std::string frameForItem(SelectSettingType type, int index) = win 0x45cb30, imac 0x25aff0, m1 0x203254, ios 0x20eb5c;
@@ -21175,7 +21175,7 @@ class SetColorIDPopup : SetIDPopup, GJSpecialColorSelectDelegate {
 
 [[link(android)]]
 class SetFolderPopup : SetIDPopup, SetTextPopupDelegate {
-    virtual ~SetFolderPopup() = win 0x399ac0, ios 0x37bf84;
+    virtual ~SetFolderPopup() = win 0x399ac0, ios 0x37bf84, imac 0x2999e0, m1 0x23d298;
 
     static SetFolderPopup* create(int value, bool isCreated, std::string title) = win 0x3a6670, imac 0x299c80, m1 0x23d468;
 
@@ -21352,7 +21352,7 @@ class SetLevelOrderPopup : SetIDPopup {
 
 [[link(android)]]
 class SetTargetIDLayer : SetupTriggerPopup {
-    virtual ~SetTargetIDLayer() = win 0x598b70, ios 0x2af870;
+    virtual ~SetTargetIDLayer() = win 0x598b70, ios 0x2af870, imac 0x2a7c10, m1 0x249dcc;
 
     static SetTargetIDLayer* create(EffectGameObject* object, cocos2d::CCArray* objects, std::string title, std::string label, int minimum, int maximum, int objectID) = win 0x598c40, imac 0x2a7c90, m1 0x249e04;
 
@@ -21409,7 +21409,7 @@ class SetTextPopupDelegate {
 
 [[link(android)]]
 class SetupAdvFollowEditPhysicsPopup : SetupTriggerPopup {
-    virtual ~SetupAdvFollowEditPhysicsPopup() = win 0x60ac50;
+    virtual ~SetupAdvFollowEditPhysicsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupAdvFollowEditPhysicsPopup* create(AdvancedFollowEditObject* object, cocos2d::CCArray* objects) = win 0x59e780;
 
@@ -21420,7 +21420,7 @@ class SetupAdvFollowEditPhysicsPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupAdvFollowPopup : SetupTriggerPopup, SelectPremadeDelegate {
-    virtual ~SetupAdvFollowPopup() = win 0x60ac50, imac 0x2191e0, m1 0x1c8a08;
+    virtual ~SetupAdvFollowPopup() = win 0x60ac50, imac 0x2191e0, m1 0x1c8a08, ios 0x31c40;
 
     static SetupAdvFollowPopup* create(AdvancedFollowTriggerObject* object, cocos2d::CCArray* objects) = win 0x5993e0, imac 0x2eff50, m1 0x285b2c;
 
@@ -21438,7 +21438,7 @@ class SetupAdvFollowPopup : SetupTriggerPopup, SelectPremadeDelegate {
 
 [[link(android)]]
 class SetupAdvFollowRetargetPopup : SetupTriggerPopup {
-    virtual ~SetupAdvFollowRetargetPopup() = win 0x60ac50;
+    virtual ~SetupAdvFollowRetargetPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupAdvFollowRetargetPopup* create(AdvancedFollowEditObject* object, cocos2d::CCArray* objects) = win 0x59f820;
 
@@ -21450,7 +21450,7 @@ class SetupAdvFollowRetargetPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupAnimationPopup : SetupTriggerPopup {
-    virtual ~SetupAnimationPopup() = win 0x5a0310, ios 0x46caa0;
+    virtual ~SetupAnimationPopup() = win 0x5a0310, ios 0x46caa0, imac 0x3bdd20, m1 0x343024;
 
     static SetupAnimationPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5a03e0;
 
@@ -21473,7 +21473,7 @@ class SetupAnimationPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupAnimSettingsPopup : SetupTriggerPopup {
-    virtual ~SetupAnimSettingsPopup() = win 0x60ac50;
+    virtual ~SetupAnimSettingsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupAnimSettingsPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5a17c0;
 
@@ -21587,7 +21587,7 @@ class SetupAreaTriggerPopup : SetupAreaMoveTriggerPopup {
 
 [[link(android)]]
 class SetupArtSwitchPopup : SetupTriggerPopup, SelectArtDelegate {
-    virtual ~SetupArtSwitchPopup() = win 0x60ac50;
+    virtual ~SetupArtSwitchPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupArtSwitchPopup* create(ArtTriggerGameObject* object, cocos2d::CCArray* objects, int id) = win 0x608160;
 
@@ -21631,7 +21631,7 @@ class SetupAudioTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupBGSpeedTrigger : SetupTriggerPopup {
-    virtual ~SetupBGSpeedTrigger() = win 0x5bc690, ios 0x38f6f4;
+    virtual ~SetupBGSpeedTrigger() = win 0x5bc690, ios 0x38f6f4, imac 0x50bfa0, m1 0x4676ec;
 
     static SetupBGSpeedTrigger* create(EffectGameObject* object, cocos2d::CCArray* objects, int id) = win 0x5be000;
 
@@ -21640,7 +21640,7 @@ class SetupBGSpeedTrigger : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupCameraEdgePopup : SetupTriggerPopup {
-    virtual ~SetupCameraEdgePopup() = win 0x5aa1e0, ios 0x2d6ff4;
+    virtual ~SetupCameraEdgePopup() = win 0x5aa1e0, ios 0x2d6ff4, imac 0x6480e0, m1 0x5835c0;
 
     static SetupCameraEdgePopup* create(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5aa2d0, imac 0x648410, m1 0x5837d0, ios 0x2d702c;
 
@@ -21662,7 +21662,7 @@ class SetupCameraEdgePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupCameraGuidePopup : SetupTriggerPopup {
-    virtual ~SetupCameraGuidePopup() = win 0x60ac50;
+    virtual ~SetupCameraGuidePopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupCameraGuidePopup* create(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x6071e0;
 
@@ -21671,7 +21671,7 @@ class SetupCameraGuidePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupCameraModePopup : SetupTriggerPopup {
-    virtual ~SetupCameraModePopup() = win 0x5ab360, ios 0x4512cc;
+    virtual ~SetupCameraModePopup() = win 0x5ab360, ios 0x4512cc, imac 0x4a17e0, m1 0x40928c;
 
     static SetupCameraModePopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ab460, imac 0x4a1b50, m1 0x4094d4;
 
@@ -21703,7 +21703,7 @@ class SetupCameraModePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupCameraOffsetTrigger : SetupTriggerPopup {
-    virtual ~SetupCameraOffsetTrigger() = win 0x5ac690, ios 0x221e60;
+    virtual ~SetupCameraOffsetTrigger() = win 0x5ac690, ios 0x221e60, imac 0x740910, m1 0x64e02c;
 
     static SetupCameraOffsetTrigger* create(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5ac760, imac 0x740990, m1 0x64e064;
 
@@ -21793,7 +21793,7 @@ class SetupCameraRotatePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupCameraRotatePopup2 : SetupTriggerPopup {
-    virtual ~SetupCameraRotatePopup2() = win 0x60ac50;
+    virtual ~SetupCameraRotatePopup2() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupCameraRotatePopup2* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5af100;
 
@@ -21845,7 +21845,7 @@ class SetupCollisionTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupCountTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupCountTriggerPopup() = win 0x5b1500, ios 0x119120;
+    virtual ~SetupCountTriggerPopup() = win 0x5b1500, ios 0x119120, imac 0x2a9260, m1 0x24ab34;
 
     static SetupCountTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b15d0, imac 0x2a92e0, m1 0x24ab6c, ios 0x119158;
 
@@ -21866,7 +21866,7 @@ class SetupDashRingPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupEndPopup : SetupTriggerPopup {
-    virtual ~SetupEndPopup() = win 0x5b1d50, ios 0x34c180;
+    virtual ~SetupEndPopup() = win 0x5b1d50, ios 0x34c180, imac 0x747dd0, m1 0x654ae4;
 
     static SetupEndPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b1ef0, imac 0x747e50, m1 0x654b1c;
 
@@ -21950,7 +21950,7 @@ class SetupEventLinkPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupForceBlockPopup : SetupTriggerPopup {
-    virtual ~SetupForceBlockPopup() = win 0x60ac50;
+    virtual ~SetupForceBlockPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupForceBlockPopup* create(ForceBlockGameObject* object, cocos2d::CCArray* objects) = win 0x6078c0, imac 0x5b1030, m1 0x4febe8;
 
@@ -22039,7 +22039,7 @@ class SetupGravityModPopup : FLAlertLayer {
 
 [[link(android)]]
 class SetupGravityTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupGravityTriggerPopup() = win 0x5be6f0, ios 0x4a3c40;
+    virtual ~SetupGravityTriggerPopup() = win 0x5be6f0, ios 0x4a3c40, imac 0x4bf270, m1 0x422c98;
 
     static SetupGravityTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5be7c0;
 
@@ -22064,7 +22064,7 @@ class SetupInstantCollisionTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupInstantCountPopup : SetupTriggerPopup {
-    virtual ~SetupInstantCountPopup() = win 0x5b7690, ios 0x251a08;
+    virtual ~SetupInstantCountPopup() = win 0x5b7690, ios 0x251a08, imac 0x6bbe80, m1 0x5d4ed4;
 
     static SetupInstantCountPopup* create(CountTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5b7760, imac 0x6bbf00, m1 0x5d4f0c;
 
@@ -22098,7 +22098,7 @@ class SetupInstantCountPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupInteractObjectPopup : SetupTriggerPopup {
-    virtual ~SetupInteractObjectPopup() = win 0x5b8e10, ios 0x493704;
+    virtual ~SetupInteractObjectPopup() = win 0x5b8e10, ios 0x493704, imac 0x50f2a0, m1 0x46ab24;
 
     static SetupInteractObjectPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b8ee0;
 
@@ -22111,7 +22111,7 @@ class SetupInteractObjectPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupItemCompareTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupItemCompareTriggerPopup() = win 0x60ac50;
+    virtual ~SetupItemCompareTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupItemCompareTriggerPopup* create(ItemTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x603870;
 
@@ -22128,7 +22128,7 @@ class SetupItemCompareTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupItemEditTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupItemEditTriggerPopup() = win 0x60ac50;
+    virtual ~SetupItemEditTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupItemEditTriggerPopup* create(ItemTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x600e90;
 
@@ -22145,7 +22145,7 @@ class SetupItemEditTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupKeyframeAnimPopup : SetupTriggerPopup {
-    virtual ~SetupKeyframeAnimPopup() = win 0x5b99a0, ios 0x248ac0;
+    virtual ~SetupKeyframeAnimPopup() = win 0x5b99a0, ios 0x248ac0, imac 0x1e15d0, m1 0x1951d0;
 
     static SetupKeyframeAnimPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5b9b60;
 
@@ -22154,7 +22154,7 @@ class SetupKeyframeAnimPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupKeyframePopup : SetupTriggerPopup {
-    virtual ~SetupKeyframePopup() = win 0x5b9a70, ios 0x24938c;
+    virtual ~SetupKeyframePopup() = win 0x5b9a70, ios 0x24938c, imac 0x1e21e0, m1 0x195be8;
 
     static SetupKeyframePopup* create(KeyframeGameObject* object, cocos2d::CCArray* objects, LevelEditorLayer* layer) = win 0x5ba730;
 
@@ -22175,7 +22175,7 @@ class SetupKeyframePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupMGTrigger : SetupTriggerPopup {
-    virtual ~SetupMGTrigger() = win 0x5bc5c0, ios 0x38db8c;
+    virtual ~SetupMGTrigger() = win 0x5bc5c0, ios 0x38db8c, imac 0x509d60, m1 0x465710;
 
     static SetupMGTrigger* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5bc760;
 
@@ -22216,7 +22216,7 @@ class SetupMGTrigger : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupMoveCommandPopup : SetupTriggerPopup {
-    virtual ~SetupMoveCommandPopup() = win 0x38e300, ios 0x311630;
+    virtual ~SetupMoveCommandPopup() = win 0x38e300, ios 0x311630, imac 0x6dec90, m1 0x5f3d30;
 
     static SetupMoveCommandPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x38e3d0, ios 0x311668;
 
@@ -22235,7 +22235,7 @@ class SetupMoveCommandPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupObjectControlPopup : SetupTriggerPopup {
-    virtual ~SetupObjectControlPopup() = win 0x60ac50;
+    virtual ~SetupObjectControlPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupObjectControlPopup* create(ObjectControlGameObject* object, cocos2d::CCArray* objects) = win 0x609970;
 
@@ -22327,7 +22327,7 @@ class SetupObjectOptionsPopup : FLAlertLayer {
 
 [[link(android)]]
 class SetupObjectTogglePopup : SetupTriggerPopup {
-    virtual ~SetupObjectTogglePopup() = win 0x5beea0, ios 0x2379a8;
+    virtual ~SetupObjectTogglePopup() = win 0x5beea0, ios 0x2379a8, imac 0x35ef20, m1 0x2eddf0;
 
     static SetupObjectTogglePopup* create(EffectGameObject* object, cocos2d::CCArray* objects, bool platformer) = win 0x5bef70, imac 0x35efa0, m1 0x2ede28, ios 0x2379e0;
 
@@ -22339,7 +22339,7 @@ class SetupObjectTogglePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupOpacityPopup : SetupTriggerPopup {
-    virtual ~SetupOpacityPopup() = win 0x5bfae0, ios 0x26690;
+    virtual ~SetupOpacityPopup() = win 0x5bfae0, ios 0x26690, imac 0x1c7d0, m1 0x187dc;
 
     static SetupOpacityPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5bfbb0, imac 0x1c850, m1 0x18814, ios 0x266c8;
 
@@ -22370,7 +22370,7 @@ class SetupOpacityPopup : SetupTriggerPopup {
 [[link(android)]]
 class SetupOptionsTriggerPopup : SetupTriggerPopup {
     SetupOptionsTriggerPopup() = inline;
-    virtual ~SetupOptionsTriggerPopup() = win 0x60ac50;
+    virtual ~SetupOptionsTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupOptionsTriggerPopup* create(GameOptionsTrigger* object, cocos2d::CCArray* objects) = win inline, imac 0x6ba350, m1 0x5d36c8;
 
@@ -22385,7 +22385,7 @@ class SetupOptionsTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupPersistentItemTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupPersistentItemTriggerPopup() = win 0x60ac50;
+    virtual ~SetupPersistentItemTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupPersistentItemTriggerPopup* create(ItemTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x6061b0;
 
@@ -22396,7 +22396,7 @@ class SetupPersistentItemTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupPickupTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupPickupTriggerPopup() = win 0x60ac50;
+    virtual ~SetupPickupTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupPickupTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5cc300;
 
@@ -22408,7 +22408,7 @@ class SetupPickupTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupPlatformerEndPopup : SetupTriggerPopup {
-    virtual ~SetupPlatformerEndPopup() = win 0x5b1e20, ios 0x34cb38;
+    virtual ~SetupPlatformerEndPopup() = win 0x5b1e20, ios 0x34cb38, imac 0x748b70, m1 0x655688;
 
     static SetupPlatformerEndPopup* create(EndTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5b2bc0;
 
@@ -22417,7 +22417,7 @@ class SetupPlatformerEndPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupPlayerControlPopup : SetupTriggerPopup {
-    virtual ~SetupPlayerControlPopup() = win 0x5fbcd0, ios 0x489d78;
+    virtual ~SetupPlayerControlPopup() = win 0x5fbcd0, ios 0x489d78, imac 0x5a7c20, m1 0x4f62fc;
 
     static SetupPlayerControlPopup* create(PlayerControlGameObject* object, cocos2d::CCArray* objects) = win 0x5fde30;
 
@@ -22461,7 +22461,7 @@ class SetupPortalPopup : FLAlertLayer {
 
 [[link(android)]]
 class SetupProgressPopup : SetupTriggerPopup {
-    virtual ~SetupProgressPopup() = win 0x60ac50;
+    virtual ~SetupProgressPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupProgressPopup* create(ProgressGameObject*, cocos2d::CCArray*) = win 0x609d70;
 
@@ -22472,7 +22472,7 @@ class SetupProgressPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupPulsePopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDelegate, GJSpecialColorSelectDelegate {
-    virtual ~SetupPulsePopup() = win 0x5ccc30, ios 0x45a2c0;
+    virtual ~SetupPulsePopup() = win 0x5ccc30, ios 0x45a2c0, imac 0x393440, m1 0x31d078;
 
     static SetupPulsePopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ccd40, imac 0x393820, m1 0x31d300;
 
@@ -22600,7 +22600,7 @@ class SetupRandAdvTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupRandTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupRandTriggerPopup() = win 0x5d4cc0, ios 0x261cb0;
+    virtual ~SetupRandTriggerPopup() = win 0x5d4cc0, ios 0x261cb0, imac 0x6b8c60, m1 0x5d21fc;
 
     static SetupRandTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5d4d90, imac 0x6b8ce0, m1 0x5d2234, ios 0x261ce8;
 
@@ -22628,7 +22628,7 @@ class SetupRandTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupResetTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupResetTriggerPopup() = win 0x60ac50;
+    virtual ~SetupResetTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupResetTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x600a60;
 
@@ -22654,7 +22654,7 @@ class SetupReverbPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupRotateCommandPopup : SetupTriggerPopup {
-    virtual ~SetupRotateCommandPopup() = win 0x3add00, ios 0x4867e0;
+    virtual ~SetupRotateCommandPopup() = win 0x3add00, ios 0x4867e0, imac 0x1440, m1 0x14cc;
 
     static SetupRotateCommandPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x3addd0;
 
@@ -22684,7 +22684,7 @@ class SetupRotateGameplayPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupRotatePopup : SetupTriggerPopup {
-    virtual ~SetupRotatePopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4;
+    virtual ~SetupRotatePopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupRotatePopup* create(EnhancedGameObject* object, cocos2d::CCArray* objects) = win 0x5d7ab0;
 
@@ -22719,7 +22719,7 @@ class SetupSequenceTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupSFXEditPopup : SetupAudioTriggerPopup {
-    virtual ~SetupSFXEditPopup() = win 0x5da3a0, ios 0x2140dc;
+    virtual ~SetupSFXEditPopup() = win 0x5da3a0, ios 0x2140dc, imac 0x4b3c00, m1 0x418798;
 
     static SetupSFXEditPopup* create(SFXTriggerGameObject* object, cocos2d::CCArray* objects, bool songTrigger) = win 0x5deae0;
 
@@ -22729,7 +22729,7 @@ class SetupSFXEditPopup : SetupAudioTriggerPopup {
 [[link(android)]]
 class SetupSFXPopup : SetupAudioTriggerPopup, CustomSFXDelegate, SFXBrowserDelegate {
     SetupSFXPopup() = ios 0x214ae4;
-    virtual ~SetupSFXPopup() = win 0x5da2b0, ios 0x21279c;
+    virtual ~SetupSFXPopup() = win 0x5da2b0, ios 0x21279c, imac 0x4b1660, m1 0x4167fc;
 
     static SetupSFXPopup* create(SFXTriggerGameObject*, cocos2d::CCArray*, int) = win 0x5dc5a0, imac 0x4b1990, m1 0x416a0c, ios 0x2127d4;
 
@@ -22799,7 +22799,7 @@ class SetupShaderEffectPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupShakePopup : SetupTriggerPopup {
-    virtual ~SetupShakePopup() = win 0x5ea3c0, ios 0x44ffa0;
+    virtual ~SetupShakePopup() = win 0x5ea3c0, ios 0x44ffa0, imac 0x7434a0, m1 0x650850;
 
     static SetupShakePopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5ea490;
 
@@ -22829,7 +22829,7 @@ class SetupShakePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupSmartBlockLayer : FLAlertLayer, SelectArtDelegate {
-    virtual ~SetupSmartBlockLayer() = win 0x5ebe50, ios 0x77768;
+    virtual ~SetupSmartBlockLayer() = win 0x5ebe50, ios 0x77768, imac 0x4e01c0, m1 0x43f844;
 
     static SetupSmartBlockLayer* create(SmartGameObject* object, cocos2d::CCArray* objects) = win 0x5ec1e0, imac 0x4e0470, m1 0x43fa08, ios 0x777a0;
 
@@ -22911,7 +22911,7 @@ class SetupSongTriggerPopup : SetupAudioTriggerPopup, MusicDownloadDelegate, Son
 
 [[link(android)]]
 class SetupSpawnParticlePopup : SetupTriggerPopup {
-    virtual ~SetupSpawnParticlePopup() = win 0x60ac50;
+    virtual ~SetupSpawnParticlePopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupSpawnParticlePopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5fe4f0;
 
@@ -22944,7 +22944,7 @@ class SetupSpawnPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupStaticCameraPopup : SetupTriggerPopup {
-    virtual ~SetupStaticCameraPopup() = win 0x60ac50;
+    virtual ~SetupStaticCameraPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupStaticCameraPopup* create(CameraTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5f5a00;
 
@@ -22957,7 +22957,7 @@ class SetupStaticCameraPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupStopTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupStopTriggerPopup() = win 0x60ac50;
+    virtual ~SetupStopTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupStopTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x608f60;
 
@@ -22970,7 +22970,7 @@ class SetupStopTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTeleportPopup : SetupTriggerPopup {
-    virtual ~SetupTeleportPopup() = win 0x5f65f0, ios 0xb25c;
+    virtual ~SetupTeleportPopup() = win 0x5f65f0, ios 0xb25c, imac 0x343ec0, m1 0x2d4eb8;
 
     static SetupTeleportPopup* create(TeleportPortalObject* object, cocos2d::CCArray* objects, int id, bool platformer) = win 0x5f66e0;
 
@@ -22987,7 +22987,7 @@ class SetupTeleportPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTimerControlTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupTimerControlTriggerPopup() = win 0x60ac50;
+    virtual ~SetupTimerControlTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupTimerControlTriggerPopup* create(TimerTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5f8e00;
 
@@ -22998,7 +22998,7 @@ class SetupTimerControlTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTimerEventTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupTimerEventTriggerPopup() = win 0x60ac50;
+    virtual ~SetupTimerEventTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupTimerEventTriggerPopup* create(TimerTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5f8730;
 
@@ -23007,7 +23007,7 @@ class SetupTimerEventTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTimerTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupTimerTriggerPopup() = win 0x60ac50;
+    virtual ~SetupTimerTriggerPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupTimerTriggerPopup* create(TimerTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5f7d30;
 
@@ -23016,7 +23016,7 @@ class SetupTimerTriggerPopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTimeWarpPopup : SetupTriggerPopup {
-    virtual ~SetupTimeWarpPopup() = win 0x5f93d0, ios 0x1c6648;
+    virtual ~SetupTimeWarpPopup() = win 0x5f93d0, ios 0x1c6648, imac 0x501820, m1 0x45d868;
 
     static SetupTimeWarpPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f94a0;
 
@@ -23065,7 +23065,7 @@ class SetupTouchTogglePopup : SetupTriggerPopup {
 
 [[link(android)]]
 class SetupTransformPopup : SetupTriggerPopup {
-    virtual ~SetupTransformPopup() = win 0x60ac50;
+    virtual ~SetupTransformPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupTransformPopup* create(TransformTriggerGameObject* object, cocos2d::CCArray* objects) = win 0x5faf20;
 
@@ -23250,7 +23250,7 @@ class SetupTriggerPopup : FLAlertLayer, ConfigureValuePopupDelegate, SliderDeleg
 
 [[link(android)]]
 class SetupZoomTriggerPopup : SetupTriggerPopup {
-    virtual ~SetupZoomTriggerPopup() = win 0x615c40, ios 0x24df8c;
+    virtual ~SetupZoomTriggerPopup() = win 0x615c40, ios 0x24df8c, imac 0x30c400, m1 0x29f5ac;
 
     static SetupZoomTriggerPopup* create(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x615d10, imac 0x30c480, m1 0x29f5e4, ios 0x24dfc4;
 
@@ -23397,7 +23397,7 @@ class SFXBrowserDelegate {
 
 [[link(android)]]
 class SFXChangelogEntry : cocos2d::CCObject {
-    virtual ~SFXChangelogEntry() = win 0x480ca0, ios 0x1e3b6c;
+    virtual ~SFXChangelogEntry() = win 0x480ca0, ios 0x1e3b6c, imac 0x666d00, m1 0x59f664;
 
     static SFXChangelogEntry* create(int, int, int);
 
@@ -23411,7 +23411,7 @@ class SFXChangelogEntry : cocos2d::CCObject {
 
 [[link(android)]]
 class SFXChangelogPopup : ScrollViewPopup {
-    virtual ~SFXChangelogPopup() = win 0x6218d0, ios 0x5178b8;
+    virtual ~SFXChangelogPopup() = win 0x6218d0, ios 0x5178b8, imac 0x958430, m1 0x836db0;
 
     static SFXChangelogPopup* create(cocos2d::CCArray*) = imac 0x970a40, m1 0x84c9c0;
 
@@ -23502,7 +23502,7 @@ class SFXInfoObject : cocos2d::CCObject {
 
 [[link(android)]]
 class SFXSearchResult : MusicSearchResult {
-    virtual ~SFXSearchResult() = win 0x480ef0, ios 0x1e5020;
+    virtual ~SFXSearchResult() = win 0x480ef0, ios 0x1e5020, imac 0x6694e0, m1 0x5a1b18;
 
     static SFXSearchResult* create(int folderID) = win 0x49ad50, imac 0x669580, m1 0x5a1ba4;
 
@@ -23519,7 +23519,7 @@ class SFXSearchResult : MusicSearchResult {
 
 [[link(android)]]
 class SFXSettingsPopup : GJOptionsLayer {
-    virtual ~SFXSettingsPopup() = win 0x39ab40;
+    virtual ~SFXSettingsPopup() = win 0x39ab40, imac 0x25e370, m1 0x206190, ios 0x1f8a34;
 
     static SFXSettingsPopup* create(SFXBrowser* browser) = ios 0x1f7B08;
 
@@ -23944,7 +23944,7 @@ class ShareCommentDelegate {
 [[link(android)]]
 class ShareCommentLayer : FLAlertLayer, UploadActionDelegate, UploadPopupDelegate, EmotePickerDelegate {
     ShareCommentLayer() = ios 0x26e354;
-    virtual ~ShareCommentLayer() = win 0x62daf0, ios 0x26c4a4;
+    virtual ~ShareCommentLayer() = win 0x62daf0, ios 0x26c4a4, imac 0x6b0f60, m1 0x5cabd8;
 
     static ShareCommentLayer* create(std::string title, int charLimit, CommentType type, int ID, std::string desc) = win 0x62dc40, imac 0x6b1100, m1 0x5cacec, ios 0x26c4dc;
 
@@ -24300,7 +24300,7 @@ class SmartTemplateCell : TableViewCell {
 
 [[link(android)]]
 class SocialLinksPopup : FLAlertLayer {
-    virtual ~SocialLinksPopup() = win 0x3991b0, ios 0x375c50;
+    virtual ~SocialLinksPopup() = win 0x3991b0, ios 0x375c50, imac 0x28ddd0, m1 0x2324e0;
 
     static SocialLinksPopup* create(GJAccountSettingsLayer*);
 
@@ -24331,7 +24331,7 @@ class SongCell : TableViewCell {
 
 [[link(android), depends(GJLinkObject)]]
 class SongInfoLayer : FLAlertLayer {
-    virtual ~SongInfoLayer() = win 0x633980, ios 0x44d8f8;
+    virtual ~SongInfoLayer() = win 0x633980, ios 0x44d8f8, imac 0x6d66a0, m1 0x5ed0ac;
 
     static SongInfoLayer* create(SongInfoObject*) = win 0x6346c0, imac 0x6d77b0, m1 0x5edf30, ios 0x44e1bc;
     static SongInfoLayer* create(int artistID) = win 0x634300, imac 0x6d6840, m1 0x5ed1d4, ios 0x44d930;
@@ -24359,7 +24359,7 @@ class SongInfoLayer : FLAlertLayer {
 
 [[link(android), depends(GJLinkObject)]]
 class SongInfoObject : cocos2d::CCNode {
-    virtual ~SongInfoObject() = win 0x480a20, ios 0x1e1e5c;
+    virtual ~SongInfoObject() = win 0x480a20, ios 0x1e1e5c, imac 0x664130, m1 0x59cf2c;
 
     static SongInfoObject* create(cocos2d::CCDictionary* dict) = win 0x494330, imac 0x64c600, m1 0x587490, ios 0x1d36d4;
     static SongInfoObject* create(int songID) = win 0x4941e0, imac 0x664460, m1 0x59d1c8, ios 0x1e1e74;
@@ -24496,7 +24496,7 @@ class SongSelectNode : cocos2d::CCNode, FLAlertLayerProtocol, CustomSongLayerDel
 
 [[link(android)]]
 class SongsLayer : GJDropDownLayer {
-    virtual ~SongsLayer() = win 0x636840, ios 0x3e56e4;
+    virtual ~SongsLayer() = win 0x636840, ios 0x3e56e4, imac 0x512c70, m1 0x46dd44;
 
     static SongsLayer* create() = win 0x6368e0, ios 0x3e5634;
 
@@ -24566,7 +24566,7 @@ class SoundPackDescDelegate {
 [[link(android)]]
 class SoundPackDescPopup : SetupTriggerPopup, EmotePickerDelegate {
     // SoundPackDescPopup() = m1 inline;
-    virtual ~SoundPackDescPopup() = win 0x191a30, ios 0x4d485c;
+    virtual ~SoundPackDescPopup() = win 0x191a30, ios 0x4d485c, imac 0x8f9d70, m1 0x7e1b1c;
 
     static SoundPackDescPopup* create(std::string const&, std::string const&, SoundPackDescDelegate*) = imac 0x8f79e0, m1 0x7dfa6c;
 
@@ -24873,7 +24873,7 @@ class StatsLayer : GJDropDownLayer {
 
 [[link(android)]]
 class StatsObject : cocos2d::CCObject {
-    virtual ~StatsObject() = win 0x14e8e0;
+    virtual ~StatsObject() = win 0x14e8e0, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static StatsObject* create(char const* key, int value) = win 0x14e7a0, imac 0x23b900, m1 0x1e750c;
 
@@ -25130,7 +25130,7 @@ class TeleportPortalObject : RingObject {
 
 [[link(android)]]
 class TextAlertPopup : cocos2d::CCNode {
-    virtual ~TextAlertPopup() = win 0x399b80;
+    virtual ~TextAlertPopup() = win 0x399b80, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
     static TextAlertPopup* create(std::string text, float delay, float scale, int opacity, std::string font) = win 0x3a8760, imac 0x29bfa0, m1 0x23f634, ios 0x37db74;
 
@@ -25237,7 +25237,7 @@ class TextInputDelegate {
 
 [[link(android)]]
 class TextStyleSection : cocos2d::CCObject {
-    virtual ~TextStyleSection() = win 0x78dd0;
+    virtual ~TextStyleSection() = win 0x78dd0, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static TextStyleSection* create(int start, int end, TextStyleType type) = win 0x7b1c0, imac 0x47e8e0, m1 0x3e8c3c;
     static TextStyleSection* createColoredSection(cocos2d::ccColor3B color, int start, int end) = win inline, imac 0x47e5e0, m1 0x3e8998, ios inline;
@@ -25261,7 +25261,7 @@ class TextStyleSection : cocos2d::CCObject {
 
 [[link(android)]]
 class ThreadDescPopup : SetupTriggerPopup, ThreadMessageDelegate, EmotePickerDelegate {
-    virtual ~ThreadDescPopup() = win 0xd4140, ios 0x512c08;
+    virtual ~ThreadDescPopup() = win 0xd4140, ios 0x512c08, imac 0x952130, m1 0x831514;
 
     static ThreadDescPopup* create(GJMessageThread*, ThreadViewPopup*) = ios 0x4fc754;
 
@@ -25322,7 +25322,7 @@ class ThreadMessageDelegate {
 
 [[link(android)]]
 class ThreadMessageOptionsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
-    virtual ~ThreadMessageOptionsPopup() = win 0xd34d0, ios 0x501af0;
+    virtual ~ThreadMessageOptionsPopup() = win 0xd34d0, ios 0x501af0, imac 0x93a9f0, m1 0x81bbb4;
 
     static ThreadMessageOptionsPopup* create(GJThreadMessage*, std::string const&, ThreadViewPopup*);
 
@@ -25387,7 +25387,7 @@ class ThreadOptionsPopup : SetupTriggerPopup, ThreadMessageDelegate, FLAlertLaye
 
 [[link(android)]]
 class ThreadRequestPopup : FLAlertLayer {
-    virtual ~ThreadRequestPopup() = win 0xd3ef0, ios 0x514310;
+    virtual ~ThreadRequestPopup() = win 0xd3ef0, ios 0x514310, imac 0x9540b0, m1 0x8331d0;
 
     static ThreadRequestPopup* create(GJMessageThread*, InvitesPopup*);
 
@@ -25409,7 +25409,7 @@ class ThreadRequestPopup : FLAlertLayer {
 
 [[link(android)]]
 class ThreadSearchPopup : SetupTriggerPopup {
-    virtual ~ThreadSearchPopup() = win 0xd3260, ios 0x511964;
+    virtual ~ThreadSearchPopup() = win 0xd3260, ios 0x511964, imac 0x9504b0, m1 0x82fba8;
 
     static ThreadSearchPopup* create(ThreadViewPopup*);
 
