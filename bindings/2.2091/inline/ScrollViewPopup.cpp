@@ -5,6 +5,10 @@ float ScrollViewPopup::buildContent(cocos2d::CCNode*, float width, float) {
     return 0.0f;
 }
 
+#ifndef GEODE_IS_WINDOWS
+ScrollViewPopup::~ScrollViewPopup() {}
+#endif
+
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)
 #endif
 

@@ -14468,7 +14468,7 @@ class InheritanceNode : cocos2d::CCObject {
 
 [[link(android)]]
 class InputCaptureDelegate {
-    virtual ~InputCaptureDelegate() = win 0x44d290;
+    virtual ~InputCaptureDelegate() = win 0x44d290, inline;
 
     virtual void inputKeySelected(int) = inline;
 }
@@ -20519,7 +20519,7 @@ class ScrollingLayer : cocos2d::CCLayerColor {
 
 [[link(android)]]
 class ScrollViewPopup : FLAlertLayer {
-    virtual ~ScrollViewPopup() = win 0x6218d0;
+    virtual ~ScrollViewPopup() = win 0x6218d0, inline;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x6221d0, imac 0x96f4b0, m1 0x84b6a4, ios 0x527540;
     virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x622220, imac 0x96f550, m1 0x84b730, ios 0x527590;
