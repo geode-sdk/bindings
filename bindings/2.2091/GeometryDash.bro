@@ -528,14 +528,14 @@ class AdminActionConfirmDelegate {
 class AdminActionConfirmPopup : SetupTriggerPopup {
     virtual ~AdminActionConfirmPopup() = win 0xa5190, ios 0x54ca58;
 
-    static AdminActionConfirmPopup* create(AdminActionConfirmDelegate*, int, char const*, std::string const&, char const*, std::vector<int> const&, std::string const&, bool);
+    static AdminActionConfirmPopup* create(AdminActionConfirmDelegate* delegate, int actionTag, char const* popupTitle, std::string const& popupText, char const* confirmLabel, std::vector<int> const& categories, std::string const& defaultReason, bool showReasonInputForcedTrueOnWindows) = win 0xa51f0;
 
     virtual void keyBackClicked() = win 0xa6580, ios 0x54ca34, m1 0x87feb4, imac 0x9a5e50;
     virtual void onClose(cocos2d::CCObject* sender) = win 0xa6530, ios 0x54c9f0, m1 0x87fe6c, imac 0x9a5e00;
 
     void addHelp(char const*, std::string const&) = win 0xa60e0;
     static AdminActionConfirmPopup* createContentDelete(AdminActionConfirmDelegate*, int, char const*, std::string const&, int) = win 0xa53b0;
-    bool init(AdminActionConfirmDelegate*, int, char const*, std::string const&, char const*, std::vector<int> const&, std::string const&, bool) = win 0xa5680;
+    bool init(AdminActionConfirmDelegate* delegate, int actionTag, char const* popupTitle, std::string const& popupText, char const* confirmLabel, std::vector<int> const& categories, std::string const& defaultReason, bool showReasonInputForcedTrueOnWindows) = win 0xa5680;
     void onCategoryToggle(cocos2d::CCObject* sender);
     void onConfirm(cocos2d::CCObject* sender) = win 0xa6240;
     void selectedCategories();
@@ -15174,7 +15174,7 @@ class LevelCell : TableViewCell {
     LevelCell(char const* identifier, float width, float height) = win 0x148990, imac 0x236a20, m1 0x1e2ac8, ios 0x132c64;
     virtual ~LevelCell() = win 0x148870, imac 0x236880, m1 0x1e2984, ios 0x132b98;
 
-    static LevelCell* create(float width, float height) = win inline, imac 0x236900, m1 0x1e29bc, ios 0x132bd0;
+    static LevelCell* create(float width, float height) = win 0x148900, imac 0x236900, m1 0x1e29bc, ios 0x132bd0;
 
     virtual bool init() = win 0x148a50, imac 0x236ad0, m1 0x1e2b50, ios 0x132cec;
     virtual void draw() = win 0x14d560, imac 0x23aee0, m1 0x1e6c4c, ios 0x136974;
