@@ -7514,13 +7514,13 @@ class GameLevelManager : cocos2d::CCNode {
     void downloadLevel(int id, bool gauntletLevel, int dailyID) = win 0x231c00, imac 0x55e580, m1 0x4b27cc, ios 0xb93b4;
     void downloadUserMessage(int id, bool sent) = win 0x23b3a0, imac 0x568d20, m1 0x4bbd1c;
     void dropIgnoredRequestLists() = win 0x23dc80;
-    bool dtShouldUploadLevel(GJGameLevel*);
+    bool dtShouldUploadLevel(GJGameLevel* level);
     void encodeDataTo(DS_Dictionary* dict) = win 0x224b60, imac 0x54f4b0, m1 0x4a4fa8, ios 0xb10fc;
-    TodoReturn evictDeathDataCache(int);
+    void evictDeathDataCache(int levelID);
     void firstSetup() = win 0x2247a0, imac 0x54f0f0, m1 0x4a4c7c, ios 0xb0b7c;
     void followUser(int id) = win 0x224400, imac 0x54e6f0, m1 0x4a42a8;
     bool followUserOnline(int, bool) = win 0x250db0;
-    TodoReturn forceDeathDataRefetch(int, int);
+    void forceDeathDataRefetch(int levelID, int levelVersion);
     GJFriendRequest* friendRequestFromAccountID(int accountID) = win inline, imac 0x567d60, m1 0x4bae94, ios 0xbed9c;
     void friendRequestWasRemoved(int accountID, bool sent) = win 0x258140;
     const char* getAccountCommentKey(int accountID, int page) = win inline, imac 0x56aa40, m1 0x4bd970;
@@ -7540,8 +7540,9 @@ class GameLevelManager : cocos2d::CCNode {
     int getCompletedWeeklyLevels() = win 0x2200b0, imac 0x548820, m1 0x49e974, ios 0xac860;
     int getDailyID(GJTimedLevelType type) = win inline, imac 0x580fd0, m1 0x4d2c74;
     int getDailyTimer(GJTimedLevelType type) = win inline, imac 0x581000, m1 0x4d2ca8;
-    void getDeathData(int, int, bool) = win 0x2283a0;
-    TodoReturn getDeathDataVersion(int);
+    // levelVersion = 0 for latest
+    void getDeathData(int levelID, int levelVersion, bool refresh) = win 0x2283a0;
+    int getDeathDataVersion(int levelID);
     std::string getDeathDisplayData(int) = win 0x2277b0;
     const char* getDeleteCommentKey(int parentID, int id, int type) = win inline, imac 0x56be10, m1 0x4bec90, ios inline;
     const char* getDeleteMessageKey(int id, bool sent) = win inline, imac 0x569bd0, m1 0x4bcb58, ios inline;
@@ -7909,9 +7910,23 @@ class GameLevelManager : cocos2d::CCNode {
     void onAdminQueueMuteCompleted(std::string, std::string) = win 0x249310;
     void onAdminQueueUnmuteCompleted(std::string, std::string) = win 0x2494a0;
 
-    std::unordered_map<int, std::string> m_deathRelated1;
-    std::unordered_map<int, int> m_deathRelated2;
-    std::unordered_set<int> m_deathData;
+    // cache of level ID -> decompressed global death data blob string
+    // populated by applyDeathBlob when a fetch or level download completes
+    // primary source of death data used by getDeathDisplayData and PlayLayer/Editor to render markers
+    [[renamed_from(m_deathRelated1)]]
+    std::unordered_map<int, std::string> m_deathDataBlobCache;
+
+    // cache of level ID -> death data versions
+    // populated by applyDeathBlob alongside the blob and erased together with it by evictDeathDataCache
+    [[renamed_from(m_deathRelated2)]]
+    std::unordered_map<int, int> m_deathDataVersionCache;
+
+    // set of level IDs that have been processed by applyDeathBlob
+    // used by isDeathDataFetched and getDeathData to prevent duplicate requests
+    // erased by evictDeathDataCache
+    [[renamed_from(m_deathData)]]
+    std::unordered_set<int> m_fetchedDeathDataLevels;
+
     int m_someMessageCountIdx2;
     int m_someMessageCountIdx3;
     bool m_unkThreadBool2;
@@ -10332,8 +10347,10 @@ class GJBaseGameLayer : cocos2d::CCLayer, TriggerEffectDelegate {
     PAD = win 0x8, android32 0x8, android64 0x8, mac 0x8, ios 0x8;
     GJGameState m_gameState;
     GJGameLevel* m_level;
-    void* m_unk798;
-    void* m_unk7a0;
+    [[renamed_from(m_unk798)]]
+    DeathMarkerLayer* m_localDeathMarkerLayer;
+    [[renamed_from(m_unk7a0)]]
+    DeathMarkerLayer* m_globalDeathMarkerLayer;
     void* m_unk7a8;
     int m_unk7b0;
     PlaybackMode m_playbackMode;
@@ -11301,11 +11318,16 @@ class GJGameLevel : cocos2d::CCNode {
     GJGameLevel() = win 0x217820, imac 0x590e80, m1 0x4e12a4, ios 0xd81e4, inline;
     ~GJGameLevel() = win 0x261b40, imac 0x5826d0, m1 0x4d4384, ios 0xce268;
 
+    static void accumulateDeathsInRadius(std::vector<int> const& globalMarkers, int cellX, int cellY, int radius, float& outSqrtDeathSum, int& outMaxDeaths);
+    static void cellForPosition(cocos2d::CCPoint const& position, int& cellX, int& cellY);
+    static void clearDeathsNear(std::vector<int>& cellPairs, int cellX, int cellY, int radius);
+    static int countDeathsNear(std::vector<int> const& cellPairs, int cellX, int cellY, int radius);
     static GJGameLevel* create() = win inline, imac 0x53e5d0, m1 0x4955ec, ios 0xa653c;
     static GJGameLevel* create(cocos2d::CCDictionary* dict, bool download) = win 0x261d00, imac 0x540c90, m1 0x497aa0, ios 0xa7c4c;
     static GJGameLevel* createFromFullSaveString(std::string const&) = win 0x26a560;
     static GJGameLevel* createWithCoder(DS_Dictionary* dict) = win inline, imac 0x588f40, m1 0x4d9c68, ios 0xd1e24;
     static int demonIconForDifficulty(DemonDifficultyType type) = win inline, imac 0x58c300, m1 0x4dcb94, ios 0xd49d8;
+    static void dtExpandOrder(std::string const& order, std::vector<int>& out) = win 0x265830, imac 0x586540, m1 0x4d77e4, ios 0xd0838;
     static int getLengthKey(int length, bool platformer) = win inline, imac 0x583ed0, m1 0x4d5554, ios 0xcefa0;
     static std::string lengthKeyToString(int key) = win 0x2644c0, imac 0x583f10, m1 0x4d5590, ios 0xcefdc;
 
@@ -11313,25 +11335,21 @@ class GJGameLevel : cocos2d::CCNode {
     virtual bool canEncode() = win inline, imac 0x58bf40, m1 0x4dc7a4, ios 0xd4680;
     virtual bool init() = win 0x263ed0, imac 0x583420, m1 0x4d4d10, ios 0xce848;
 
-    TodoReturn accumulateDeathsInRadius(std::vector<int> const&, int, int, int, float&, int&);
     void addPlaytime(int) = imac 0x5870e0, m1 0x4d8340;
     bool areCoinsVerified() = win 0x26add0, imac 0x58c1b0, m1 0x4dca24, ios 0xd4874;
-    TodoReturn cellForPosition(cocos2d::CCPoint const&, int&, int&);
     TodoReturn clearDeathMarkerData();
-    TodoReturn clearDeathsNear(std::vector<int>&, int, int, int);
     void clearDeathTrackerData() = win 0x266480;
     void clearPlatformerSave() = win 0x2640e0, imac 0x5839a0, m1 0x4d50d0, ios 0xcebec;
     void copyLevelInfo(GJGameLevel* level) = win 0x267010, imac 0x588200, m1 0x4d91a8, ios 0xd15b0;
-    TodoReturn countDeathsNear(std::vector<int> const&, int, int, int);
     void dataLoaded(DS_Dictionary* dict) = win 0x267a10, imac 0x588fb0, m1 0x4d9cec, ios 0xd1e54;
-    void dtAppendOrder(std::string&, int, bool) = win 0x265680;
-    void dtBumpBucket(std::string&, int) = win 0x265150;
-    void dtBumpRun(std::string&, int, int) = win 0x2653f0, imac 0x585850, m1 0x4d6db0;
-    static void dtExpandOrder(std::string const&, std::vector<int>&) = win 0x265830, imac 0x586540, m1 0x4d77e4, ios 0xd0838;
-    bool dtParseGlobalBlob(std::string const&, std::vector<int>&) = win 0x265950;
-    void dtSetCells(std::vector<int> const&) = imac 0x585fb0, m1 0x4d7350;
+    // if compress is true, clamps all deaths at the same spot as "{percent}x{count}" in the order string
+    void dtAppendOrder(std::string& order, int percent, bool compress) = win 0x265680;
+    void dtBumpBucket(std::string& buckets, int percent) = win 0x265150;
+    void dtBumpRun(std::string& runs, int startPercent, int deathPercent) = win 0x2653f0, imac 0x585850, m1 0x4d6db0;
+    bool dtParseGlobalBlob(std::string const& blob, std::vector<int>& outMarkers) = win 0x265950;
+    void dtSetCells(std::vector<int> const& localCells) = imac 0x585fb0, m1 0x4d7350;
     GJGameLevel* duplicate() = win 0x263800, imac 0x582c00, m1 0x4d46e4, ios 0xce280;
-    TodoReturn ensureSessionLog();
+    void ensureSessionLog();
     std::string generateAutoSaveUID();
     std::string generateSettingsString() = win inline, imac 0x5844b0, m1 0x4d5b90, ios inline;
     std::string getAudioFileName() = win 0x264790, imac 0x5842c0, m1 0x4d5978, ios 0xcf1d4;
@@ -11353,7 +11371,7 @@ class GJGameLevel : cocos2d::CCNode {
     void levelWasSubmitted() = win inline, ios inline;
     void parseSettingsString(std::string str) = win inline, ios inline;
     TodoReturn recordCompletion();
-    TodoReturn recordDeath(int, int, bool); // m1 0x4d79a8
+    void recordDeath(int startPercent, int deathPercent, bool isStartPos) = m1 0x4d79a8;
     void rollSession(int now, int gapSeconds) = win 0x265e30;
     void saveNewScore(int value, int type, int ticks, int clicks, int coins, std::string inputs, bool save) = win 0x264b10, imac 0x584610, m1 0x4d5d00;
     void savePercentage(int percent, bool isPracticeMode, int clicks, int attempts, bool isChkValid) = win 0x2641b0, imac 0x583a40, m1 0x4d5184, ios 0xcec38;
@@ -11522,6 +11540,8 @@ class GJGameLevel : cocos2d::CCNode {
     int m_platformerSaveFormatVersion; //k132
     bool m_enablePlatformerSave; //k129
     int m_practiceAttempts; //k154
+    // force resets to a hardcoded version inside GJGameLevel::recordDeath
+    // in dataLoaded, if the version is lower than the one expected, m_deathsPerPercent is purged
     int m_deathTrackerFormatVersion; //k133
     std::string m_deathsPerPercent; //k134
     std::string m_startPosDeathCounts; //k135
@@ -11535,12 +11555,43 @@ class GJGameLevel : cocos2d::CCNode {
     std::string m_sessionLog; //k146 but uncompressed?
     std::string m_compressedSessionLog; //k146
     bool m_sessionLogDirty;
-    std::string m_deathMarkers; //k140
-    bool m_deathDataPendingUpload; //k141
-    int m_deathUploadRate; // stored as 1000 - k151
-    int m_unkK152a; //global death stats
-    int m_unkK152b;
-    std::string m_unkK152c;
+
+    // --- death data members ---
+
+    std::string m_deathMarkers; // k140
+
+    // set to true when the player dies and local death data is generated
+    // reset to false by GameLevelManager::onUploadDeathDataCompleted when the data gets uploaded to the server
+    bool m_deathDataPendingUpload; // k141
+
+    // defaults to 1000 (always upload)
+    // 0 means never upload
+    // 1-999 uses the following formula (inside GameLevelManager::dtShouldUploadLevel):
+    // (levelID - 1640531535 * (m_gameManagerSize - m_localLevelsSize)) % 1000 < m_deathUploadRate
+    // (note that the left side of the condition should be an unsigned int)
+    // written by onGetDeathDataCompleted and processOnDownloadLevelCompleted (via applyDeathBlob)
+    // save file key k151 stores the inverse: (1000 - m_deathUploadRate)
+    // if the rate is 1000, k151 is omitted from the save file entirely
+    int m_deathUploadRate;
+
+    // the level ID that the currently cached global death data belongs to.
+    // written by DeathStatsPopup::showResult to ensure the editor overlay knows which level's data is loaded
+    [[renamed_from(m_unkK152a)]]
+    int m_deathDataLevelID;
+
+    // read by GameLevelManager::getDeathDataVersion (from its cache)
+    // displayed as "v%d" in the Death Tracker popup
+    [[renamed_from(m_unkK152b)]]
+    int m_deathDataVersion;
+
+    // decompressed global death data blob string ({deathMarkers}|{globalProgress})
+    // used primarily by LevelEditorLayer::rebuildDeathOverlay to draw global markers
+    // written by DeathStatsPopup::showResult (copies from GameLevelManager's cache)
+    // this is only secondary to the GameLevelManager, death data is rarely written to the level itself
+    // fetching death data (or bundled with level data) from the server does NOT automatically write this
+    [[renamed_from(m_unkK152c)]]
+    std::string m_deathDataBlob; // k152
+
     std::string m_creatorLevelControls; //k147
     int m_levelControlsVersion; //k148
     std::string m_customLevelControls; //k149
@@ -19324,7 +19375,6 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     bool m_enableImpulseFix;
 }
 
-
 [[link(android), depends(DynamicBitset, SavedActiveObjectState, SavedObjectStateRef, SavedSpecialObjectState)]]
 class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate, DialogDelegate {
     PlayLayer() = win 0x502f50, ios 0x14ca9c;
@@ -19390,17 +19440,17 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     void createObjectsFromSetupFinished() = win 0x50c1f0, imac 0x842f0, m1 0x7a860, ios 0x1450c8;
     void delayedFullReset() = win inline, imac 0x8c400, m1 0x81a0c;
     void delayedResetLevel() = win 0x518a30, imac 0x88550, m1 0x7e5e0, ios 0x1484f8;
-    int dtBumpCell(int, int, int) = win 0x51eb80;
-    TodoReturn dtCellKnown(int, int);
+    int dtBumpCell(int cellX, int cellY, int percent) = win 0x51eb80;
+    bool dtCellKnown(int cellX, int cellY);
     void dtCommitPlaytime() = win 0x51e8e0, imac 0x9603b0, m1 0x83e0c0;
-    bool dtDeathIsBarren(int, int, bool, bool) = win 0x51ee20;
+    bool dtDeathIsBarren(int cellX, int cellY, bool checkLocal, bool checkGlobal) = win 0x51ee20;
     void dtFlushCells() = win 0x51e9b0, imac 0x960490, m1 0x83e178;
     void dtLiveMarkersChanged() = win 0x51f090, imac 0x9610a0, m1 0x83e90c;
-    TodoReturn dtLoadCells();
+    void dtLoadCells();
     void dtLocalCellTriples(std::vector<int>&) = win 0x51ed00;
-    TodoReturn dtMarkerVisibleRect();
+    cocos2d::CCRect dtMarkerVisibleRect();
     void dtRebuildLiveMarkers() = win 0x51f150, imac 0x961130, m1 0x83e99c;
-    TodoReturn dtUpdateLiveMarkers() = imac 0x961380, m1 0x83ebac;
+    void dtUpdateLiveMarkers() = imac 0x961380, m1 0x83ebac;
     void fullReset() = win 0x518920, imac 0x8c460, m1 0x81a80, ios 0x14b334;
     float getCurrentPercent() = win 0x512300, imac 0x87040, m1 0x7d1b4, ios 0x147390;
     int getCurrentPercentInt() = win inline, imac 0x87760, m1 0x7d8bc, ios inline;
@@ -19510,7 +19560,8 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     bool m_unk3768n;
     bool m_unk3769;
     bool m_unk376a;
-    int m_unk376c;
+    [[renamed_from(m_unk376c)]]
+    int m_attemptStartPercent;
     bool m_unk3770;
     cocos2d::CCLabelBMFont* m_statusLabel;
     float m_unk3778;
@@ -19550,20 +19601,32 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     bool m_doNot;
     float m_unk383c;
     bool m_skipAudioStep;
-    std::vector<int> m_unkDtDeath;
-    std::vector<int> m_unkDtBump;
-    bool m_unkDtBumpBool;
+    [[renamed_from(m_unkDtDeath)]]
+    std::vector<int> m_globalDeathMarkers;
+    [[renamed_from(m_unkDtBump)]]
+    std::vector<int> m_localDeathCells;
+    [[renamed_from(m_unkDtBumpBool)]]
+    bool m_localDeathCellsDirty;
     float m_unkAttemptTime;
     double m_lastAttemptTime;
     int m_lastDeathCellX;
     int m_lastDeathCellY;
-    int m_deathMarkerAmount;
-    float m_unkDeathPercent;
-    std::vector<int> m_unkDeathMarkers4;
-    int m_unkDeathMarkers2;
-    bool m_unkLiveMarkers;
-    std::vector<int> m_unkDeathMarkers3;
-    std::vector<int> m_unkDeathMarkers;
+    // the highest death count in global deaths
+    // used in tryShowDeathMarkers to determine the most globally deadly spots
+    [[renamed_from(m_deathMarkerAmount)]]
+    int m_maxGlobalDeaths;
+    [[renamed_from(m_unkDeathPercent)]]
+    float m_nextMarkerPercent;
+    [[renamed_from(m_unkDeathMarkers4)]]
+    std::vector<int> m_recentDeathCells;
+    [[renamed_from(m_unkDeathMarkers2)]]
+    int m_lastMarkerTime;
+    [[renamed_from(m_unkLiveMarkers)]]
+    bool m_liveMarkersMode;
+    [[renamed_from(m_unkDeathMarkers3)]]
+    std::vector<int> m_shownGlobalMarkerCells;
+    [[renamed_from(m_unkDeathMarkers)]]
+    std::vector<int> m_platformerMarkerLog;
     bool m_tracksPresent;
     std::unordered_set<int> m_blendingColors;
     int m_jumps;
