@@ -7520,7 +7520,7 @@ class GameLevelManager : cocos2d::CCNode {
     void firstSetup() = win 0x2247a0, imac 0x54f0f0, m1 0x4a4c7c, ios 0xb0b7c;
     void followUser(int id) = win 0x224400, imac 0x54e6f0, m1 0x4a42a8;
     bool followUserOnline(int, bool) = win 0x250db0;
-    TodoReturn forceDeathDataRefetch(int levelID, int levelVersion);
+    void forceDeathDataRefetch(int levelID, int levelVersion);
     GJFriendRequest* friendRequestFromAccountID(int accountID) = win inline, imac 0x567d60, m1 0x4bae94, ios 0xbed9c;
     void friendRequestWasRemoved(int accountID, bool sent) = win 0x258140;
     const char* getAccountCommentKey(int accountID, int page) = win inline, imac 0x56aa40, m1 0x4bd970;
