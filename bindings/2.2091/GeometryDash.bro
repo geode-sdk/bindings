@@ -4519,7 +4519,7 @@ class DropdownDelegate {
 [[link(android), depends(DropdownListStyle, DropdownListRow)]]
 class DropdownListPopup : FLAlertLayer {
     DropdownListPopup() = imac 0x8dbe10, m1 0x7c89cc;
-    virtual ~DropdownListPopup() = win 0x1204f0, ios 0x4c2df8;
+    virtual ~DropdownListPopup() = win 0x1204f0, imac 0x8da8b0, m1 0x7c76e0, ios 0x4c2d38;
 
     static DropdownListPopup* create(std::vector<DropdownListRow> const&, cocos2d::CCPoint, DropdownListStyle const&, cocos2d::CCObject*, cocos2d::SEL_MenuHandler) = win 0x1213f0, imac 0x8da6e0, m1 0x7c7514;
 
@@ -6502,7 +6502,7 @@ class EnterEffectInstance {
 class EnterEffectObject : EffectGameObject {
     // make every member zero
     EnterEffectObject() = win inline, imac 0x1d63a0, m1 0x18acd8;
-    virtual ~EnterEffectObject() = win 0x637b00, ios 0x415abc;
+    virtual ~EnterEffectObject() = win 0x637b00, imac 0x163cb0, m1 0x12ea9c, ios 0x415abc;
 
     static EnterEffectObject* create(char const* frame) = win inline, imac 0x163b90, m1 0x12e990;
 
@@ -18143,7 +18143,7 @@ class OptionsScrollLayer : FLAlertLayer, TableViewCellDelegate {
 [[link(android)]]
 class PagedListPopup : FLAlertLayer {
     PagedListPopup() = ios 0x273d58;
-    virtual ~PagedListPopup() = win 0xc2af0;
+    virtual ~PagedListPopup() = win 0xc2af0, imac 0x95c250, m1 0x83a6bc, ios 0x51a680;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0xc3a70, imac 0x95d350, m1 0x83b594, ios 0x51b470;
     virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0xc3ae0, imac 0x95d400, m1 0x83b650, ios 0x51b4dc;
@@ -21325,7 +21325,7 @@ class SetIDPopupDelegate {
 [[link(android)]]
 class SetItemIDLayer : SetupTriggerPopup {
     SetItemIDLayer() = inline;
-    virtual ~SetItemIDLayer() = win 0x597ee0, ios 0x49ba04;
+    virtual ~SetItemIDLayer() = win 0x597ee0, imac 0x63200, m1 0x5c3d0, ios 0x49ba04;
 
     static SetItemIDLayer* create(EffectGameObject* object, cocos2d::CCArray* objects) = win inline;
 
@@ -21369,7 +21369,7 @@ class SetTargetIDLayer : SetupTriggerPopup {
 [[link(android)]]
 class SetTextPopup : FLAlertLayer, EmotePickerDelegate {
     SetTextPopup() = win 0x9999999, inline;
-    ~SetTextPopup() = win 0x399820, ios 0x37c8f8;
+    ~SetTextPopup() = win 0x399820, imac 0x29a760, m1 0x23df3c, ios 0x37c870;
 
     static SetTextPopup* create(std::string, std::string, int, std::string, std::string, bool, float, bool, int, int) = win 0x3a6f70, imac 0x29a330, m1 0x23db60, ios 0x37c588;
 
@@ -21486,7 +21486,7 @@ class SetupAnimSettingsPopup : SetupTriggerPopup {
 [[link(android)]]
 class SetupAreaAnimTriggerPopup : SetupAreaTintTriggerPopup {
     SetupAreaAnimTriggerPopup() = inline;
-    virtual ~SetupAreaAnimTriggerPopup() = win 0x5a2740, ios 0x3c5bc;
+    virtual ~SetupAreaAnimTriggerPopup() = win 0x5a2740, imac 0x4d5140, m1 0x436330, ios 0x3c5bc;
 
     static SetupAreaAnimTriggerPopup* create(EnterEffectObject* object, cocos2d::CCArray* objects, int id) = win inline, imac 0x4d54b0, m1 0x436578, ios 0x3c5f4;
 
@@ -21547,7 +21547,7 @@ class SetupAreaRotateTriggerPopup : SetupAreaMoveTriggerPopup {
 [[link(android)]]
 class SetupAreaTintTriggerPopup : SetupAreaMoveTriggerPopup, HSVWidgetDelegate {
     SetupAreaTintTriggerPopup() = win 0x5a2560, inline;
-    virtual ~SetupAreaTintTriggerPopup() = win 0x5a6e80, ios 0x3b2dc;
+    virtual ~SetupAreaTintTriggerPopup() = win 0x5a6e80, imac 0x4d2f60, m1 0x4346d8, ios 0x3b2dc;
 
     static SetupAreaTintTriggerPopup* create(EnterEffectObject* object, cocos2d::CCArray* objects) = win inline;
 
@@ -24595,7 +24595,7 @@ class SoundPackDescPopup : SetupTriggerPopup, EmotePickerDelegate {
 class SpawnParticleGameObject : EffectGameObject {
     SpawnParticleGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~SpawnParticleGameObject() = win 0x637b60, ios 0x42b2e8;
+    virtual ~SpawnParticleGameObject() = win 0x637b60, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static SpawnParticleGameObject* create() = win inline, imac 0x1d1fb0, m1 0x187504;
 
@@ -24675,7 +24675,7 @@ class SpawnTriggerGameObject : EffectGameObject {
 [[link(android)]]
 class SpecialAnimGameObject : EnhancedGameObject {
     SpecialAnimGameObject() = inline;
-    virtual ~SpecialAnimGameObject() = win 0x288810;
+    virtual ~SpecialAnimGameObject() = win 0x288810, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static SpecialAnimGameObject* create(char const* frame) = win inline, imac 0x193f90, m1 0x154834;
 
@@ -24864,7 +24864,7 @@ class StatsCell : TableViewCell {
 [[link(android)]]
 class StatsLayer : GJDropDownLayer {
     StatsLayer() = inline;
-    virtual ~StatsLayer() = win 0x669250, ios 0x2dfb7c;
+    virtual ~StatsLayer() = win 0x669250, imac 0x62a70, m1 0x5bcac, ios 0x2dfb7c;
 
     static StatsLayer* create() = win inline, ios 0x2dfacc;
 
@@ -25612,7 +25612,7 @@ class TimerTriggerAction {
 class TimerTriggerGameObject : EffectGameObject {
     TimerTriggerGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~TimerTriggerGameObject() = win 0x6385c0, ios 0x42b2e8;
+    virtual ~TimerTriggerGameObject() = win 0x6385c0, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static TimerTriggerGameObject* create(char const* frame) = win inline, imac 0x1c3e80, m1 0x17beb8;
 
