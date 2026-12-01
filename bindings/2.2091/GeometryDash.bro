@@ -26350,6 +26350,13 @@ class VirtualKeyboardNode : cocos2d::CCNode {
     void onKey(cocos2d::CCObject* sender) = ios 0x52f718;
     void refreshModifierVisuals() = ios 0x52f7f0;
     void resetModifiers() = ios 0x52f8dc;
+
+    InputCaptureDelegate* m_delegate;
+    cocos2d::CCMenu* m_menu;
+    bool m_ctrl;
+    bool m_alt;
+    bool m_shift;
+    std::map<int, ButtonSprite*> m_modifierButtons;
 }
 
 [[link(android)]]
