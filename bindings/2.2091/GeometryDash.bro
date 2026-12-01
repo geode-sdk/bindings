@@ -19952,7 +19952,7 @@ class RateLevelLayer : FLAlertLayer {
 [[link(android)]]
 class RateStarsLayer : FLAlertLayer, UploadPopupDelegate, UploadActionDelegate {
     RateStarsLayer() = imac 0x278010, m1 0x21e070, ios 0x894d8;
-    virtual ~RateStarsLayer() = win 0x55e3a0, ios 0x888b4;
+    virtual ~RateStarsLayer() = win 0x55e3a0, imac 0x276a20, m1 0x21cb58, ios 0x88814;
 
     static RateStarsLayer* create(int levelID, bool platformer, bool moderator) = win inline, imac 0x276d40, m1 0x21cd68, ios 0x888ec;
 
@@ -21617,7 +21617,7 @@ class SetupAudioLineGuidePopup : SetupTriggerPopup, SelectSettingDelegate {
 [[link(android)]]
 class SetupAudioTriggerPopup : SetupTriggerPopup {
     SetupAudioTriggerPopup() = win 0x5da1b0;
-    virtual ~SetupAudioTriggerPopup() = win 0x5da470, ios 0x211060;
+    virtual ~SetupAudioTriggerPopup() = win 0x5da470, imac 0x4af6a0, m1 0x414b88, ios 0x210fdc;
 
     virtual void valueDidChange(int tag, float value) = win 0x5dbae0, imac 0x4b0bb0, m1 0x415dd8, ios 0x211f20;
 
@@ -24286,7 +24286,7 @@ class SmartGameObject : GameObject {
 [[link(android)]]
 class SmartTemplateCell : TableViewCell {
     SmartTemplateCell(char const* identifier, float width, float height) = win inline, imac 0x242bd0, m1 0x1ed6f8, ios inline;
-    virtual ~SmartTemplateCell() = win 0x15dbb0, ios 0x13b460;
+    virtual ~SmartTemplateCell() = win 0x15dbb0, imac 0x242b50, m1 0x1ed6c0, ios 0x13b460;
 
     virtual bool init() = win 0x400c0, imac 0x242c40, m1 0x1ed73c, ios 0x13b498;
     virtual void draw() = win 0x1487a0, imac 0x242d10, m1 0x1ed7f8, ios 0x13b548;
@@ -24851,7 +24851,7 @@ class StartPosObject : EffectGameObject {
 [[link(android)]]
 class StatsCell : TableViewCell {
     StatsCell(char const* identifier, float width, float height) = win inline, imac 0x23ba90, m1 0x1e7684, ios inline;
-    virtual ~StatsCell() = win 0x89d10;
+    virtual ~StatsCell() = win 0x89d10, imac 0x2435c0, m1 0x1edea4, ios 0x13ba14;
 
     virtual bool init() = win inline, imac 0x23bb00, m1 0x1e76c4, ios 0x1370c4;
     virtual void draw() = win 0x1487a0, imac 0x23c5d0, m1 0x1e82c0, ios 0x137834;
@@ -25434,7 +25434,7 @@ class ThreadSearchPopup : SetupTriggerPopup {
 [[link(android)]]
 class ThreadViewPopup : FLAlertLayer, VirtualRowSource, ThreadMessageDelegate, LevelPickerDelegate, EmotePickerDelegate {
     ThreadViewPopup() = win 0xd2d00, imac 0x955730, m1 0x834680, ios 0x515580;
-    virtual ~ThreadViewPopup() = win 0xd3020, ios 0x4f7e6c;
+    virtual ~ThreadViewPopup() = win 0xd3020, imac 0x92d3e0, m1 0x80f7fc, ios 0x4f7d34;
 
     static ThreadViewPopup* create(GJMessageThread*) = win 0xd92b0, imac 0x92d6e0, m1 0x80fa1c, ios 0x4f7ea4;
     static ThreadViewPopup* createModView(GJMessageThread*, long long) = win 0xd9320, imac 0x92e8e0, m1 0x810b94, ios 0x4f8f44;
@@ -26360,9 +26360,9 @@ class VirtualKeyboardNode : cocos2d::CCNode {
 
 [[link(android)]]
 class VirtualRowSource {
-    virtual int virtualRowCount() = win 0x9999999;
-    virtual float virtualRowHeight(int) = win 0x9999999;
-    virtual void mountVirtualRow(int, cocos2d::CCNode*, cocos2d::CCMenu*) = win 0x9999999;
+    virtual int virtualRowCount() = inline;
+    virtual float virtualRowHeight(int) = inline;
+    virtual void mountVirtualRow(int, cocos2d::CCNode*, cocos2d::CCMenu*) = inline;
     virtual void unmountVirtualRow(int, cocos2d::CCNode*) = win 0x3f5c0;
 }
 
