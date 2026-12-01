@@ -7527,7 +7527,7 @@ class GameLevelManager : cocos2d::CCNode {
     int getActiveDailyID(GJTimedLevelType type) = win inline, imac 0x5584d0, m1 0x4acc3c, ios 0xb5bd0;
     GJSmartTemplate* getActiveSmartTemplate() = win inline, imac 0x54ef40, m1 0x4a4af8, ios 0xb0a14;
     cocos2d::CCArray* getAllSmartTemplates() = win inline, imac 0x54f0c0, m1 0x4a4c4c;
-    cocos2d::CCDictionary* getAllUsedSongIDs() = win inline, imac 0x5825c0, m1 0x4d4288;
+    cocos2d::CCDictionary* getAllUsedSongIDs() = win inline, imac 0x5825c0, m1 0x4d4288, ios 0xcdf34;
     std::string getBasePostString() = win 0x2264e0, imac 0x551c70, m1 0x4a7134, ios 0xb277c;
     bool getBoolForKey(char const* key) = win inline, imac 0x5824d0, m1 0x4d4180, ios 0xcde60;
     std::string getCommentKey(int ID, int page, int mode, CommentKeyType keytype) = win inline, imac 0x56a4a0, m1 0x4bd38c;
@@ -17405,7 +17405,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void addDLToActive(char const* tag, cocos2d::CCObject* obj) = win 0x4842e0, imac 0x64f710, m1 0x58a198, ios 0x1d5468;
     void addMusicDownloadDelegate(MusicDownloadDelegate* delegate) = win 0x482700, imac 0x64b4d0, m1 0x586380, ios 0x1d2c9c;
     SongInfoObject* addSongObjectFromString(std::string str) = win 0x482dc0, imac 0x64c080, m1 0x586f2c, ios 0x1d33d8;
-    void clearSong(int songID) = win inline, imac 0x64ea10, m1 0x589514;
+    void clearSong(int songID) = win inline, imac 0x64ea10, m1 0x589514, ios 0x1d4b44;
     void clearSortedMusicCache() = win 0x48ef50;
     void clearUnusedSongs() = win 0x483950, imac 0x64ebc0, m1 0x589708, ios 0x1d4c94;
     cocos2d::CCDictionary* createArtistsInfo(std::string str) = imac 0x64d970, m1 0x588534, ios 0x1d4150;
