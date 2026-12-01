@@ -7992,7 +7992,8 @@ class GameLevelManager : cocos2d::CCNode {
     int m_currentWeeklyID;
     int m_currentEventID;
     int m_currentGauntletCount;
-    int m_onGetContentStatusCompletedIdx4;
+    [[renamed_from(m_onGetContentStatusCompletedIdx4)]]
+    int m_newGauntletID;
     bool m_contentStatusLoaded;
     bool m_unkBool6;
     int m_lastSeenDailyID;
@@ -8055,7 +8056,8 @@ class GameLevelManager : cocos2d::CCNode {
     GJChallengeDelegate* m_GJChallengeDelegate;
     GJDailyLevelDelegate* m_GJDailyLevelDelegate;
     void* m_contentStatusDelegate;
-    bool m_unkBool7;
+    [[renamed_from(m_unkBool7)]]
+    bool m_shouldShowNewGauntletPage; // evaluated in CreatorLayer::onGauntlets for GauntletSelectLayer::setupGauntlets
     OnlineListDelegate* m_onlineListDelegate;
     LevelRateInfoDelegate* m_levelRateInfoDelegate;
     void* m_songUsageDelegate;
