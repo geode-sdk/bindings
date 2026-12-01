@@ -18169,7 +18169,24 @@ class PagedListPopup : FLAlertLayer {
     TodoReturn updatePageArrows(bool, bool);
     void updatePageUI(int, int, int) = win 0xc38e0;
 
-    PAD = win 0x70, android64 0x70, android32 0x4c;
+    cocos2d::CCPoint m_center;
+    float m_popupWidth;
+    float m_popupHeight;
+    int m_page;
+    int m_pendingPage;
+    ScrollableContentLayer* m_scrollLayer;
+    LoadingCircle* m_loadingCircle;
+    float m_scrollWidth;
+    float m_scrollHeight;
+    cocos2d::CCPoint m_scrollCenter;
+    CCMenuItemSpriteExtra* m_prevButton;
+    CCMenuItemSpriteExtra* m_nextButton;
+    cocos2d::CCLabelBMFont* m_pageLabel;
+    cocos2d::CCLabelBMFont* m_titleLabel;
+    cocos2d::CCLabelBMFont* m_subtitleLabel;
+    cocos2d::CCLabelBMFont* m_statusLabel;
+    cocos2d::ccColor3B m_statusColor;
+    unsigned char m_statusOpacity;
 }
 
 [[link(android)]]
