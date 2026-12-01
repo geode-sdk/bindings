@@ -7245,12 +7245,12 @@ class FRequestProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
 class FriendPickerDelegate {
     virtual void friendPicked(GJUserScore*) = inline;
     virtual bool isRecipientSelected(int) = inline;
-    virtual int selectedRecipientCount() = win 0x9999999;
-    virtual cocos2d::CCArray* selectedRecipients() = win 0x9999999;
+    virtual int selectedRecipientCount() = inline;
+    virtual cocos2d::CCArray* selectedRecipients() = inline;
     virtual void clearRecipients() = inline;
     virtual void friendPickerClosed() = inline;
-    virtual int pickerRowState(int) = win 0x98e00;
-    virtual int pickerCountBase() = win 0x98e00;
+    virtual int pickerRowState(int) = inline;
+    virtual int pickerCountBase() = inline;
     virtual void friendPickerAdd() = inline;
 }
 
