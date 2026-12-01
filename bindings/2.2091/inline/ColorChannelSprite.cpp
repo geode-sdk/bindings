@@ -1,4 +1,5 @@
 #include <Geode/binding/ColorChannelSprite.hpp>
+#include <Geode/binding/ColorAction.hpp>
 
 
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)

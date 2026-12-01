@@ -1811,6 +1811,11 @@ class cocos2d::CCJumpTo : cocos2d::CCActionInterval {
     virtual void startWithTarget(cocos2d::CCNode* pTarget) = imac 0x3a2b30, m1 0x32ac54, ios inline;
 }
 
+[[link(win, android)]]
+class cocos2d::CCKeyboardActionManager : cocos2d::CCObject {
+    virtual bool handleGlobalAction(int, bool) = mac inline, ios inline;
+}
+
 [[link(win, android, ios)]]
 class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
     // bool getAltKeyPressed() const;
