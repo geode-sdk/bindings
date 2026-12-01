@@ -126,7 +126,8 @@ jobs:
     - name: Configure CMake
       shell: bash
       run: |
-        docker exec builder build ${{ matrix.config.preset }} -c -- -B build -DCMAKE_BUILD_TYPE=Debug -DSKIP_BUILDING_CODEGEN=OFF -DUSE_HACKY_SCRIPT=ON
+        docker exec builder \
+          build ${{ matrix.config.preset }} -c -- -S test/members -B build -DCMAKE_BUILD_TYPE=Debug -DSKIP_BUILDING_CODEGEN=OFF -DUSE_HACKY_SCRIPT=ON
 
     - name: Build member test
       shell: bash
