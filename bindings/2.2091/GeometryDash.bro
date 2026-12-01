@@ -16467,7 +16467,7 @@ class ListButtonPage : cocos2d::CCLayer {
 [[link(android)]]
 class ListCell : TableViewCell {
     ListCell(char const* identifier, float width, float height) = win inline, imac 0x2f7cf0, m1 0x28c800, ios inline;
-    virtual ~ListCell() = win 0x89d10;
+    virtual ~ListCell() = win 0x89d10, imac 0x2435c0, m1 0x1edea4, ios 0x13ba14;
 
     virtual bool init() = win inline, imac 0x2f7ce0, m1 0x28c7f8, ios 0x2685e0;
     virtual void draw() = win 0x3ffc0, imac 0x2f7d70, m1 0x28c844, ios 0x2685e8;
@@ -17239,7 +17239,7 @@ class MusicArtistObject : cocos2d::CCObject {
 [[link(android)]]
 class MusicBrowser : FLAlertLayer, MusicDownloadDelegate, TableViewCellDelegate, FLAlertLayerProtocol, SliderDelegate, SelectSFXSortDelegate {
     MusicBrowser() = imac 0x6ec440, m1 0x5ffcac;
-    virtual ~MusicBrowser() = win 0x479ee0, ios 0x467b20;
+    virtual ~MusicBrowser() = win 0x479ee0, imac 0x6e7050, m1 0x5fae38, ios 0x467a78;
 
     static MusicBrowser* create(int songID, GJSongType songType) = win 0x47a140, imac 0x6e7390, m1 0x5fb038;
 
@@ -17709,7 +17709,7 @@ class NewsItem {
 [[link(android), depends(NewsItem)]]
 class NewsPopup : FLAlertLayer, FLAlertLayerProtocol, MusicDownloadDelegate {
     NewsPopup() = imac 0x95b860, m1 0x839e48;
-    virtual ~NewsPopup() = win 0x49d9f0, ios 0x517a88;
+    virtual ~NewsPopup() = win 0x49d9f0, imac 0x958510, m1 0x836e4c, ios 0x517954;
 
     static NewsPopup* create() = imac 0x958770, m1 0x836fd8;
 
@@ -23442,7 +23442,7 @@ class SFXFolderPickerDelegate {
 [[link(android)]]
 class SFXFolderPickerPopup : FLAlertLayer, SetTextPopupDelegate {
     SFXFolderPickerPopup() = imac 0x974230, m1 0x84fd50;
-    virtual ~SFXFolderPickerPopup() = win 0xc3c00, ios 0x527e3c;
+    virtual ~SFXFolderPickerPopup() = win 0xc3c00, imac 0x9713d0, m1 0x84d20c, ios 0x527db8;
 
     static SFXFolderPickerPopup* create(SFXFolderPickerMode, std::string const&, std::set<int> const&, SFXFolderPickerDelegate*, int) = win 0xc3ce0, imac 0x971700, m1 0x84d42c;
 
