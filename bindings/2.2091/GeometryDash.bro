@@ -4206,7 +4206,7 @@ class DeathTrackerOptionsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
 [[link(android)]]
 class DeathTrackerPopup : FLAlertLayer, VirtualRowSource, SetIDPopupDelegate {
     DeathTrackerPopup() = imac 0x8d87b0, m1 0x7c5974, ios 0x4c0fe8;
-    virtual ~DeathTrackerPopup() = win 0x103af0, ios 0x4c0fb0;
+    virtual ~DeathTrackerPopup() = win 0x103af0, imac 0x8d8b80, m1 0x7c5c28, ios 0x4c11dc;
 
     static DeathTrackerPopup* create(GJGameLevel*) = win 0x104370, imac 0x8ca8f0, m1 0x7b8f84, ios 0x4b99b4;
 
@@ -7407,7 +7407,7 @@ class FriendsProfilePage : PagedListPopup, VirtualRowSource, FLAlertLayerProtoco
 [[link(android)]]
 class GameCell : TableViewCell {
     GameCell(char const* identifier, float width, float height) = win inline, imac 0x2f7e10, m1 0x28c8c4, ios inline;
-    virtual ~GameCell() = win 0x89d10, ios 0x268720;
+    virtual ~GameCell() = win 0x40070, imac 0x2f7fe0, m1 0x28ca58, ios 0x268720;
 
     virtual bool init() = win 0x400c0, imac 0x2f7e90, m1 0x28c910, ios 0x268668;
     virtual void draw() = win 0x404f0, imac 0x2f7f50, m1 0x28c9e4, ios 0x2686ac;
@@ -9806,7 +9806,7 @@ class GJAccountSettingsDelegate {
 [[link(android)]]
 class GJAccountSettingsLayer : FLAlertLayer {
     GJAccountSettingsLayer() = imac 0x2a5eb0, m1 0x248958, ios 0x3815e4, inline;
-    ~GJAccountSettingsLayer() = win inline, ios 0x372d90;
+    ~GJAccountSettingsLayer() = win inline, imac 0x289800, m1 0x22e3c0, ios 0x372ce0;
 
     static GJAccountSettingsLayer* create(int accountID) = win inline, imac 0x289990, m1 0x22e4a8, ios 0x372dc8;
 
@@ -12272,7 +12272,7 @@ class GJMapPack : cocos2d::CCNode {
 [[link(android)]]
 class GJMessageCell : TableViewCell, FLAlertLayerProtocol, UploadPopupDelegate, UploadActionDelegate {
     GJMessageCell(char const* identifier, float width, float height) = win inline, imac 0x242180, m1 0x1ecdbc, ios inline;
-    ~GJMessageCell() = win inline, ios 0x13ae70;
+    ~GJMessageCell() = win inline, imac 0x241e90, m1 0x1ecbd4, ios 0x13add4;
 
     virtual bool init() = win 0x15ca80, imac 0x242230, m1 0x1ece20, ios 0x13aea8;
     virtual void draw() = win 0x1487a0, imac 0x242540, m1 0x1ed10c, ios 0x13b0e4;
@@ -13550,7 +13550,7 @@ class GJThreadMessage : cocos2d::CCObject {
 [[link(android), depends(ControlMenuTouch)]]
 class GJTransformControl : cocos2d::CCLayer {
     GJTransformControl() = win inline, imac 0x647df0, m1 0x5833b4;
-    ~GJTransformControl() = win inline, ios 0x1597ec;
+    ~GJTransformControl() = win inline, imac 0x643b40, m1 0x57f95c, ios 0x159774;
 
     static GJTransformControl* create() = win 0x1a4db0, imac 0x643d70, m1 0x57fad4;
 
