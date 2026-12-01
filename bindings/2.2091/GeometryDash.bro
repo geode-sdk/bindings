@@ -23852,7 +23852,7 @@ class ShaderLayer : cocos2d::CCLayer {
 [[link(android)]]
 class ShardsPage : FLAlertLayer {
     ShardsPage() = inline;
-    ~ShardsPage() = win inline, ios 0x4485b8;
+    ~ShardsPage() = win inline, imac 0x4bfa40, m1 0x423390, ios 0x4485b8;
 
     static ShardsPage* create() = win inline;
 
