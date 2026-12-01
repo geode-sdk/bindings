@@ -3,9 +3,6 @@
 TOSPopup::TOSPopup() {}
 
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)
-#endif
-
-#if defined(GEODE_IS_WINDOWS)
 TOSPopup* TOSPopup::create() {
     auto ret = new TOSPopup();
     if(ret->init()) {
@@ -15,7 +12,9 @@ TOSPopup* TOSPopup::create() {
     delete ret;
     return nullptr;
 }
+#endif
 
+#if defined(GEODE_IS_WINDOWS)
 void TOSPopup::keyBackClicked() {}
 #endif
 
