@@ -16688,7 +16688,7 @@ class MemberListPopup : PagedListPopup, ThreadMessageDelegate, FriendPickerDeleg
     virtual void threadMessagesFailed(int) = win 0xec110, ios 0x507aa0, m1 0x82300c, imac 0x942540;
     virtual void threadSearchFinished(int, cocos2d::CCArray*, bool) = win 0xec130, ios 0x507ad0, m1 0x82303c, imac 0x942580;
     virtual void threadSearchFailed(int) = win 0xec150, ios 0x507b00, m1 0x82306c, imac 0x9425d0;
-    virtual void threadSendFinished(int, long long) = win 0xec170, ios 0x507b30;
+    virtual void threadSendFinished(int, long long) = win 0xec170, imac 0x942610, m1 0x82309c, ios 0x507b30;
     virtual void threadSendFailed() = win 0xec240, ios 0x507bbc, m1 0x823208, imac 0x942730;
 
     static void applyAddOutcome(GJMessageThread* thread) = win 0xee170;
@@ -20094,7 +20094,7 @@ class RenameThreadPopup : SetupTriggerPopup, ThreadMessageDelegate {
     virtual void threadMessagesFailed(int) = win 0xfaaf0, imac 0x94fff0, m1 0x82f73c, ios 0x51169c;
     virtual void threadSearchFinished(int, cocos2d::CCArray*, bool) = win 0xfaba0, imac 0x950090, m1 0x82f7e8, ios 0x5116fc;
     virtual void threadSearchFailed(int) = win 0xfac50, imac 0x950140, m1 0x82f894, ios 0x51175c;
-    virtual void threadSendFinished(int, long long) = win 0xfad00, ios 0x5117bc;
+    virtual void threadSendFinished(int, long long) = win 0xfad00, imac 0x9501e0, m1 0x82f940, ios 0x5117bc;
     virtual void threadSendFailed() = win 0xfadb0, imac 0x950280, m1 0x82f9ec, ios 0x51181c;
 
     void handBackSlot() = win 0xfae60;
@@ -25276,7 +25276,7 @@ class ThreadDescPopup : SetupTriggerPopup, ThreadMessageDelegate, EmotePickerDel
     virtual void threadMessagesFailed(int) = win 0xfe5b0, imac 0x953bd0, m1 0x832d2c, ios 0x514010;
     virtual void threadSearchFinished(int, cocos2d::CCArray*, bool) = win 0xfe660, imac 0x953c70, m1 0x832dd8, ios 0x514070;
     virtual void threadSearchFailed(int) = win 0xfe710, imac 0x953d20, m1 0x832e84, ios 0x5140d0;
-    virtual void threadSendFinished(int, long long) = win 0xfe7c0, ios 0x514130;
+    virtual void threadSendFinished(int, long long) = win 0xfe7c0, imac 0x953dc0, m1 0x832f30, ios 0x514130;
     virtual void threadSendFailed() = win 0xfe870, imac 0x953e60, m1 0x832fdc, ios 0x514190;
 
     bool buildUI(bool, std::string const&, std::string const&) = win 0xfc920, imac 0x952390, m1 0x8316b4, ios 0x512ca8;
@@ -25361,7 +25361,7 @@ class ThreadOptionsPopup : SetupTriggerPopup, ThreadMessageDelegate, FLAlertLaye
     virtual void threadMessagesFailed(int) = win 0xf6720, imac 0x94b6e0, m1 0x82b73c, ios 0x50e320;
     virtual void threadSearchFinished(int, cocos2d::CCArray*, bool) = win 0xf67d0, imac 0x94b780, m1 0x82b7e0, ios 0x50e37c;
     virtual void threadSearchFailed(int) = win 0xf6880, imac 0x94b830, m1 0x82b884, ios 0x50e3d8;
-    virtual void threadSendFinished(int, long long) = win 0xf6930, ios 0x50e434;
+    virtual void threadSendFinished(int, long long) = win 0xf6930, imac 0x94b8d0, m1 0x82b928, ios 0x50e434;
     virtual void threadSendFailed() = win 0xf69e0, imac 0x94b970, m1 0x82b9cc, ios 0x50e490;
 
     void handBackSlot() = win 0xf6a90;
@@ -25458,7 +25458,7 @@ class ThreadViewPopup : FLAlertLayer, VirtualRowSource, ThreadMessageDelegate, L
     virtual void threadMessagesFailed(int) = win 0xe0060, imac 0x9361b0, m1 0x817c38, ios 0x4fe944;
     virtual void threadSearchFinished(int, cocos2d::CCArray*, bool) = win 0xdbf60, imac 0x931b00, m1 0x813974, ios 0x4fb690;
     virtual void threadSearchFailed(int) = win 0xdc580, imac 0x9321d0, m1 0x81401c, ios 0x4fbc90;
-    virtual void threadSendFinished(int, long long) = win 0xde420, ios 0x4fd424;
+    virtual void threadSendFinished(int, long long) = win 0xde420, imac 0x934410, m1 0x816074, ios 0x4fd424;
     virtual void threadSendFailed() = win 0xde840, imac 0x9346f0, m1 0x81635c, ios 0x4fd630;
     virtual void threadUpdateFinished(int, int) = win 0xdd240, imac 0x9334f0, m1 0x8151d4, ios 0x4fc898;
     virtual void threadUpdateFailed(int, int) = win 0xdd5f0, imac 0x933fd0, m1 0x815c40, ios 0x4fd0e4;
