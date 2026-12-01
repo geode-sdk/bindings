@@ -17355,7 +17355,7 @@ class MusicChangelogPopup : ScrollViewPopup {
 [[link(android)]]
 class MusicDelegateHandler : cocos2d::CCNode {
     MusicDelegateHandler() = inline;
-    virtual ~MusicDelegateHandler() = win 0x480500, ios 0x1d1fac;
+    virtual ~MusicDelegateHandler() = win 0x480500, imac 0x649c80, m1 0x584ddc, ios 0x1d1fac;
 
     static MusicDelegateHandler* create(MusicDownloadDelegate* delegate) = win inline, imac 0x649bb0, m1 0x584d10, ios 0x1d1f28;
 
@@ -17598,7 +17598,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
 [[link(android)]]
 class MusicSearchResult : cocos2d::CCObject, OptionsObjectDelegate {
     MusicSearchResult() = win 0x480db0, inline;
-    ~MusicSearchResult() = win 0x4979d0, ios 0x1e3c60;
+    ~MusicSearchResult() = win 0x4979d0, imac 0x666ed0, m1 0x59f838, ios 0x1e3bd8;
 
     static MusicSearchResult* create(GJSongType songType) = win inline, imac 0x666fa0, m1 0x59f8e8;
 
@@ -17649,7 +17649,7 @@ class MyStuffPopup : FLAlertLayer {
 [[link(android)]]
 class NCSInfoLayer : FLAlertLayer, FLAlertLayerProtocol {
     NCSInfoLayer() = inline;
-    virtual ~NCSInfoLayer() = win 0x5a3f0;
+    virtual ~NCSInfoLayer() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
 
     static NCSInfoLayer* create(CustomSongLayer* layer) = win inline, imac 0x1f9540, m1 0x1aae84;
 
@@ -17668,7 +17668,7 @@ class NCSInfoLayer : FLAlertLayer, FLAlertLayerProtocol {
 [[link(android)]]
 class NewgroundsInfoLayer : FLAlertLayer {
     NewgroundsInfoLayer() = inline;
-    virtual ~NewgroundsInfoLayer() = win 0x5a3f0;
+    virtual ~NewgroundsInfoLayer() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
 
     static NewgroundsInfoLayer* create() = win inline, imac 0x1f9730, m1 0x1aaff8;
 
@@ -17963,7 +17963,7 @@ class OBB2D : cocos2d::CCNode {
 [[link(android)]]
 class ObjectControlGameObject : EffectGameObject {
     ObjectControlGameObject() = inline;
-    virtual ~ObjectControlGameObject() = win 0x637e70;
+    virtual ~ObjectControlGameObject() = win 0x637e70, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static ObjectControlGameObject* create() = win inline, imac 0x1cfbe0, m1 0x1856d4;
 
@@ -18191,7 +18191,7 @@ class ParentalGateLayer : NumberInputLayer {
 [[link(android)]]
 class ParentalOptionsLayer : FLAlertLayer {
     ParentalOptionsLayer() = inline;
-    ~ParentalOptionsLayer() = win inline, ios 0x1167ac;
+    ~ParentalOptionsLayer() = win inline, imac 0x8842f0, m1 0x779140, ios 0x116714;
 
     static ParentalOptionsLayer* create() = win 0x4d13f0, imac 0x87c100, m1 0x7717fc;
 
@@ -18258,7 +18258,7 @@ class ParentalPrivacyPopup : UploadActionPopup, GJAccountSettingsDelegate, UserI
 [[link(android), depends(cocos2d::ParticleStruct)]]
 class ParticleGameObject : EnhancedGameObject {
     ParticleGameObject() = inline;
-    virtual ~ParticleGameObject() = win 0x637610, ios 0x440a7c;
+    virtual ~ParticleGameObject() = win 0x637610, imac 0x1d6090, m1 0x18aa30, ios 0x440a7c;
 
     static ParticleGameObject* create() = win 0x641850, imac 0x191b50, m1 0x152714;
 
@@ -18752,7 +18752,7 @@ class PlayerCheckpoint : cocos2d::CCNode {
 [[link(android)]]
 class PlayerControlGameObject : EffectGameObject {
     PlayerControlGameObject() = inline;
-    virtual ~PlayerControlGameObject() = win 0x637e10;
+    virtual ~PlayerControlGameObject() = win 0x637e10, imac 0x1d6190, m1 0x18ab30, ios 0x3028ec;
 
     static PlayerControlGameObject* create() = win inline, imac 0x1ce9c0, m1 0x1847e0;
 
@@ -19675,7 +19675,7 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
 [[link(android)]]
 class PointNode : cocos2d::CCObject {
     PointNode() = inline;
-    virtual ~PointNode() = win 0x87770;
+    virtual ~PointNode() = win 0x87770, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static PointNode* create(cocos2d::CCPoint point) = win inline, imac 0x65050, m1 0x5dde8;
 
@@ -22257,7 +22257,7 @@ class SetupObjectOptions2Popup : SetupTriggerPopup {
 [[link(android)]]
 class SetupObjectOptionsPopup : FLAlertLayer {
     SetupObjectOptionsPopup() = inline;
-    ~SetupObjectOptionsPopup() = win 0x58e460, ios 0x42f40;
+    ~SetupObjectOptionsPopup() = win 0x58e460, imac 0x302e40, m1 0x296d34, ios 0x42eb8;
 
     static SetupObjectOptionsPopup* create(GameObject* object, cocos2d::CCArray* objects) = win 0x5948e0, imac 0x301c20, m1 0x295d58;
 
@@ -22638,7 +22638,7 @@ class SetupResetTriggerPopup : SetupTriggerPopup {
 [[link(android)]]
 class SetupReverbPopup : SetupTriggerPopup {
     SetupReverbPopup() = inline;
-    virtual ~SetupReverbPopup() = win 0x60ac50;
+    virtual ~SetupReverbPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupReverbPopup* create(SFXTriggerGameObject* object, cocos2d::CCArray* objects) = win inline;
 
@@ -22672,7 +22672,7 @@ class SetupRotateCommandPopup : SetupTriggerPopup {
 [[link(android)]]
 class SetupRotateGameplayPopup : SetupTriggerPopup {
     SetupRotateGameplayPopup() = inline;
-    virtual ~SetupRotateGameplayPopup() = win 0x60ac50;
+    virtual ~SetupRotateGameplayPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static SetupRotateGameplayPopup* create(RotateGameplayGameObject* object, cocos2d::CCArray* objects) = win inline;
 
@@ -23638,7 +23638,7 @@ class SFXTriggerGameObject : EffectGameObject {
 class ShaderGameObject : EffectGameObject {
     ShaderGameObject() = inline;
     [[unhookable(ios)]]
-    virtual ~ShaderGameObject() = win 0x637bc0, ios 0x42b2e8;
+    virtual ~ShaderGameObject() = win 0x637bc0, imac 0x1d6190, m1 0x18ab30, ios 0x42b2e8;
 
     static ShaderGameObject* create(char const* frame) = win inline, imac 0x17ce20, m1 0x1422a8;
 
@@ -24049,7 +24049,7 @@ class ShareLevelSettingsLayer : FLAlertLayer, NumberInputDelegate {
 [[link(android)]]
 class ShareListLayer : FLAlertLayer {
     ShareListLayer() = inline;
-    ~ShareListLayer() = win inline, ios 0x2e51d0;
+    ~ShareListLayer() = win inline, imac 0x34d570, m1 0x2ddaac, ios 0x2e515c;
 
     static ShareListLayer* create(GJLevelList* list) = win inline;
 
@@ -24267,7 +24267,7 @@ class SliderTouchLogic : cocos2d::CCMenu {
 [[link(android)]]
 class SmartGameObject : GameObject {
     SmartGameObject() = inline;
-    virtual ~SmartGameObject() = win 0x6375c0, ios 0x4409c0;
+    virtual ~SmartGameObject() = win 0x6375c0, imac 0x1d5f10, m1 0x18a8e4, ios 0x4409c0;
 
     static SmartGameObject* create(char const* frame) = win inline, imac 0x1911c0, m1 0x151e94, ios 0x4269b4;
 
@@ -24418,7 +24418,7 @@ class SongInfoObject : cocos2d::CCNode {
 [[link(android)]]
 class SongObject : cocos2d::CCObject {
     SongObject() = inline;
-    virtual ~SongObject() = win 0x87770;
+    virtual ~SongObject() = win 0x87770, imac 0x56760, m1 0x502d4, ios 0xc4b8;
 
     static SongObject* create(int audioID) = win inline, imac 0x23c6a0, m1 0x1e836c;
 
@@ -24430,7 +24430,7 @@ class SongObject : cocos2d::CCObject {
 [[link(android)]]
 class SongOptionsLayer : FLAlertLayer {
     SongOptionsLayer() = inline;
-    virtual ~SongOptionsLayer() = win 0x163b00, ios 0x1c38b4;
+    virtual ~SongOptionsLayer() = win 0x163b00, imac 0x1f9c60, m1 0x1ab4cc, ios 0x1c38b4;
 
     static SongOptionsLayer* create(CustomSongDelegate* delegate) = win inline, imac 0x1f9270, m1 0x1aabf4, ios 0x1c343c;
 
@@ -24506,7 +24506,7 @@ class SongsLayer : GJDropDownLayer {
 [[link(android)]]
 class SongTriggerGameObject : SFXTriggerGameObject {
     SongTriggerGameObject() = inline;
-    virtual ~SongTriggerGameObject() = win 0x6384c0, ios 0x434518;
+    virtual ~SongTriggerGameObject() = win 0x6384c0, imac 0x1b1450, m1 0x16ce0c, ios 0x432658;
 
     static SongTriggerGameObject* create(char const* frame) = win inline, imac 0x1b1530, m1 0x16cefc;
 
