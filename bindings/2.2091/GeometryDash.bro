@@ -5754,9 +5754,9 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     [[renamed_from(m_unk6a8)]]
     float m_customMoveStep;
     [[renamed_from(m_unk6ac)]]
-    int m_panVelocityX;
+    float m_panVelocityX;
     [[renamed_from(m_unk6b0)]]
-    int m_panVelocityY;
+    float m_panVelocityY;
     [[renamed_from(m_unk6b4)]]
     bool m_panDecayActive;
 }
