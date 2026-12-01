@@ -102,22 +102,22 @@ jobs:
 
     - name: Prepare image
       shell: bash
-      run: >
-        docker run -d
-          --name builder
-          -v "$GITHUB_WORKSPACE:/src" -w /src
-          -e GEODE_SDK=/src/geode
-          ghcr.io/geode-sdk/tools:${{ matrix.config.image }}-latest
+      run: |
+        docker run -d \
+          --name builder \
+          -v "$GITHUB_WORKSPACE:/src" -w /src \
+          -e GEODE_SDK=/src/geode \
+          ghcr.io/geode-sdk/tools:${{ matrix.config.image }}-latest \
           sleep infinity
 
     - name: Configure CMake
       shell: bash
-      run: >
-        docker exec builder
-          build ${{ matrix.config.preset }} -c --
-          -S test/members -B build
-          -DCMAKE_BUILD_TYPE=Debug
-          -DSKIP_BUILDING_CODEGEN=${{ steps.codegen-cache.outputs.cache-hit }}
+      run: |
+        docker exec builder \
+          build ${{ matrix.config.preset }} -c -- \
+          -S test/members -B build \
+          -DCMAKE_BUILD_TYPE=Debug \
+          -DSKIP_BUILDING_CODEGEN=${{ steps.codegen-cache.outputs.cache-hit }} \
           -DUSE_HACKY_SCRIPT=ON
 
     - name: Build member test
