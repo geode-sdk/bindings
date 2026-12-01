@@ -46,6 +46,17 @@ float LevelTools::valueForSpeedMod(int speed) {
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
+std::unordered_set<int> LevelTools::getLevelList() {
+    return {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+        3001,
+        1001, 1002, 1003,
+        2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010,
+        4001, 4002, 4003,
+        5001, 5002, 5003, 5004
+    };
+}
+
 std::string LevelTools::base64EncodeString(std::string str) {
     return str.empty() ? str : cocos2d::ZipUtils::base64URLEncode(str);
 }
