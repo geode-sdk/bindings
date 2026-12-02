@@ -23,6 +23,10 @@ void AppDelegate::checkSound() {
     FMODAudioEngine::sharedEngine()->resumeAudio();
 }
 
+void AppDelegate::resumeSound() {
+    FMODAudioEngine::sharedEngine()->resumeSuspendedAudio();
+}
+
 void AppDelegate::hideLoadingCircle() {}
 
 void AppDelegate::loadingIsFinished() {

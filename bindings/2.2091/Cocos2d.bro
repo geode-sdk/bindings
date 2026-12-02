@@ -1268,6 +1268,8 @@ class cocos2d::CCEGLView {
     virtual void setIMEKeyboardState(bool) = imac 0x502460, m1 0x45e2e0, ios 0x1541ec;
     [[missing(ios), since("6.0.0-alpha.2")]]
     virtual cocos2d::CCPoint getMousePosition() const = m1 0x45e268, imac 0x5023b0;
+    [[missing(win, android), since("6.1.0")]]
+    virtual double getPlatformTimestamp() = imac 0x502370, m1 0x45e24c, ios 0x154224;
     [[missing(android, mac, ios)]]
     virtual void setFrameSize(float, float);
     [[missing(win, android)]]
@@ -1807,6 +1809,11 @@ class cocos2d::CCJumpTo : cocos2d::CCActionInterval {
     // CCJumpTo();
     virtual cocos2d::CCObject* copyWithZone(cocos2d::CCZone* pZone) = imac 0x3a29c0, m1 0x32ab0c, ios inline;
     virtual void startWithTarget(cocos2d::CCNode* pTarget) = imac 0x3a2b30, m1 0x32ac54, ios inline;
+}
+
+[[link(win, android)]]
+class cocos2d::CCKeyboardActionManager : cocos2d::CCObject {
+    virtual bool handleGlobalAction(int, bool) = mac inline, ios inline;
 }
 
 [[link(win, android, ios)]]

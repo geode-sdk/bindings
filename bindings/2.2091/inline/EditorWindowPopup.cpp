@@ -8,6 +8,11 @@ void EditorWindowPopup::onWindowResized() {}
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
+void EditorWindowPopup::setWindowScaleBounds(float minScale, float maxScale) {
+    m_minScale = minScale;
+    m_maxScale = maxScale;
+}
+
 void EditorWindowPopup::setWindowSizeBounds(float minWidth, float minHeight, float maxWidth, float maxHeight) {
     m_minWidth = minWidth;
     m_minHeight = minHeight;
