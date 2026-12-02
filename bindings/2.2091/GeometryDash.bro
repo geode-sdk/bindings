@@ -7491,7 +7491,7 @@ class GameLevelManager : cocos2d::CCNode {
     cocos2d::CCArray* createAndGetMapPacks(std::string str) = win 0x21e970, imac 0x543950, m1 0x49a294, ios 0xa9970;
     cocos2d::CCArray* createAndGetScores(std::string str, GJScoreType type) = win 0x21ec40, imac 0x5445a0, m1 0x49ada8, ios 0xaa0a0;
     GJGameLevel* createNewLevel() = win 0x21bff0, imac 0x53e200, m1 0x495280, ios 0xa6390;
-    GJLevelList* createNewLevelList() = win 0x21cb30, imac 0x53f140, m1 0x4960b4;
+    GJLevelList* createNewLevelList() = win 0x21cb30, imac 0x53f140, m1 0x4960b4, ios 0xa6cc4;
     std::string createPageInfo(int total, int start, int count) = win inline, imac 0x54a5e0, m1 0x4a0500;
     GJSmartTemplate* createSmartTemplate() = win inline, imac 0x54f030, m1 0x4a4bd8;
     void dataLoaded(DS_Dictionary* dict) = win 0x225150, imac 0x54f9d0, m1 0x4a5450, ios 0xb14b8;
@@ -7646,7 +7646,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool hasDownloadedList(int id) = win inline, imac 0x559460, m1 0x4ad9dc, ios inline;
     bool hasLikedAccountItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70;
     bool hasLikedItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70, imac 0x57f870, m1 0x4d1634, ios 0xcc8d0;
-    bool hasLikedItemFullCheck(LikeItemType, int, int) = win 0x25bce0, imac 0x57f080, m1 0x4d0d7c;
+    bool hasLikedItemFullCheck(LikeItemType, int, int) = win 0x25bce0, imac 0x57f080, m1 0x4d0d7c, ios 0xcc360;
     bool hasNewDaily(GJTimedLevelType);
     bool hasNewGauntlets() = imac 0x55de80, m1 0x4b2188;
     bool hasRatedDemon(int id) = win 0x2348a0;
@@ -9251,7 +9251,7 @@ class GameStatsManager : cocos2d::CCNode {
     void checkAchievement(char const* statKey) = win 0x2db410, imac 0x2ca20, m1 0x26c40;
     void checkCoinAchievement(GJGameLevel* level) = win 0x2e0880, imac 0x32440, m1 0x2c060;
     void checkCoinsForLevel(GJGameLevel* level) = win inline, imac 0x35620, m1 0x2f1fc;
-    bool claimListReward(GJLevelList* list) = win inline, imac 0x39760, m1 0x335fc;
+    bool claimListReward(GJLevelList* list) = win inline, imac 0x39760, m1 0x335fc, ios 0x3d2260;
     void collectReward(GJRewardType type, GJRewardItem* item) = win inline, imac 0x380f0, m1 0x31dd8;
     void collectVideoReward(int orbs) = imac 0x530d0, m1 0x4d0e0;
     void completedChallenge(GJChallengeItem* item) = win inline, imac 0x393c0, m1 0x33248;
@@ -10997,9 +10997,9 @@ class GJDifficultySprite : cocos2d::CCSprite {
     virtual ~GJDifficultySprite() = win 0x7e780, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
     static GJDifficultySprite* create(int difficulty, GJDifficultyName name) = win 0x3aaf10, imac 0x2a4ab0, m1 0x247594, ios 0x380570;
-    static std::string getDifficultyFrame(int difficulty, GJDifficultyName name) = win 0x3ab000, imac 0x2a4c00, m1 0x247740;
+    static std::string getDifficultyFrame(int difficulty, GJDifficultyName name) = win 0x3ab000, imac 0x2a4c00, m1 0x247740, ios 0x38069c;
 
-    bool init(int difficulty, GJDifficultyName name) = win inline, imac 0x2a4b90, m1 0x2476a8;
+    bool init(int difficulty, GJDifficultyName name) = win inline, imac 0x2a4b90, m1 0x2476a8, ios 0x380618;
     void updateDifficultyFrame(int difficulty, GJDifficultyName name) = win 0x3ab0e0, imac 0x2a4d30, m1 0x247880, ios 0x38075c;
     void updateFeatureState(GJFeatureState state) = win 0x3ab1f0, imac 0x2a4eb0, m1 0x2479fc, ios 0x3808d8;
     void updateFeatureStateFromLevel(GJGameLevel* level) = win inline, imac 0x2a4e60, m1 0x2479c0, ios 0x38089c;
@@ -11363,7 +11363,7 @@ class GJGameLevel : cocos2d::CCNode {
     GJGameLevel* getListSnapshot() = win 0x267680, imac 0x588b90, m1 0x4d9970, ios 0xd1b70;
     int getNormalPercent() = win inline, imac 0x53f070, m1 0x495ff8, ios 0xa6c20;
     int getSessionBest() = win inline, imac 0x586ae0, m1 0x4d7ce4, ios 0xd0b50;
-    std::string getSongName() = win 0x264890, imac 0x5843e0, m1 0x4d5aa8;
+    std::string getSongName() = win 0x264890, imac 0x5843e0, m1 0x4d5aa8, ios 0xcf274;
     std::string getUnpackedLevelDescription() = win inline, imac 0x58c210, m1 0x4dca80, ios 0xd48d0;
     void handleStatsConflict(GJGameLevel* level) = win 0x26a650, imac 0x551010, m1 0x4a6700, ios 0xb20ec;
     bool isPlatformer() = win inline, imac 0x548810, m1 0x49e964, ios 0xac850;
@@ -12094,20 +12094,20 @@ class GJLevelList : cocos2d::CCNode {
     virtual bool init() = win 0x272610, imac 0x58e940, m1 0x4ded38, ios 0xd62c8;
 
     void addLevelToList(GJGameLevel* level) = win 0x272b50, imac 0x58f180, m1 0x4df48c, ios 0xd6848;
-    int completedLevels() = win 0x273540, imac 0x58f8b0, m1 0x4dfd10;
+    int completedLevels() = win 0x273540, imac 0x58f8b0, m1 0x4dfd10, ios 0xd6c98;
     void dataLoaded(DS_Dictionary* dict) = win 0x273a50, imac 0x58fd90, m1 0x4e0228, ios 0xd7060;
-    void duplicateListLevels(GJLevelList* list) = win inline, imac 0x58ec30, m1 0x4df030;
-    cocos2d::CCArray* getListLevelsArray(cocos2d::CCArray* levels) = win 0x272e00, imac 0x58eca0, m1 0x4df09c;
+    void duplicateListLevels(GJLevelList* list) = win inline, imac 0x58ec30, m1 0x4df030, ios 0xd6540;
+    cocos2d::CCArray* getListLevelsArray(cocos2d::CCArray* levels) = win 0x272e00, imac 0x58eca0, m1 0x4df09c, ios 0xd65ac;
     std::string getUnpackedDescription() = win inline, imac 0x58eb90, m1 0x4def74, ios 0x0d6490;
     void handleStatsConflict(GJLevelList* list) = win inline, imac 0x58e9c0, m1 0x4dedb0;
     bool hasMatchingLevels(GJLevelList* list) = win 0x272690, imac 0x58e9e0, m1 0x4dedc8, ios 0xd6378;
-    int orderForLevel(int id) = win inline, imac 0x58f690, m1 0x4df9b0;
+    int orderForLevel(int id) = win inline, imac 0x58f690, m1 0x4df9b0, ios 0xd6b40;
     void parseListLevels(std::string str) = win 0x2728a0, imac 0x55d230, m1 0x4b1598;
     void removeLevelFromList(int id) = win inline, imac 0x58f5c0, m1 0x4df868;
     void reorderLevel(int levelID, int newPosition) = win 0x272d00, imac 0x58f6d0, m1 0x4df9e8;
     void reorderLevelStep(int id, bool up) = win inline, imac 0x58f790, m1 0x4dfb38;
     void showListInfo() = win 0x2735e0, imac 0x58f900, m1 0x4dfd74;
-    int totalLevels() = win inline, imac 0x58f890, m1 0x4dfd00;
+    int totalLevels() = win inline, imac 0x58f890, m1 0x4dfd00, ios 0xd6c88;
     void updateLevelsString() = win 0x273430, imac 0x58f350, m1 0x4df678, ios 0xd6924;
 
     std::vector<int> m_levels;
@@ -14531,7 +14531,7 @@ class ItemInfoPopup : FLAlertLayer {
     virtual ~ItemInfoPopup() = win 0x37b550, ios 0x3a4e80, imac 0x35ade0, m1 0x2e9fc0;
 
     static ItemInfoPopup* create(int id, UnlockType type) = win 0x3841e0, imac 0x358290, m1 0x2e7738, ios 0x3a31e4;
-    static std::string nameForUnlockType(int id, UnlockType type) = win 0x3863b0, imac 0x35c180, m1 0x2eb1fc;
+    static std::string nameForUnlockType(int id, UnlockType type) = win 0x3863b0, imac 0x35c180, m1 0x2eb1fc, ios 0x3a5f50;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x35c4b0, m1 0x2eb5a8, ios 0x3a60c0;
 
