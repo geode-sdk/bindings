@@ -12776,6 +12776,14 @@ class GJRateLevelListLayer : SetupTriggerPopup, UploadPopupDelegate, UploadActio
     void onSubmit(cocos2d::CCObject* sender);
     TodoReturn starSumForBottom(int);
     TodoReturn updateStarSumLabel(int);
+
+    GJLevelList* m_levelList;
+    cocos2d::CCArray* m_levels;
+    UploadActionPopup* m_uploadPopup;
+    bool m_uploadFinished;
+    cocos2d::CCPoint m_center;
+    std::array<int, 10> m_starCounts;
+    cocos2d::CCLabelBMFont* m_starSumLabel;
 }
 
 [[link(android)]]
