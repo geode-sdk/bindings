@@ -7192,9 +7192,9 @@ class FRequestProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
     void exitGlobalMode();
     bool init(bool sent) = win 0x20f420, imac 0x86ef70, m1 0x765698, ios 0x24ad3c;
     bool isCorrect(char const* key) = win 0x2121b0;
-    void loadPage(int page) = win 0x2122f0;
+    void loadPage(int page) = win 0x2122f0, imac 0x870c20, m1 0x76724c, ios 0x24c388;
     void onClearSearch(cocos2d::CCObject* sender) = win 0x210ba0;
-    void onClose(cocos2d::CCObject* sender) = win 0x211db0;
+    void onClose(cocos2d::CCObject* sender) = win 0x211db0, imac 0x86fca0, m1 0x7662ec, ios 0x24b91c;
     void onDeleteSelected(cocos2d::CCObject* sender) = win 0x210fe0;
     void onGlobalSearch(cocos2d::CCObject* sender) = win 0x210470;
     void onMarkRead(cocos2d::CCObject* sender) = win 0x2116b0;
@@ -7475,7 +7475,7 @@ class GameLevelManager : cocos2d::CCNode {
     void applyThreadAddReply(int, std::string const&) = win 0x252c20;
     bool areGauntletsLoaded() = win inline, imac 0x55e520, m1 0x4b2778;
     void banUser(int accountID) = win inline, imac 0x562890, m1 0x4b62a0;
-    bool blockUser(int accountID) = win 0x256620;
+    bool blockUser(int accountID) = win 0x256620, imac 0x57c0d0, m1 0x4ce104, ios 0xcabb0;
     bool claimNotificationReward(int) = win 0x251df0, imac 0x576fc0, m1 0x4c95cc;
     void cleanupDailyLevels() = win 0x224050, imac 0x54e1e0, m1 0x4a3df4;
     void clearDeathDataInstances(GJGameLevel*, bool) = win 0x228c60;
@@ -7619,7 +7619,7 @@ class GameLevelManager : cocos2d::CCNode {
     std::string getStarLevelsString() = win 0x21f760, imac 0x5471b0, m1 0x49d698, ios 0xabe08;
     cocos2d::CCArray* getStoredLevelComments(char const* key) = win 0x23e250, imac 0x56c130, m1 0x4bf034;
     cocos2d::CCArray* getStoredOnlineLevels(char const* key) = win 0x2217d0, imac 0x54a2c0, m1 0x4a018c, ios 0xad980;
-    cocos2d::CCArray* getStoredUserList(UserListType type) = win 0x257b80, ios 0xcaa9c;
+    cocos2d::CCArray* getStoredUserList(UserListType type) = win 0x257b80, imac 0x57bf90, m1 0x4cdf94, ios 0xcaa9c;
     GJUserMessage* getStoredUserMessage(int id) = win inline, imac 0x567da0, m1 0x4baeb4, ios 0xbeda8;
     GJUserMessage* getStoredUserMessageReply(int id) = win inline, imac 0x567df0, m1 0x4baedc;
     bool getThreadInvites() = win 0x24e560, imac 0x575610, m1 0x4c7c24;
@@ -7644,7 +7644,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool hasDailyStateBeenLoaded(GJTimedLevelType type) = win inline, imac 0x580f90, m1 0x4d2c28;
     bool hasDownloadedLevel(int id) = win 0x233a80, imac 0x55eea0, m1 0x4b2fc0, ios 0xb9948;
     bool hasDownloadedList(int id) = win inline, imac 0x559460, m1 0x4ad9dc, ios inline;
-    bool hasLikedAccountItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70;
+    bool hasLikedAccountItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70, imac 0x57f970, m1 0x4d173c, ios 0xcc95c;
     bool hasLikedItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70, imac 0x57f870, m1 0x4d1634, ios 0xcc8d0;
     bool hasLikedItemFullCheck(LikeItemType, int, int) = win 0x25bce0, imac 0x57f080, m1 0x4d0d7c, ios 0xcc360;
     bool hasNewDaily(GJTimedLevelType);
@@ -7771,7 +7771,7 @@ class GameLevelManager : cocos2d::CCNode {
     void onSetLevelStarsCompleted(std::string response, std::string tag) = win 0x2360d0, imac 0x524f10, m1 0x47e344;
     void onSubmitUserInfoCompleted(std::string response, std::string tag) = win inline, imac 0x527520, m1 0x4807b4;
     void onSuggestLevelStarsCompleted(std::string response, std::string tag) = win 0x235640, imac 0x52bfa0, m1 0x485014;
-    void onUnblockUserCompleted(std::string response, std::string tag) = win 0x256fe0;
+    void onUnblockUserCompleted(std::string response, std::string tag) = win 0x256fe0, imac 0x5291d0, m1 0x48244c, ios 0x9a758;
     void onUpdateDescriptionCompleted(std::string response, std::string tag) = win 0x258c50, imac 0x5276a0, m1 0x48092c;
     void onUpdateEditorSoundDescriptionCompleted(std::string, std::string) = win 0x230390;
     void onUpdateLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524b30, m1 0x47df1c;
@@ -7867,7 +7867,7 @@ class GameLevelManager : cocos2d::CCNode {
     std::string tryGetUsername(int accountID) = win 0x21d970, imac 0x540400, m1 0x497344;
     CommentType typeFromCommentKey(char const* key) = win inline;
     LikeItemType typeFromLikeKey(char const* key) = win inline;
-    bool unblockUser(int id) = win 0x256ca0;
+    bool unblockUser(int id) = win 0x256ca0, imac 0x57c640, m1 0x4ce634, ios 0xcaea4;
     void unfollowUser(int id) = win 0x224580;
     bool unrateEditorSoundAdmin(int);
     bool unrateLevelAdmin(int id) = win inline, imac 0x579b80, m1 0x4cbe00;
@@ -15833,7 +15833,7 @@ class LevelListLayer : LevelBrowserLayer, TextInputDelegate, SelectListIconDeleg
     virtual void textInputClosed(CCTextInputNode* node) = win 0x430a80, imac 0x34c330, m1 0x2dc888, ios 0x2e443c;
     virtual void textChanged(CCTextInputNode* node) = win 0x430eb0, imac 0x34c600, m1 0x2dcb98, ios 0x2e469c;
 
-    void cloneList() = win 0x4300b0, imac 0x34b670, m1 0x2dbda4;
+    void cloneList() = win 0x4300b0, imac 0x34b670, m1 0x2dbda4, ios 0x2e3cf0;
     void confirmClone(cocos2d::CCObject* sender) = win 0x42ffb0, imac 0x349050, m1 0x2d988c;
     void confirmDelete(cocos2d::CCObject* sender) = win 0x430340, imac 0x3493b0, m1 0x2d9be8;
     void confirmOwnerDelete(cocos2d::CCObject* sender) = win 0x430470, imac 0x3491d0, m1 0x2d9a1c;
@@ -16874,7 +16874,7 @@ class MessagesProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
     void onUpdate(cocos2d::CCObject* sender) = win 0x476570;
     int selectedCount() = win 0x476400;
     void setupCommentsBrowser(cocos2d::CCArray* messages) = win 0x477610, imac 0x213a40, m1 0x1c2d74, ios 0x265244;
-    void untoggleAll() = win 0x477140, imac 0x213840, m1 0x1c2bc0;
+    void untoggleAll() = win 0x477140, imac 0x213840, m1 0x1c2bc0, ios 0x265148;
     void updateLevelsLabel() = win inline, imac 0x2143f0, m1 0x1c3784, ios inline;
     void updatePageArrows() = win inline, imac 0x214370, m1 0x1c3720, ios inline;
     void updateSelectUI() = win 0x4764b0;
@@ -16902,7 +16902,7 @@ class MessagesProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
 class MessageThreadsPage : FLAlertLayer, ThreadMessageDelegate, FLAlertLayerProtocol, FriendPickerDelegate {
     virtual ~MessageThreadsPage() = win 0xd2b40, imac 0x927d30, m1 0x80a3ec, ios 0x4f3ce0;
 
-    static MessageThreadsPage* create() = win 0xd42e0, imac 0x927f30, m1 0x80a544;
+    static MessageThreadsPage* create() = win 0xd42e0, imac 0x927f30, m1 0x80a544, ios 0x4f3d18;
 
     virtual bool init() = win 0xd4500, imac 0x9281c0, m1 0x80a6ec, ios 0x4f3d8c;
     virtual void keyBackClicked() = win 0xd92a0, imac 0x92d3b0, m1 0x80f7f0, ios 0x4f7d28;
@@ -16926,7 +16926,7 @@ class MessageThreadsPage : FLAlertLayer, ThreadMessageDelegate, FLAlertLayerProt
     bool isCovered();
     void loadPage(int, bool) = win 0xd5d30, imac 0x92a8e0, m1 0x80ccb8;
     void onClearSearch(cocos2d::CCObject* sender) = win 0xd7f40, imac 0x9299a0, m1 0x80bdf0;
-    void onClose(cocos2d::CCObject* sender) = win 0xd91c0, imac 0x929760, m1 0x80bb9c;
+    void onClose(cocos2d::CCObject* sender) = win 0xd91c0, imac 0x929760, m1 0x80bb9c, ios 0x264620;
     void onDeleteSelected(cocos2d::CCObject* sender) = win 0xd6740, imac 0x92a0c0, m1 0x80c4f8;
     void onInboxPoll(float) = win 0xd7fe0;
     void onLegacyMessages(cocos2d::CCObject* sender) = win 0xd8330, imac 0x929830, m1 0x80bc5c;
@@ -19777,7 +19777,7 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
     void onFriends(cocos2d::CCObject* sender) = win 0x559840, imac 0x8a4480, m1 0x796f50, ios 0x22f2a8;
     void onIconInfo(cocos2d::CCObject* sender) = win 0x555ce0, imac 0x8a3300, m1 0x795f38;
     void onInfo(cocos2d::CCObject* sender) = win 0x5562a0, imac 0x8a35b0, m1 0x796210;
-    void onMessages(cocos2d::CCObject* sender) = win 0x559810, imac 0x8a43f0, m1 0x796ec8;
+    void onMessages(cocos2d::CCObject* sender) = win 0x559810, imac 0x8a43f0, m1 0x796ec8, ios 0x22f288;
     void onModInfo(cocos2d::CCObject* sender) = win 0x556750, imac 0x8a3460, m1 0x7960b4;
     void onModNotes(cocos2d::CCObject* sender) = win 0x557970;
     void onMyLevels(cocos2d::CCObject* sender) = win 0x556820, imac 0x8a4030, m1 0x796b3c;
@@ -24090,7 +24090,7 @@ class ShareListLayer : FLAlertLayer {
     void onInfo(cocos2d::CCObject* sender) = win 0x432ea0, imac 0x34eba0, m1 0x2dee70;
     void onNotifyFollowers(cocos2d::CCObject* sender) = win 0x433230;
     void onNotifyFriends(cocos2d::CCObject* sender) = win 0x433210;
-    void onShare(cocos2d::CCObject* sender) = win 0x433250, imac 0x34eaa0, m1 0x2ded58;
+    void onShare(cocos2d::CCObject* sender) = win 0x433250, imac 0x34eaa0, m1 0x2ded58, ios 0x2e60d0;
     void onUnlisted(cocos2d::CCObject* sender) = win 0x433000, imac 0x34ec50, m1 0x2def2c;
     TodoReturn updateNotifyToggles();
     void updateUnlistedF() = win 0x433070;
@@ -26187,10 +26187,10 @@ class UploadActionPopup : FLAlertLayer {
     virtual void keyBackClicked() = win 0x3a1540, imac 0x290b20, m1 0x234d30, ios 0x377928;
 
     void closePopup() = win inline, imac 0x290a40, m1 0x234c14, ios 0x377820;
-    bool init(UploadPopupDelegate* delegate, std::string str) = win 0x3a0e10, imac 0x2902e0, m1 0x2344fc;
-    void onClose(cocos2d::CCObject* sender) = win 0x3a1460, imac 0x290730, m1 0x234910;
+    bool init(UploadPopupDelegate* delegate, std::string str) = win 0x3a0e10, imac 0x2902e0, m1 0x2344fc, ios 0x377258;
+    void onClose(cocos2d::CCObject* sender) = win 0x3a1460, imac 0x290730, m1 0x234910, ios 0x3775f4;
     void showFailMessage(std::string message) = win 0x3a1360, imac 0x2908f0, m1 0x234acc, ios 0x377744;
-    bool showFailMessageOrDismiss(std::string) = win 0x3a14b0;
+    bool showFailMessageOrDismiss(std::string) = win 0x3a14b0, imac 0x290a70, m1 0x234c50, ios 0x37785c;
     void showSuccessMessage(std::string message) = win 0x3a1250, imac 0x290780, m1 0x234970, ios 0x377654;
 
     UploadPopupDelegate* m_delegate;
