@@ -12713,6 +12713,10 @@ class GJRateEditorSoundLayer : SetupTriggerPopup, UploadPopupDelegate, UploadAct
 
     bool init(GJEditorSoundConfig*) = imac 0x508f20, m1 0x464974;
     void onSubmit(cocos2d::CCObject* sender);
+
+    GJEditorSoundConfig* m_config;
+    UploadActionPopup* m_uploadPopup;
+    bool m_uploadFinished;
 }
 
 [[link(android)]]
