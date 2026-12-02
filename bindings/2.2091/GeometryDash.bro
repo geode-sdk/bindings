@@ -7806,7 +7806,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool removeFriend(int accountID) = win 0x255fd0;
     void removeLevelDownloadedKeysFromDict(cocos2d::CCDictionary* dict) = imac 0x54e940, m1 0x4a4538;
     void removePlatformerSaveJournalEntry(GJGameLevel* level);
-    void removeUserFromList(int id, UserListType type) = win 0x2571a0, imac 0x57c590, m1 0x4ce578;
+    void removeUserFromList(int id, UserListType type) = win 0x2571a0, imac 0x57c590, m1 0x4ce578, ios 0xcade8;
     void replaceFollowedUsers(std::string const&) = win 0x251b10;
     void replayPlatformerSaveJournal() = win 0x223740, imac 0x54cfc0, m1 0x4a2d18;
     void reportContent(int, int, int, std::vector<int> const&, long long) = win 0x261100;
@@ -16864,7 +16864,7 @@ class MessagesProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
     bool init(bool sent) = win 0x475940, imac 0x211d20, m1 0x1c11fc, ios 0x263d40;
     bool isCorrect(char const* key) = win 0x477000;
     void loadPage(int page) = win 0x4771e0;
-    void onClose(cocos2d::CCObject* sender) = win 0x476f30;
+    void onClose(cocos2d::CCObject* sender) = win 0x476f30, imac 0x2126d0, m1 0x1c1afc, ios 0x264620;
     void onDeleteSelected(cocos2d::CCObject* sender) = win 0x476720;
     void onNextPage(cocos2d::CCObject* sender) = win 0x477b80;
     void onPrevPage(cocos2d::CCObject* sender) = win 0x477b90;
@@ -16926,7 +16926,7 @@ class MessageThreadsPage : FLAlertLayer, ThreadMessageDelegate, FLAlertLayerProt
     bool isCovered();
     void loadPage(int, bool) = win 0xd5d30, imac 0x92a8e0, m1 0x80ccb8;
     void onClearSearch(cocos2d::CCObject* sender) = win 0xd7f40, imac 0x9299a0, m1 0x80bdf0;
-    void onClose(cocos2d::CCObject* sender) = win 0xd91c0, imac 0x929760, m1 0x80bb9c, ios 0x264620;
+    void onClose(cocos2d::CCObject* sender) = win 0xd91c0, imac 0x929760, m1 0x80bb9c, ios 0x4f4fc8;
     void onDeleteSelected(cocos2d::CCObject* sender) = win 0xd6740, imac 0x92a0c0, m1 0x80c4f8;
     void onInboxPoll(float) = win 0xd7fe0;
     void onLegacyMessages(cocos2d::CCObject* sender) = win 0xd8330, imac 0x929830, m1 0x80bc5c;
