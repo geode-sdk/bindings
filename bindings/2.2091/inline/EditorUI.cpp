@@ -93,15 +93,6 @@ bool EditorUI::liveEditColorUsable() {
     return m_selectedObject || m_selectedObjects->count() != 0;
 }
 
-#if defined(GEODE_IS_IOS)
-void EditorUI::onDeleteAll(cocos2d::CCObject* sender) {
-    this->deselectAll();
-    m_editorLayer->m_buildStats.m_objectsDeleted += m_editorLayer->m_objectCount.value();
-    m_editorLayer->m_buildStats.noteAction();
-    m_editorLayer->removeAllObjects();
-}
-#endif
-
 void EditorUI::onPasteInPlace(cocos2d::CCObject* sender) {
     EditorSFXManager::sharedState()->playAction(111);
     this->doPasteInPlace(false);
