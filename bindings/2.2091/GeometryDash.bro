@@ -6760,7 +6760,7 @@ class FindObjectPopup : EditorWindowPopup {
     virtual void onBuildWindowContent() = win 0x180330, imac 0x906060, m1 0x7ece6c, ios 0x4dd68c;
     virtual void onFieldEnter() = win 0x180a90, imac 0x906850, m1 0x7ed5e0, ios 0x4ddc78;
 
-    bool init(EditorUI* editorUI) = win inline, imac 0x906000 m1 0x7ece04, ios 0x4dd628;
+    bool init(EditorUI* editorUI) = win inline, imac 0x906000, m1 0x7ece04, ios 0x4dd628;
     void onFindStep(cocos2d::CCObject* sender) = win 0x180aa0, imac 0x9065d, m1 0x7ed3b4, ios 0x4ddac0;
     void onOptions(cocos2d::CCObject* sender) = win 0x180ad0, imac 0x906650, m1 0x7ed430, ios 0x4ddafc;
     void onSelect(cocos2d::CCObject* sender) = win 0x180a90, imac 0x906580, m1 0x7ed364, ios 0x4ddab8;
