@@ -9398,7 +9398,7 @@ class GameStatsManager : cocos2d::CCNode {
     void tryFixPathBug() = win 0x2da780, imac 0x316b0, m1 0x2b2d4, ios 0x3cdda0;
     void trySelectActivePath() = win 0x2da5f0, imac 0x31220, m1 0x2ad24;
     void uncompleteLevel(GJGameLevel* level) = win 0x2e2450, imac 0x33b70, m1 0x2d8b0;
-    bool unlockDailyRecall(int) = imac 0x3a500, m1 0x34370;
+    bool unlockDailyRecall(int) = imac 0x3a500, m1 0x34370, ios 0x3d2b4c;
     void unlockGauntlet(int id) = win inline, imac 0x3e630, m1 0x3823c, ios inline;
     GJRewardItem* unlockGauntletChest(int id) = win inline, imac 0x3e790, m1 0x383c4, ios 0x3d4ecc;
     GJRewardItem* unlockGoldChest(int id) = win inline, imac 0x52d40, m1 0x4cd78;

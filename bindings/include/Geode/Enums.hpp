@@ -265,7 +265,9 @@ enum class CellAction {
     Up = 3,
     Down = 4,
     Swap = 5,
-    Edit = 6
+    Edit = 6,
+    UnlockRecall = 9,
+    ClaimRecall = 10,
 };
 enum class GJActionCommand {
     Stop = 0,
