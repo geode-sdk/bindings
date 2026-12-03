@@ -12966,7 +12966,7 @@ class GJScaleControl : cocos2d::CCLayer {
     void finishTouch() = win 0x1a3680, ios inline;
     TodoReturn hasActiveInput();
     void loadValues(GameObject* object, cocos2d::CCArray* objects, std::unordered_map<int, GameObjectEditorState>& editorStates) = win 0x1a36f0, imac 0x642360, m1 0x57e40c, ios 0x158620;
-    void onApplyScale(cocos2d::CCObject* sender) = win 0x1a4990, imac 0x643710, m1 0x57f5ac;
+    void onApplyScale(cocos2d::CCObject* sender) = win 0x1a4990, imac 0x643710, m1 0x57f5ac, ios 0x15944c;
     void onToggleLockScale(cocos2d::CCObject* sender) = win 0x1a35f0, imac 0x642000, m1 0x57e050;
     void releaseInputFocus() = win 0x1a4cc0;
     float scaleFromValue(float value) = win inline, imac 0x642c60, m1 0x57ec40, ios inline;
