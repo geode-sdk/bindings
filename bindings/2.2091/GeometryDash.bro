@@ -16438,7 +16438,7 @@ class LikeItemLayer : FLAlertLayer {
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x6cff20, m1 0x5e725c;
     void onDislike(cocos2d::CCObject* sender) = win 0x468df0, imac 0x6cffd0, m1 0x5e7310;
     void onLike(cocos2d::CCObject* sender) = win 0x468de0, imac 0x6cff50, m1 0x5e7298;
-    void triggerLike(bool isLiked) = win 0x468e00, imac 0x6d0050, m1 0x5e7388;
+    void triggerLike(bool isLiked) = win 0x468e00, imac 0x6d0050, m1 0x5e7388, ios 0x2ea1d8;
 
     LikeItemType m_itemType;
     int m_itemID;
