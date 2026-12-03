@@ -525,7 +525,7 @@ class AdminActionConfirmDelegate {
 }
 
 [[link(android)]]
-class AdminActionConfirmPopup :  {
+class AdminActionConfirmPopup : SetupTriggerPopup {
     virtual ~AdminActionConfirmPopup() = win 0xa5190, imac 0x9a5e90, m1 0x87fed8, ios 0x54ca58;
 
     static AdminActionConfirmPopup* create(AdminActionConfirmDelegate* delegate, int actionTag, char const* popupTitle, std::string const& popupText, char const* confirmLabel, std::vector<int> const& categories, std::string const& defaultReason, bool showReasonInputForcedTrueOnWindows) = win 0xa51f0;
@@ -975,7 +975,7 @@ class AudioAssetsBrowser : FLAlertLayer, TableViewCellDelegate, MusicDownloadDel
 }
 
 [[link(android)]]
-class AudioAssetsPopup : , MusicDownloadDelegate {
+class AudioAssetsPopup : SetupTriggerPopup, MusicDownloadDelegate {
     AudioAssetsPopup() = inline;
     virtual ~AudioAssetsPopup() = win 0xbdd10, imac 0x8b3200, m1 0x7a47a4, ios 0x4a9378;
 
@@ -1046,7 +1046,7 @@ class AutoBackupOptionsDelegate {
 }
 
 [[link(android)]]
-class AutoBackupOptionsPopup : , FLAlertLayerProtocol {
+class AutoBackupOptionsPopup : SetupTriggerPopup, FLAlertLayerProtocol {
     virtual ~AutoBackupOptionsPopup() = win 0x60ac50, imac 0x1e730, m1 0x1a3f4, ios 0x31c40;
 
     static AutoBackupOptionsPopup* create(AutoBackupOptionsDelegate*);
@@ -1116,7 +1116,7 @@ class AutoBackupPopup : PagedListPopup, FLAlertLayerProtocol, AutoBackupOptionsD
 // TodoReturn BackupFile(AutoBackupPopup::BackupFile&&);
 // }
 [[link(android)]]
-class AutoSaveSettingsLayer :  {
+class AutoSaveSettingsLayer : SetupTriggerPopup {
     AutoSaveSettingsLayer() = ios 0x168570;
     virtual ~AutoSaveSettingsLayer() = win 0x9ad80, ios 0x167578, imac 0x5bbfb0, m1 0x5088e8;
 
