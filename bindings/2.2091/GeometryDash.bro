@@ -7885,7 +7885,7 @@ class GameLevelManager : cocos2d::CCNode {
     void updateUsernames() = win inline, imac 0x54e4e0, m1 0x4a40d4;
     void updateUserScore() = win 0x236270, imac 0x5634a0, m1 0x4b6e44, ios 0xbbf84;
     void uploadAccountComment(std::string content) = win inline, imac 0x56d290, m1 0x4c00b4;
-    void uploadComment(std::string content, CommentType type, int levelID, int percent) = win 0x23e350, imac 0x56c2c0, m1 0x4bf204;
+    void uploadComment(std::string content, CommentType type, int levelID, int percent) = win 0x23e350, imac 0x56c2c0, m1 0x4bf204, ios 0xc150c;
     void uploadDeathData() = win 0x2266f0, imac 0x551eb0, m1 0x4a7370;
     void uploadEditorSoundComment(int, std::string);
     void uploadEditorSoundConfig(std::string const&, std::string const&, std::string const&, int, int, int, int, std::string const&) = win 0x22e380;
@@ -16438,7 +16438,7 @@ class LikeItemLayer : FLAlertLayer {
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x6cff20, m1 0x5e725c;
     void onDislike(cocos2d::CCObject* sender) = win 0x468df0, imac 0x6cffd0, m1 0x5e7310;
     void onLike(cocos2d::CCObject* sender) = win 0x468de0, imac 0x6cff50, m1 0x5e7298;
-    void triggerLike(bool isLiked) = win 0x468e00, imac 0x6d0050, m1 0x5e7388;
+    void triggerLike(bool isLiked) = win 0x468e00, imac 0x6d0050, m1 0x5e7388, ios 0x2ea1d8;
 
     LikeItemType m_itemType;
     int m_itemID;
