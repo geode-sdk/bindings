@@ -6754,17 +6754,17 @@ class FindObjectPopup : EditorWindowPopup {
     FindObjectPopup() = inline;
     virtual ~FindObjectPopup() = win 0x180260, ios 0x4dd518, imac 0x905e30, m1 0x7ecca4;
 
-    static FindObjectPopup* create(EditorUI*) = win inline;
+    static FindObjectPopup* create(EditorUI* editorUI) = win inline, imac 0x905eb0, m1 0x7eccdc, ios 0x4dd550;
 
     virtual void valueDidChange(int, float) = win 0x1809e0, imac 0x906670, m1 0x7ed44c, ios 0x4ddb18;
     virtual void onBuildWindowContent() = win 0x180330, imac 0x906060, m1 0x7ece6c, ios 0x4dd68c;
     virtual void onFieldEnter() = win 0x180a90, imac 0x906850, m1 0x7ed5e0, ios 0x4ddc78;
 
-    bool init(EditorUI*) = win inline, ios 0x4dd628;
-    void onFindStep(cocos2d::CCObject* sender) = win 0x180aa0;
-    void onOptions(cocos2d::CCObject* sender) = win 0x180ad0, ios 0x4ddafc;
-    void onSelect(cocos2d::CCObject* sender) = win 0x180a90;
-    void runFind(int) = win 0x1809f0, ios 0x4ddb2c;
+    bool init(EditorUI* editorUI) = win inline, imac 0x906000, m1 0x7ece04, ios 0x4dd628;
+    void onFindStep(cocos2d::CCObject* sender) = win 0x180aa0, imac 0x9065d, m1 0x7ed3b4, ios 0x4ddac0;
+    void onOptions(cocos2d::CCObject* sender) = win 0x180ad0, imac 0x906650, m1 0x7ed430, ios 0x4ddafc;
+    void onSelect(cocos2d::CCObject* sender) = win 0x180a90, imac 0x906580, m1 0x7ed364, ios 0x4ddab8;
+    void runFind(int id) = win 0x1809f0, ios 0x4ddb2c;
 
     int m_groupID;
 }
@@ -20440,7 +20440,7 @@ class ScrollableContentLayer : cocos2d::CCLayer, cocos2d::CCTouchClipper {
     void feedTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x81610;
     cocos2d::CCNode* getOrCreateSection(int section) = win 0x823c0;
     cocos2d::CCMenu* getOrCreateSectionMenu(int section);
-    bool handleTouchBegan(cocos2d::CCTouch* touch) = win 0x817b0, m1 0x8489fc, imac 0x96bdb0;
+    bool handleTouchBegan(cocos2d::CCTouch* touch) = win 0x817b0, m1 0x8489fc, imac 0x96bdb0, ios 0x525210;
     void handleTouchCancelled(cocos2d::CCTouch* touch) = win inline;
     void handleTouchEnded(cocos2d::CCTouch* touch) = win 0x81c60;
     void handleTouchMoved(cocos2d::CCTouch* touch) = win 0x819a0;
