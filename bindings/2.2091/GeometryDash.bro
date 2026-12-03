@@ -20573,7 +20573,7 @@ class SearchButton : cocos2d::CCSprite {
 
     static SearchButton* create(char const*, char const*, float, char const*, float) = win 0x43b5e0, imac 0x7073b0, m1 0x6184d8, ios 0x5befc;
 
-    bool init(char const*, char const*, float, char const*, float) = win 0x43b710, imac 0x7097c0, m1 0x61a840 ios 0x5d9dc;
+    bool init(char const*, char const*, float, char const*, float) = win 0x43b710, imac 0x7097c0, m1 0x61a840, ios 0x5d9dc;
 
     cocos2d::CCLabelBMFont* m_label;
     cocos2d::CCSprite* m_icon;
