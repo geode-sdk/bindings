@@ -7473,7 +7473,7 @@ class GameLevelManager : cocos2d::CCNode {
     int applyDeathBlob(int, std::string const&) = win 0x227980;
     void applyLevelControlsSection(GJGameLevel*, std::string const&) = win 0x2280c0;
     void applyThreadAddReply(int, std::string const&) = win 0x252c20;
-    bool areGauntletsLoaded() = win inline, imac 0x55e520, m1 0x4b2778;
+    bool areGauntletsLoaded() = win inline, imac 0x55e520, m1 0x4b2778, ios 0xb938c;
     void banUser(int accountID) = win inline, imac 0x562890, m1 0x4b62a0;
     bool blockUser(int accountID) = win 0x256620, imac 0x57c0d0, m1 0x4ce104, ios 0xcabb0;
     bool claimNotificationReward(int) = win 0x251df0, imac 0x576fc0, m1 0x4c95cc;
@@ -7556,9 +7556,9 @@ class GameLevelManager : cocos2d::CCNode {
     const char* getFriendRequestKey(bool, int, std::string const&, bool) = win inline;
     void getFriendRequests(bool, int, int, std::string const&, bool) = win 0x254070, imac 0x579ba0, m1 0x4cbe10;
     const char* getGauntletKey(int id) = win inline, imac 0x55e400, m1 0x4b263c, ios inline;
-    void getGauntletLevels(int id) = win 0x2318f0, imac 0x55df00, m1 0x4b21e0;
+    void getGauntletLevels(int id) = win 0x2318f0, imac 0x55df00, m1 0x4b21e0, ios 0xb9080;
     void getGauntlets() = win 0x230cd0, imac 0x55d7c0, m1 0x4b1ab0, ios 0xb8c0c;
-    std::string getGauntletSearchKey(int id) = win inline, imac 0x55d700, m1 0x4b19f0;
+    std::string getGauntletSearchKey(int id) = win inline, imac 0x55d700, m1 0x4b19f0, ios 0xb8bcc;
     bool getGJChallenges() = win 0x25e270, imac 0x580570, m1 0x4d2254;
     void getGJContentStatus() = win 0x2313d0, ios 0xb8e3c;
     bool getGJDailyLevelState(GJTimedLevelType type) = win 0x25f690, imac 0x580a20, m1 0x4d26b4, ios 0xcd2e8;
@@ -7648,7 +7648,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool hasLikedItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70, imac 0x57f870, m1 0x4d1634, ios 0xcc8d0;
     bool hasLikedItemFullCheck(LikeItemType, int, int) = win 0x25bce0, imac 0x57f080, m1 0x4d0d7c, ios 0xcc360;
     bool hasNewDaily(GJTimedLevelType);
-    bool hasNewGauntlets() = imac 0x55de80, m1 0x4b2188;
+    bool hasNewGauntlets() = win inline, imac 0x55de80, m1 0x4b2188, ios 0xb9028;
     bool hasRatedDemon(int id) = win 0x2348a0;
     bool hasRatedLevelStars(int id) = win 0x2347c0;
     bool hasReportedLevel(int id);
@@ -7670,7 +7670,7 @@ class GameLevelManager : cocos2d::CCNode {
     void likeItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25a9b0, imac 0x57e6f0, m1 0x4d0554, ios 0xcbe3c;
     void limitSavedLevels() = win 0x222220, imac 0x54b5a0, m1 0x4a140c, ios 0xae3a4;
     void makeTimeStamp(char const* key) = win 0x221c30, imac 0x54a1a0, m1 0x4a0050, ios 0xad8cc;
-    void markGauntletsSeen() = imac 0x55dee0, m1 0x4b21d4;
+    void markGauntletsSeen() = win inline, imac 0x55dee0, m1 0x4b21d4, ios 0xb9074;
     void markItemAsLiked(LikeItemType type, int id, bool liked, int parentID) = imac 0x57f110, m1 0x4d0e28;
     void markLevelAsDownloaded(int id) = win 0x233950;
     void markLevelAsRatedDemon(int id) = win inline;
@@ -7819,7 +7819,7 @@ class GameLevelManager : cocos2d::CCNode {
     void resetCommentTimersForAccountID(int id) = win 0x2400e0, imac 0x56da50, m1 0x4c0770;
     void resetCommentTimersForLevelID(int id, CommentKeyType type) = win 0x23ff00, imac 0x56d430, m1 0x4c02b0, ios 0xc1f7c;
     void resetDailyLevelState(GJTimedLevelType type) = win inline, imac 0x580f50, m1 0x4d2bf0;
-    void resetGauntlets() = win inline, imac 0x55e540, m1 0x4b2798;
+    void resetGauntlets() = win inline, imac 0x55e540, m1 0x4b2798, ios 0xb93ac;
     void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88, ios 0xbed90;
     void resetStoredUserList(UserListType type) = win 0x257e70, imac 0x5764c0, m1 0x4c8ab0, ios 0xc7830;
     void resetTimerForKey(char const* key) = win 0x2220c0, imac 0x54ab80, m1 0x4a0b08, ios 0xade4c;
@@ -7829,7 +7829,7 @@ class GameLevelManager : cocos2d::CCNode {
     void saveFetchedLevelLists(cocos2d::CCArray* lists) = win inline, imac 0x5437e0, m1 0x49a11c, ios inline;
     void saveFetchedLevels(cocos2d::CCArray* levels) = win 0x21e400, imac 0x542be0, m1 0x4995dc, ios 0xa9110;
     void saveFetchedMapPacks(cocos2d::CCArray* packs) = win inline;
-    void saveGauntlet(GJMapPack* gauntlet) = win inline;
+    void saveGauntlet(GJMapPack* gauntlet) = win inline, imac 0x55da70, m1 0x4b1d68, ios 0xb8db4;
     void saveLevel(GJGameLevel* level) = win 0x2209a0, imac 0x549300, m1 0x49f418, ios 0xacfe0;
     void saveLevelList(GJLevelList* list) = win 0x22e290, imac 0x543840, m1 0x49a180, ios 0xa98e8;
     void saveLocalScore(int id, int value, int type) = win inline, imac 0x54ef30, m1 0x4a4af4, ios inline;
@@ -9571,18 +9571,18 @@ class GauntletLayer : cocos2d::CCLayer, LevelManagerDelegate {
     GauntletLayer() = inline;
     ~GauntletLayer() = win inline, imac 0x37d4d0, m1 0x308cd0, ios 0x2ce1f4;
 
-    static GauntletLayer* create(GauntletType type) = win inline, ios 0x2ce278;
-    static cocos2d::CCScene* scene(GauntletType type) = win 0x2fab50, ios 0x2ce22c;
+    static GauntletLayer* create(GauntletType type) = win inline, imac 0x37d910, m1 0x308f20, ios 0x2ce278;
+    static cocos2d::CCScene* scene(GauntletType type) = win 0x2fab50, imac 0x37d7f0, m1 0x309048, ios 0x2ce22c;
 
     virtual void keyBackClicked() = win 0x2fd280, imac 0x37fb90, m1 0x30b1dc, ios 0x2cff1c;
     virtual void loadLevelsFinished(cocos2d::CCArray* levels, char const* key, int type) = win 0x2fb6a0, imac 0x37f140, m1 0x30a6c4, ios 0x2cf87c;
     virtual void loadLevelsFailed(char const* key, int type) = win 0x2fb8e0, imac 0x37f2e0, m1 0x30a858, ios 0x2cf950;
 
     bool init(GauntletType type) = win 0x2faeb0, imac 0x37da00, m1 0x309150, ios 0x2ce374;
-    void onBack(cocos2d::CCObject* sender) = win 0x2fd230, imac 0x37e070, m1 0x3097b0;
-    void onLevel(cocos2d::CCObject* sender) = win 0x2fcb90, imac 0x37f550, m1 0x30ab14;
+    void onBack(cocos2d::CCObject* sender) = win 0x2fd230, imac 0x37e070, m1 0x3097b0, ios 0x2ce998;
+    void onLevel(cocos2d::CCObject* sender) = win 0x2fcb90, imac 0x37f550, m1 0x30ab14, ios 0x2cfae0;
     void setupGauntlet(cocos2d::CCArray* levels) = win 0x2fbb10, imac 0x37e0c0, m1 0x3097f8, ios 0x2ce9e0;
-    void unlockActiveItem() = win 0x2fcc00, imac 0x37f590, m1 0x30ab58;
+    void unlockActiveItem() = win 0x2fcc00, imac 0x37f590, m1 0x30ab58, ios 0x2cfb24;
 
     cocos2d::CCArray* m_levels;
     LoadingCircle* m_loadingCircle;
@@ -9633,18 +9633,18 @@ class GauntletSelectLayer : cocos2d::CCLayer, BoomScrollLayerDelegate, LevelMana
     virtual void loadLevelsFinished(cocos2d::CCArray* gauntlets, char const* key, int type) = win 0x2fe830, imac 0x59f8d0, m1 0x4ee950, ios 0x2551cc;
     virtual void loadLevelsFailed(char const* key, int type) = win 0x2fea00, imac 0x59faa0, m1 0x4eeaf8, ios 0x2552e4;
 
-    void goToPage(int page, bool instant) = win 0x2ff3f0, imac 0x5a02b0, m1 0x4ef2b8;
+    void goToPage(int page, bool instant) = win 0x2ff3f0, imac 0x5a02b0, m1 0x4ef2b8, ios 0x255900;
     bool init(int unused) = win 0x2fda30, imac 0x59e680, m1 0x4ed844, ios 0x254168; 
     void onBack(cocos2d::CCObject* sender) = win 0x2ff5a0, imac 0x59f190, m1 0x4ee280, ios 0x254b84;
-    void onInfo(cocos2d::CCObject* sender) = win 0x2fe5c0, imac 0x59f200, m1 0x4ee2f4;
-    void onNext(cocos2d::CCObject* sender) = win 0x2ff3b0, imac 0x59f170, m1 0x4ee26c;
+    void onInfo(cocos2d::CCObject* sender) = win 0x2fe5c0, imac 0x59f200, m1 0x4ee2f4, ios 0x254c00;
+    void onNext(cocos2d::CCObject* sender) = win 0x2ff3b0, imac 0x59f170, m1 0x4ee26c, ios 0x254b70;
     void onPlay(cocos2d::CCObject* sender) = win 0x2ff670, imac 0x59fcf0, m1 0x4eed48, ios 0x25547c;
-    void onPrev(cocos2d::CCObject* sender) = win 0x2ff3d0, imac 0x59f150, m1 0x4ee258;
-    void onRefresh(cocos2d::CCObject* sender) = win 0x2fe700, imac 0x59f2b0, m1 0x4ee3b0;
+    void onPrev(cocos2d::CCObject* sender) = win 0x2ff3d0, imac 0x59f150, m1 0x4ee258, ios 0x254b5c;
+    void onRefresh(cocos2d::CCObject* sender) = win 0x2fe700, imac 0x59f2b0, m1 0x4ee3b0, ios 0x254c98;
     void playUnlockAnimation() = win 0x2fffb0, imac 0x5a0680, m1 0x4ef694, ios 0x255bf4;
     void setupGauntlets() = win 0x2feba0, imac 0x59f370, m1 0x4ee458, ios 0x254d40;
     void showUnlockGauntlet() = win inline, imac 0x5a0a50, m1 0x4efac4, ios inline;
-    void unblockPlay() = win 0x2ff550, imac 0x5a03a0, m1 0x4ef3ac;
+    void unblockPlay() = win 0x2ff550, imac 0x5a03a0, m1 0x4ef3ac, ios 0x2559f0;
     void unlockAnimationFinished() = win 0x3010b0, imac 0x5a0f60, m1 0x4f0020, ios 0x256420;
     void unlockAnimationStep2() = win 0x3005e0, imac 0x5a0cd0, m1 0x4efd3c, ios 0x2561a8;
     void unlockAnimationStep3() = win 0x3009b0, imac 0x5a0fb0, m1 0x4f005c, ios 0x25645c;
@@ -9673,12 +9673,12 @@ class GauntletSprite : cocos2d::CCNode {
 
     static GauntletSprite* create(GauntletType type, bool locked) = win inline, imac 0x37f480, m1 0x30a9f0, ios 0x2cfa20;
 
-    void addLockedSprite() = win 0x2fd2d0, imac 0x37fd90, m1 0x30b400;
-    void addNormalSprite() = win inline, imac 0x37fcc0, m1 0x30b304;
+    void addLockedSprite() = win 0x2fd2d0, imac 0x37fd90, m1 0x30b400, ios 0x2d008c;
+    void addNormalSprite() = win inline, imac 0x37fcc0, m1 0x30b304, ios 0x2cffa4;
     cocos2d::ccColor3B colorForType(GauntletType type) = win inline, imac 0x380150, m1 0x30b804, ios inline;
     bool init(GauntletType type, bool locked) = win inline, imac 0x37fc30, m1 0x30b270, ios 0x2cff28;
-    float luminanceForType(GauntletType type) = win inline, imac 0x37fff0, m1 0x30b740;
-    void toggleLockedSprite(bool locked) = win 0x2fd620, imac 0x37fb60, m1 0x30b19c;
+    float luminanceForType(GauntletType type) = win inline, imac 0x37fff0, m1 0x30b740, ios 0x2d028c;
+    void toggleLockedSprite(bool locked) = win 0x2fd620, imac 0x37fb60, m1 0x30b19c, ios 0x2cfedc;
 
     GauntletType m_gauntletType;
 }
@@ -11436,7 +11436,8 @@ class GJGameLevel : cocos2d::CCNode {
     int m_downloads;
     bool m_isEditable;
     bool m_gauntletLevel;
-    bool m_gauntletLevel2;
+    [[renamed_from(m_gauntletLevel2)]]
+    bool m_gauntletLevelUnlocked;
     int m_workingTime;
     int m_workingTime2;
     EditorBuildStats m_buildStats;
@@ -24795,14 +24796,14 @@ class SpritePartDelegate {
 class StarInfoPopup : FLAlertLayer {
     virtual ~StarInfoPopup() = win 0x5a3f0, imac 0x1fd040, m1 0x1ae6ac, ios 0x1c65ac;
 
-    static StarInfoPopup* create(int autos, int easies, int normals, int hards, int harders, int insanes, int dailies, int gauntlets, int maps, bool platformer) = win 0x55bf40, ios 0x231f64;
+    static StarInfoPopup* create(int autos, int easies, int normals, int hards, int harders, int insanes, int dailies, int gauntlets, int maps, bool platformer) = win 0x55bf40, imac 0x8a8860, m1 0x79b2e4, ios 0x231f64;
     static StarInfoPopup* createFromString(std::string str) = win 0x55b950, imac 0x8a4810, m1 0x7972f4, ios 0x22f488;
     static StarInfoPopup* createFromStringMoons(std::string str) = win 0x55bc70, imac 0x8a4aa0, m1 0x797554, ios 0x22f638;
 
     virtual void keyBackClicked() = win 0x99f90, imac 0x8a93b0, m1 0x79be54, ios 0x2328c8;
 
     bool init(int autos, int easies, int normals, int hards, int harders, int insanes, int dailies, int gauntlets, int maps, bool platformer) = win 0x55c090, imac 0x8a8aa0, m1 0x79b4b0, ios 0x232088;
-    void onClose(cocos2d::CCObject* sender) = win 0x99f60;
+    void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x8a9380, m1 0x79be18, ios 0x23288c;
 }
 
 [[link(android)]]
