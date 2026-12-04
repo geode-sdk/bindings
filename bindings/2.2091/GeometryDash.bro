@@ -618,13 +618,13 @@ class AdToolbox {
     static void enableBanner() = imac 0x99d00, m1 0x89f78;
     static void enableBannerNoRefresh() = imac 0x99cf0, m1 0x89f74;
     static bool hasCachedInterstitial() = imac 0x99d40, m1 0x89f88;
-    static bool hasCachedRewardedVideo() = imac 0x99d70, m1 0x89f98;
+    static bool hasCachedRewardedVideo() = imac 0x99d70, m1 0x89f98, ios 0x39560c;
     static bool isShowingAd() = imac 0x99d90, m1 0x89fa4;
     static void queueRefreshBanner() = imac 0x99ce0, m1 0x89f70;
     static void setupAds() = win inline, imac 0x99cd0, m1 0x89f6c, ios 0x395604;
     static void showDebug() = imac 0x99d80, m1 0x89fa0;
     static void showInterstitial() = imac 0x99d20, m1 0x89f80;
-    static void showRewardedVideo() = imac 0x99d50, m1 0x89f90;
+    static void showRewardedVideo() = imac 0x99d50, m1 0x89f90, ios 0x395608;
 }
 
 [[link(android)]]
@@ -6233,26 +6233,26 @@ class EndLevelLayer : GJDropDownLayer {
 
     void coinEnterFinished(cocos2d::CCPoint position) = win 0x2071c0, imac 0x4bc5a0, m1 0x4207bc, ios 0x3950b8;
     void coinEnterFinishedO(cocos2d::CCObject* sender) = win 0x207180, imac 0x4bc560, m1 0x420770, ios 0x39506c;
-    void currencyEnterFinished() = win 0x207830, imac 0x4bc790, m1 0x4209dc;
-    void diamondEnterFinished() = win 0x207ce0, imac 0x4bc890, m1 0x420ad0;
-    std::string getCoinString() = win 0x205c80, imac 0x4bab60, m1 0x41edc0;
-    const char* getEndText() = win 0x208110, imac 0x4bad90, m1 0x41f008;
-    void goEdit() = win 0x206640, imac 0x4bc130, m1 0x420388;
+    void currencyEnterFinished() = win 0x207830, imac 0x4bc790, m1 0x4209dc, ios 0x3952c0;
+    void diamondEnterFinished() = win 0x207ce0, imac 0x4bc890, m1 0x420ad0, ios 0x3953b0;
+    std::string getCoinString() = win 0x205c80, imac 0x4bab60, m1 0x41edc0, ios 0x39385c;
+    const char* getEndText() = win 0x208110, imac 0x4bad90, m1 0x41f008, ios 0x393a24;
+    void goEdit() = win 0x206640, imac 0x4bc130, m1 0x420388, ios 0x394ce0;
     bool init(PlayLayer* playLayer) = win inline, imac 0x4b8bb0, m1 0x41d1c4, ios inline;
-    void onDeathTracker(cocos2d::CCObject* sender) = win 0x205c40;
+    void onDeathTracker(cocos2d::CCObject* sender) = win 0x205c40, imac 0x4bb290, m1 0x41f578, ios 0x393f48;
     void onEdit(cocos2d::CCObject* sender) = win 0x206540, imac 0x4bb030, m1 0x41f304, ios 0x393ce0;
     void onEveryplay(cocos2d::CCObject* sender) = win inline, imac 0x4bc120, m1 0x420384, ios inline;
     void onHideLayer(cocos2d::CCObject* sender) = win 0x206710, imac 0x4bb2d0, m1 0x41f5ac, ios 0x393f7c;
-    void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x2059c0, imac 0x4bb220, m1 0x41f50c;
+    void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x2059c0, imac 0x4bb220, m1 0x41f50c, ios 0x393edc;
     void onMenu(cocos2d::CCObject* sender) = win 0x2063c0, imac 0x4baf40, m1 0x41f200, ios 0x393bf4;
     void onReplay(cocos2d::CCObject* sender) = win 0x2061b0, imac 0x4bae40, m1 0x41f0ec, ios 0x393ae8;
     void onRestartCheckpoint(cocos2d::CCObject* sender) = win 0x206800, imac 0x4bb0c0, m1 0x41f398, ios 0x393d70;
     void playCoinEffect(float duration) = win 0x206f30, imac 0x4bb8b0, m1 0x41fb80, ios 0x394500;
-    void playCurrencyEffect(float duration) = win 0x2074a0, imac 0x4bba50, m1 0x41fd10;
-    void playDiamondEffect(float duration) = win 0x207950, imac 0x4bbdb0, m1 0x420048;
-    void playEndEffect() = win 0x207e00, imac 0x4bc350, m1 0x420554;
-    void playStarEffect(float duration) = win 0x206a40, imac 0x4bb550, m1 0x41f828;
-    void starEnterFinished() = win 0x206de0, imac 0x4bc220, m1 0x420438;
+    void playCurrencyEffect(float duration) = win 0x2074a0, imac 0x4bba50, m1 0x41fd10, ios 0x394684;
+    void playDiamondEffect(float duration) = win 0x207950, imac 0x4bbdb0, m1 0x420048, ios 0x3949b0;
+    void playEndEffect() = win 0x207e00, imac 0x4bc350, m1 0x420554, ios 0x394e80;
+    void playStarEffect(float duration) = win 0x206a40, imac 0x4bb550, m1 0x41f828, ios 0x3941b8;
+    void starEnterFinished() = win 0x206de0, imac 0x4bc220, m1 0x420438, ios 0x394d68;
     void tryShowBanner(float dt) = imac 0x4bb390, m1 0x41f668;
 
     PlayLayer* m_playLayer;
@@ -9340,7 +9340,7 @@ class GameStatsManager : cocos2d::CCNode {
     void incrementStat(char const* key, int amount) = win 0x2da460, imac 0x2c660, m1 0x26974, ios 0x3ca194;
     bool isDailyRecall(int) = win 0x2e7080, imac 0x36fd0, m1 0x30cac, ios 0x3d0b78;
     bool isGauntletChestUnlocked(int id) = win inline, imac 0x3d280, m1 0x36d9c, ios 0x3d44a0;
-    bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc;
+    bool isGauntletUnlocked(int id) = win inline, imac 0x3e780, m1 0x383bc, ios 0x3d4ec4;
     bool isItemEnabled(UnlockType type, int id) = win inline, imac 0x3d8e0, m1 0x37494, ios 0x3d4738;
     bool isItemUnlocked(UnlockType type, int id) = win 0x2e9470, imac 0x30ff0, m1 0x2aaa8, ios 0x3cdb40;
     bool isPathChestUnlocked(int path) = win inline, imac 0x3e870, m1 0x384bc;
@@ -9605,7 +9605,7 @@ class GauntletNode : cocos2d::CCNode {
 
     void generateNode() = win 0x301280, imac 0x5a1490, m1 0x4f0574, ios 0x2568bc;
     bool init(GJMapPack* gauntlet) = win inline, imac 0x5a1440, m1 0x4f0520, ios 0x256868;
-    void onClaimReward() = win 0x302ef0, imac 0x5a05e0, m1 0x4ef5e0;
+    void onClaimReward() = win 0x302ef0, imac 0x5a05e0, m1 0x4ef5e0, ios 0x255b44;
     void onUnlock() = win inline, imac 0x5a0a80, m1 0x4efae4, ios 0x255f54;
     void showUnlockAnimation() = win inline, imac 0x5a0be0, m1 0x4efc50, ios 0x2560bc;
 
