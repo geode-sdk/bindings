@@ -7628,7 +7628,7 @@ class GameLevelManager : cocos2d::CCNode {
     TodoReturn getThreadPastMembers(int);
     cocos2d::CCArray* getThreadPendingInvites(int) = win 0x24e480;
     bool getThreads(int, std::string const&, int, std::string const&) = win 0x24a250, imac 0x572960, m1 0x4c53d0;
-    int getTimeLeft(char const* key, float length) = win 0x221e90, imac 0x54a950, m1 0x4a08c0;
+    int getTimeLeft(char const* key, float length) = win 0x221e90, imac 0x54a950, m1 0x4a08c0, ios 0xadd00;
     void getTopArtists(int page, int total) = win 0x239730, imac 0x566bd0, m1 0x4b9db4;
     const char* getTopArtistsKey(int page) = win inline, imac 0x566fa0, m1 0x4ba15c;
     const char* getUploadMessageKey(int accountID) = win inline, imac 0x569090, m1 0x4bc080, ios inline;
@@ -7652,9 +7652,9 @@ class GameLevelManager : cocos2d::CCNode {
     bool hasRatedDemon(int id) = win 0x2348a0;
     bool hasRatedLevelStars(int id) = win 0x2347c0;
     bool hasReportedLevel(int id);
-    void invalidateMessages(bool sent, bool reload) = win 0x23c1a0;
-    void invalidateRequests(bool sent, bool reload) = win 0x2586c0;
-    void invalidateUserList(UserListType type, bool reload) = win inline, imac 0x576120, m1 0x4c870c;
+    void invalidateMessages(bool sent, bool reload) = win 0x23c1a0, imac 0x569bf0, m1 0x4bcb80, ios 0xbfb94;
+    void invalidateRequests(bool sent, bool reload) = win 0x2586c0, imac 0x57ac30, m1 0x4ccd60, ios 0xca084;
+    void invalidateUserList(UserListType type, bool reload) = win inline, imac 0x576120, m1 0x4c870c, ios 0xc7534;
     bool isDeathDataFetched(int);
     bool isDLActive(char const* tag) = win 0x2219d0, imac 0x54a6a0, m1 0x4a05d0, ios 0xadbac;
     bool isFollowingUser(int id) = win 0x224320, imac 0x54e5f0, m1 0x4a41a4, ios 0xb06f4;
@@ -7669,7 +7669,7 @@ class GameLevelManager : cocos2d::CCNode {
     int likeFromLikeKey(char const* key) = win inline;
     void likeItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25a9b0, imac 0x57e6f0, m1 0x4d0554, ios 0xcbe3c;
     void limitSavedLevels() = win 0x222220, imac 0x54b5a0, m1 0x4a140c, ios 0xae3a4;
-    void makeTimeStamp(char const* key) = win 0x221c30, imac 0x54a1a0, m1 0x4a0050;
+    void makeTimeStamp(char const* key) = win 0x221c30, imac 0x54a1a0, m1 0x4a0050, ios 0xad8cc;
     void markGauntletsSeen() = imac 0x55dee0, m1 0x4b21d4;
     void markItemAsLiked(LikeItemType type, int id, bool liked, int parentID) = imac 0x57f110, m1 0x4d0e28;
     void markLevelAsDownloaded(int id) = win 0x233950;
@@ -7820,7 +7820,7 @@ class GameLevelManager : cocos2d::CCNode {
     void resetCommentTimersForLevelID(int id, CommentKeyType type) = win 0x23ff00, imac 0x56d430, m1 0x4c02b0, ios 0xc1f7c;
     void resetDailyLevelState(GJTimedLevelType type) = win inline, imac 0x580f50, m1 0x4d2bf0;
     void resetGauntlets() = win inline, imac 0x55e540, m1 0x4b2798;
-    void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88;
+    void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88, ios 0xbed90;
     void resetStoredUserList(UserListType type) = win 0x257e70;
     void resetTimerForKey(char const* key) = win 0x2220c0, imac 0x54ab80, m1 0x4a0b08, ios 0xade4c;
     void restoreItems() = imac 0x581030, m1 0x4d2cdc;
