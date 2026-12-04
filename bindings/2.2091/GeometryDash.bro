@@ -23990,14 +23990,14 @@ class ShareCommentLayer : FLAlertLayer, UploadActionDelegate, UploadPopupDelegat
 
     bool init(std::string title, int charLimit, CommentType type, int ID, std::string desc) = win 0x62de70, imac 0x6b1260, m1 0x5cae68, ios 0x26c62c;
     TodoReturn lockInput(std::string const&);
-    void onClear(cocos2d::CCObject* sender) = win 0x62f300, imac 0x6b2930, m1 0x5cc304;
-    void onClose(cocos2d::CCObject* sender) = win 0x62fa20, imac 0x6b29d0, m1 0x5cc3bc;
-    void onEmotes(cocos2d::CCObject* sender) = win 0x62ff20, imac 0x6b3070, m1 0x5cc9a0;
-    void onPercent(cocos2d::CCObject* sender) = win 0x62f370, imac 0x6b27a0, m1 0x5cc168;
+    void onClear(cocos2d::CCObject* sender) = win 0x62f300, imac 0x6b2930, m1 0x5cc304, ios 0x26d6ac;
+    void onClose(cocos2d::CCObject* sender) = win 0x62fa20, imac 0x6b29d0, m1 0x5cc3bc, ios 0x26d768;
+    void onEmotes(cocos2d::CCObject* sender) = win 0x62ff20, imac 0x6b3070, m1 0x5cc9a0, ios 0x26dcf0;
+    void onPercent(cocos2d::CCObject* sender) = win 0x62f370, imac 0x6b27a0, m1 0x5cc168, ios 0x26d5dc;
     void onShare(cocos2d::CCObject* sender) = win 0x62f470, imac 0x6b2a30, m1 0x5cc428, ios 0x26d7d4;
-    void updateCharCountLabel() = win 0x62fde0, imac 0x6b36f0, m1 0x5cd038;
+    void updateCharCountLabel() = win 0x62fde0, imac 0x6b36f0, m1 0x5cd038, ios 0x26e0a0;
     void updateDescText(std::string desc) = win 0x62fd70, imac 0x6b30e0, m1 0x5cc9f4, ios inline;
-    void updatePercentLabel() = win 0x62f390, imac 0x6b2870, m1 0x5cc238;
+    void updatePercentLabel() = win 0x62f390, imac 0x6b2870, m1 0x5cc238, ios 0x26d5ec;
 
     int m_charLimit;
     int m_itemID;
