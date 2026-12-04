@@ -19783,9 +19783,9 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
     void onMyLevels(cocos2d::CCObject* sender) = win 0x556820, imac 0x8a4030, m1 0x796b3c, ios 0x22efe8;
     void onMyLists(cocos2d::CCObject* sender) = win 0x5569a0, imac 0x8a4210, m1 0x796d08, ios 0x22f12c;
     void onMyStuff(cocos2d::CCObject* sender) = win 0x559560, imac 0x8a33f0, m1 0x796048, ios 0x22e764;
-    void onNextPage(cocos2d::CCObject* sender) = win 0x55a6d0, imac 0x8a5750, m1 0x798164;
+    void onNextPage(cocos2d::CCObject* sender) = win 0x55a6d0, imac 0x8a5750, m1 0x798164, ios 0x22feb8;
     void onNotifications(cocos2d::CCObject* sender) = win 0x559a90, imac 0x8a45a0, m1 0x797068, ios 0x22f2f0;
-    void onPrevPage(cocos2d::CCObject* sender) = win 0x55a6e0, imac 0x8a5730, m1 0x798158;
+    void onPrevPage(cocos2d::CCObject* sender) = win 0x55a6e0, imac 0x8a5730, m1 0x798158, ios 0x22feac;
     void onReportUser(cocos2d::CCObject* sender) = win 0x557840, imac 0x8a2ba0, m1 0x795828, ios 0x22e04c;
     void onRequests(cocos2d::CCObject* sender) = win 0x559870, imac 0x8a4510, m1 0x796fdc, ios 0x22f2cc;
     void onSendMessage(cocos2d::CCObject* sender) = win 0x556b10, imac 0x8a21c0, m1 0x794e80, ios 0x22d964;
@@ -19795,7 +19795,7 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
     void onUnblockUser(cocos2d::CCObject* sender) = win 0x557650, imac 0x8a2660, m1 0x7952c4, ios 0x22dd24;
     void onUpdate(cocos2d::CCObject* sender) = win 0x551c60, imac 0x89edc0, m1 0x792100, ios 0x22adf4;
     void setupAccountButtons() = win 0x5523c0, imac 0x8a1c20, m1 0x794914, ios 0x22d424;
-    void setupComments() = win 0x558640, imac 0x89ea50, m1 0x791d9c;
+    void setupComments() = win 0x558640, imac 0x89ea50, m1 0x791d9c, ios 0x22ab0c;
     void setupCommentsBrowser(cocos2d::CCArray* comments) = win 0x55a240, imac 0x89f0c0, m1 0x7923b0, ios 0x22b0a0;
     void toggleMainPageVisibility(bool visible) = win inline, imac 0x8a60f0, m1 0x798ac0, ios inline;
     TodoReturn unblockUser();
