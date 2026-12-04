@@ -19991,13 +19991,13 @@ class RateStarsLayer : FLAlertLayer, UploadPopupDelegate, UploadActionDelegate {
     virtual void uploadActionFailed(int id, int response) = win 0x55f180, imac 0x277d10, m1 0x21dd5c, ios 0x89360;
     virtual void onClosePopup(UploadActionPopup* popup) = win 0x55f240, imac 0x277e80, m1 0x21debc, ios 0x893f4;
 
-    CCMenuItemSpriteExtra* getStarsButton(int stars, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale) = win inline, ios inline;
+    CCMenuItemSpriteExtra* getStarsButton(int stars, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale) = win inline, imac 0x2777f0, m1 0x21d7dc, ios inline;
     bool init(int levelID, bool platformer, bool moderator) = win 0x55e4e0, imac 0x276dc0, m1 0x21ce04, ios 0x88978;
-    void onClose(cocos2d::CCObject* sender) = win 0x55f2c0, imac 0x277a40, m1 0x21da30;
-    void onFeature(cocos2d::CCObject* sender) = win 0x55ecc0, imac 0x277a10, m1 0x21da18;
-    void onRate(cocos2d::CCObject* sender) = win 0x55eef0, imac 0x277a90, m1 0x21da8c;
+    void onClose(cocos2d::CCObject* sender) = win 0x55f2c0, imac 0x277a40, m1 0x21da30, ios 0x89150;
+    void onFeature(cocos2d::CCObject* sender) = win 0x55ecc0, imac 0x277a10, m1 0x21da18, ios 0x89138;
+    void onRate(cocos2d::CCObject* sender) = win 0x55eef0, imac 0x277a90, m1 0x21da8c, ios 0x891ac;
     void onToggleCoins(cocos2d::CCObject* sender) = win inline, imac 0x277bd0, m1 0x21dbc4, ios inline;
-    void selectRating(cocos2d::CCObject* sender) = win 0x55ecf0;
+    void selectRating(cocos2d::CCObject* sender) = win 0x55ecf0, imac 0x2778c0, m1 0x21d8a4, ios 0x88fd4;
 
     bool m_uploadFinished;
     bool m_moderator;
