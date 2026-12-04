@@ -28,6 +28,13 @@ bool GameLevelOptionsLayer::init(GJGameLevel* level) {
     this->postSetup();
     return true;
 }
+
+void GameLevelOptionsLayer::toggleLDM() {
+    m_level->m_lowDetailModeToggled = !m_level->m_lowDetailModeToggled;
+    if (auto button = this->getToggleButton(1)) {
+        button->toggle(m_level->m_lowDetailModeToggled);
+    }
+}
 #endif
 
 #if defined(GEODE_IS_IOS)

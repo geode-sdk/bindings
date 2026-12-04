@@ -8074,14 +8074,14 @@ class GameLevelManager : cocos2d::CCNode {
 class GameLevelOptionsLayer : GJOptionsLayer, FLAlertLayerProtocol {
     virtual ~GameLevelOptionsLayer() = win 0x399cc0, imac 0x29f450, m1 0x24292c, ios 0x37f710;
 
-    static GameLevelOptionsLayer* create(GJGameLevel* level) = win 0x3aa2b0, ios 0x37f748;
+    static GameLevelOptionsLayer* create(GJGameLevel* level) = win 0x3aa2b0, imac 0x29f7c0, m1 0x242b5c, ios 0x37f748;
 
     virtual void setupOptions() = win 0x3aa5f0, imac 0x29fb20, m1 0x242e88, ios 0x37f9ac;
     virtual void didToggle(int tag) = win 0x3aa720, imac 0x29fc40, m1 0x242f9c, ios 0x37fac0;
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x3aa9b0, imac 0x2a0220, m1 0x243404, ios 0x37fcd8;
 
-    bool init(GJGameLevel* level) = win inline, ios 0x37f81c;
-    TodoReturn toggleLDM() = imac 0x2a00c0, m1 0x243324;
+    bool init(GJGameLevel* level) = win inline, imac 0x29f920, m1 0x242c78, ios 0x37f81c;
+    void toggleLDM() = win inline, imac 0x2a00c0, m1 0x243324, ios 0x37fc80;
 
     GJGameLevel* m_level;
 }
