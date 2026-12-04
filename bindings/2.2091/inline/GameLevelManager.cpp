@@ -505,6 +505,10 @@ bool GameLevelManager::hasDailyStateBeenLoaded(GJTimedLevelType type) {
     return false;
 }
 
+bool GameLevelManager::hasNewGauntlets() {
+    return m_lastSeenGauntletCount < m_currentGauntletCount;
+}
+
 void GameLevelManager::invalidateUserList(UserListType type, bool reload) {
     this->resetStoredUserList(type);
     if (reload && m_userListDelegate) m_userListDelegate->forceReloadList(type);
@@ -574,6 +578,10 @@ int GameLevelManager::likeFromLikeKey(char const* key) {
         parts->addObject(cocos2d::CCString::create(keyStr.substr(start)));
     }
     return parts->count() > 4 ? atoi(static_cast<cocos2d::CCString*>(parts->objectAtIndex(3))->getCString()) : 0;
+}
+
+void GameLevelManager::markGauntletsSeen() {
+    m_lastSeenGauntletCount = m_currentGauntletCount;
 }
 
 void GameLevelManager::markLevelAsRatedDemon(int id) {
