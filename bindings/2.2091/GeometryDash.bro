@@ -8676,7 +8676,7 @@ class GameObject : CCSpritePlus {
     void addToOpacityGroup(int group) = win inline, imac 0x68ff60, m1 0x5b0170;
     void addToTempOffset(double offsetX, double offsetY) = win inline, imac 0x68d2a0, m1 0x5ad3e8, ios 0x2f8220;
     void assignUniqueID() = win inline, imac 0x673970, m1 0x5a6c20, ios 0x2f1f0c;
-    bool belongsToGroup(int group) = win inline, imac 0x68fd70, m1 0x5aff9c;
+    bool belongsToGroup(int group) = win inline, imac 0x68fd70, m1 0x5aff9c, ios 0x2fa758;
     void calculateOrientedBox() = win inline, imac 0x69b260, m1 0x5b9330;
     bool canChangeCustomColor() = win inline, imac 0x69b750, m1 0x5b97fc;
     bool canChangeMainColor() = win inline, imac 0x69b780, m1 0x5b9830;
