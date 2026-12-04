@@ -7821,7 +7821,7 @@ class GameLevelManager : cocos2d::CCNode {
     void resetDailyLevelState(GJTimedLevelType type) = win inline, imac 0x580f50, m1 0x4d2bf0;
     void resetGauntlets() = win inline, imac 0x55e540, m1 0x4b2798;
     void resetStoredUserInfo(int id) = win inline, imac 0x567d40, m1 0x4bae88, ios 0xbed90;
-    void resetStoredUserList(UserListType type) = win 0x257e70;
+    void resetStoredUserList(UserListType type) = win 0x257e70, imac 0x5764c0, m1 0x4c8ab0, ios 0xc7830;
     void resetTimerForKey(char const* key) = win 0x2220c0, imac 0x54ab80, m1 0x4a0b08, ios 0xade4c;
     void restoreItems() = imac 0x581030, m1 0x4d2cdc;
     GJRewardItem* rewardItemFromResponse(std::string const&, int&) = win 0x25c620;
