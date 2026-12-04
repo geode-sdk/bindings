@@ -299,6 +299,30 @@ void LevelEditorLayer::forceShowSelectedObjects(bool show) {
     }
 }
 
+void LevelEditorLayer::updateToggledGroups() {
+    for (int i = 0; i < 10000; i++) {
+        if (m_toggledGroupStates[i] == 0) continue;
+        
+        CCArray* group = m_groups[i];
+        if (group && m_toggledGroups[i] == m_effectManager->isGroupEnabled(i)) {
+
+            bool wasToggled = m_toggledGroups[i];
+            m_toggledGroups[i] = !wasToggled;
+
+            for (auto* obj : geode::cocos::CCArrayExt<GameObject>(group)) {
+                if (!obj) break; // break to match CCARRAY_FOREACH
+                if (!obj->m_isSpawnOrderTrigger) {
+                    if (wasToggled)
+                        obj->groupWasEnabled();
+                    else
+                        obj->groupWasDisabled();
+                }
+            }
+        }
+        m_toggledGroupStates[i]--;
+    }
+}
+
 cocos2d::CCArray* LevelEditorLayer::getAllObjects() {
     return m_objects;
 }
