@@ -11549,7 +11549,8 @@ class GJGameLevel : cocos2d::CCNode {
     std::string m_startPosDeathCounts; //k135
     std::string m_currentSessionAttempts; //k136
     std::string m_startPosAttemptHistory; //k137
-    int m_firstPlayedUnix; //k138
+    [[renamed_from(m_firstPlayedUnix)]]
+    int m_sessionStartUnix; //k138, is reset by rollSession
     int m_lastExitedUnix; //k139
     int m_sessionPlayTime; //k142
     int m_totalPlayTime; //k143
