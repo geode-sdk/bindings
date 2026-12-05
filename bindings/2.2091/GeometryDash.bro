@@ -3469,14 +3469,14 @@ class CurrencyRewardLayer : cocos2d::CCLayer {
     void createObjects(CurrencySpriteType type, int count, cocos2d::CCPoint position, float time) = win inline, imac 0x88aff0, m1 0x77f894, ios 0x3be0e4;
     void createObjectsFull(CurrencySpriteType type, int count, cocos2d::CCSprite* sprite, cocos2d::CCPoint position, float time) = win 0x13bc80, imac 0x88b090, m1 0x77f958, ios 0x3be1a8;
     void createUnlockObject(cocos2d::CCSprite* sprite, cocos2d::CCPoint position, float time) = win inline, imac 0x88b040, m1 0x77f8fc, ios 0x3be14c;
-    void incrementCount(int count) = win inline;
-    void incrementDiamondsCount(int count) = win inline;
-    void incrementMoonsCount(int count) = win inline;
-    void incrementSpecialCount1(int count) = win inline;
-    void incrementSpecialCount2(int count) = win inline;
-    void incrementStarsCount(int count) = win inline;
+    void incrementCount(int count) = win inline, imac 0x88c520, m1 0x780bb8, ios 0x3bf23c;
+    void incrementDiamondsCount(int count) = win inline, imac 0x88c9a0, m1 0x780fa8, ios 0x3bf560;
+    void incrementMoonsCount(int count) = win inline, imac 0x88c820, m1 0x780e58, ios 0x3bf454;
+    void incrementSpecialCount1(int count) = win inline, imac 0x88cca0, m1 0x781248, ios 0x3bf778; // keys
+    void incrementSpecialCount2(int count) = win inline, imac 0x88cb20, m1 0x7810f8, ios 0x3bf66c; // shards
+    void incrementStarsCount(int count) = win inline, imac 0x88c6a0, m1 0x780d08, ios 0x3bf348;
     bool init(int orbs, int stars, int moons, int diamonds, CurrencySpriteType demonKey, int keyCount, CurrencySpriteType shardType, int shardsCount, cocos2d::CCPoint position, CurrencyRewardType rewardType, float yOffset, float time) = win 0x139e00, imac 0x888ec0, m1 0x77d7ec, ios 0x3bc4ec;
-    void pulseSprite(cocos2d::CCSprite* sprite) = win 0x13d380, imac 0x88ce20, m1 0x781398;
+    void pulseSprite(cocos2d::CCSprite* sprite) = win 0x13d380, imac 0x88ce20, m1 0x781398, ios 0x3bf884;
 
     CurrencyRewardDelegate* m_delegate;
     cocos2d::CCArray* m_objects;
@@ -15017,9 +15017,9 @@ class LevelAreaLayer : cocos2d::CCLayer, DialogDelegate {
 
 [[link(android)]]
 class LevelBadgePopup : FLAlertLayer, LevelManagerDelegate {
-    virtual ~LevelBadgePopup() = win 0xd3380, ios 0x502500, imac 0x93b7a0, m1 0x81c850;
+    virtual ~LevelBadgePopup() = win 0xd3380, imac 0x93b7a0, m1 0x81c850, ios 0x502500;
 
-    static LevelBadgePopup* create(int id, bool isList) = win 0xe5d70;
+    static LevelBadgePopup* create(int id, bool isList) = win 0xe5d70, imac 0x93b920, m1 0x81c94c, ios 0x501714;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0xe6890, imac 0x93c200, m1 0x81d24c, ios 0x502ce4;
     virtual void keyBackClicked() = win 0x99f90, imac 0x93c380, m1 0x81d414, ios 0x502e00;
@@ -15028,9 +15028,9 @@ class LevelBadgePopup : FLAlertLayer, LevelManagerDelegate {
     virtual void loadLevelsFailed(char const* key, int type) = win 0xe6350, imac 0x93c020, m1 0x81d058, ios 0x502b38;
 
     // GJLevelList or GJGameLevel
-    void buildCell(cocos2d::CCObject* levelContainer) = win 0xe6510, ios 0x502914;
-    bool init(int id, bool isList) = win 0xe5ed0;
-    void onClose(cocos2d::CCObject* sender);
+    void buildCell(cocos2d::CCObject* levelContainer) = win 0xe6510, imac 0x93bdc0, m1 0x81ce34, ios 0x502914;
+    bool init(int id, bool isList) = win 0xe5ed0, imac inline, m1 inline, ios 0x502538;
+    void onClose(cocos2d::CCObject* sender) = inline;
 
     int m_id;
     bool m_isList;
