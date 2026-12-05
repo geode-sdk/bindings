@@ -1,5 +1,6 @@
 #include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/binding/LevelTools.hpp>
+#include <Geode/mapping/ZipUtils.hpp>
 
 void GJGameLevel::setAttempts(int attempts) {
     m_attempts = attempts;
