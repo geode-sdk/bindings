@@ -83,6 +83,12 @@ bool GJGameLevel::shouldCheatReset() {
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
+void GJGameLevel::ensureSessionLog() {
+    if (!m_compressedSessionLog.empty() && m_sessionLog.empty()) {
+        m_sessionLog = cocos2d::ZipUtils::decompressString(m_compressedSessionLog, false, 0);
+    }
+}
+
 GJGameLevel* GJGameLevel::create() {
 	auto ret = new GJGameLevel();
     if (ret->init()) {

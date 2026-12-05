@@ -11350,7 +11350,7 @@ class GJGameLevel : cocos2d::CCNode {
     bool dtParseGlobalBlob(std::string const& blob, std::vector<int>& outMarkers) = win 0x265950;
     void dtSetCells(std::vector<int> const& localCells) = imac 0x585fb0, m1 0x4d7350;
     GJGameLevel* duplicate() = win 0x263800, imac 0x582c00, m1 0x4d46e4, ios 0xce280;
-    void ensureSessionLog();
+    void ensureSessionLog() = win inline, imac 0x587120, m1 0x4d8364, ios 0xd0e20;
     std::string generateAutoSaveUID();
     std::string generateSettingsString() = win inline, imac 0x5844b0, m1 0x4d5b90, ios inline;
     std::string getAudioFileName() = win 0x264790, imac 0x5842c0, m1 0x4d5978, ios 0xcf1d4;
