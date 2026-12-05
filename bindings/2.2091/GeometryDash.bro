@@ -15019,7 +15019,7 @@ class LevelAreaLayer : cocos2d::CCLayer, DialogDelegate {
 class LevelBadgePopup : FLAlertLayer, LevelManagerDelegate {
     virtual ~LevelBadgePopup() = win 0xd3380, imac 0x93b7a0, m1 0x81c850, ios 0x502500;
 
-    static LevelBadgePopup* create(int id, bool isList) = win 0xe5d70, imac 0x93b920, m1 0x81c94c, ios 0x501714;
+    static LevelBadgePopup* create(int id, bool isList) = win 0xe5d70, imac 0x93a510, m1 0x81b838, ios 0x501714;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0xe6890, imac 0x93c200, m1 0x81d24c, ios 0x502ce4;
     virtual void keyBackClicked() = win 0x99f90, imac 0x93c380, m1 0x81d414, ios 0x502e00;
@@ -15029,8 +15029,8 @@ class LevelBadgePopup : FLAlertLayer, LevelManagerDelegate {
 
     // GJLevelList or GJGameLevel
     void buildCell(cocos2d::CCObject* levelContainer) = win 0xe6510, imac 0x93bdc0, m1 0x81ce34, ios 0x502914;
-    bool init(int id, bool isList) = win 0xe5ed0, imac inline, m1 inline, ios 0x502538;
-    void onClose(cocos2d::CCObject* sender) = inline;
+    bool init(int id, bool isList) = win 0xe5ed0, imac 0x93b920, m1 0x81c94c, ios 0x502538;
+    void onClose(cocos2d::CCObject* sender) = win inline, imac 0x93bd90, m1 0x81cdf8, ios inline;
 
     int m_id;
     bool m_isList;
