@@ -7647,7 +7647,7 @@ class GameLevelManager : cocos2d::CCNode {
     bool hasLikedAccountItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70, imac 0x57f970, m1 0x4d173c, ios 0xcc95c;
     bool hasLikedItem(LikeItemType type, int id, bool liked, int parentID) = win 0x25bd70, imac 0x57f870, m1 0x4d1634, ios 0xcc8d0;
     bool hasLikedItemFullCheck(LikeItemType, int, int) = win 0x25bce0, imac 0x57f080, m1 0x4d0d7c, ios 0xcc360;
-    bool hasNewDaily(GJTimedLevelType);
+    bool hasNewDaily(GJTimedLevelType) = win inline, imac 0x55de30, m1 0x4b2130, ios 0xb8fe0;
     bool hasNewGauntlets() = win inline, imac 0x55de80, m1 0x4b2188, ios 0xb9028;
     bool hasRatedDemon(int id) = win 0x2348a0;
     bool hasRatedLevelStars(int id) = win 0x2347c0;

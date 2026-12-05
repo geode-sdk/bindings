@@ -505,6 +505,13 @@ bool GameLevelManager::hasDailyStateBeenLoaded(GJTimedLevelType type) {
     return false;
 }
 
+bool GameLevelManager::hasNewDaily(GJTimedLevelType type) {
+    if (type == GJTimedLevelType::Daily) return m_currentWeeklyID > m_lastSeenWeeklyID;
+    if (type == GJTimedLevelType::Weekly) return m_currentWeeklyID > m_lastSeenWeeklyID;
+    if (type == GJTimedLevelType::Event) return m_currentEventID > m_lastSeenEventID;
+    return false;
+}
+
 bool GameLevelManager::hasNewGauntlets() {
     return m_lastSeenGauntletCount < m_currentGauntletCount;
 }
