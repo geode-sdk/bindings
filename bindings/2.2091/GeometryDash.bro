@@ -14167,7 +14167,7 @@ class HardStreak : cocos2d::CCDrawNode {
     void firstSetup() = win inline, ios 0x65fe0;
     double normalizeAngle(double angle) = win inline, imac 0x65330, m1 0x5e0e4, ios inline;
     cocos2d::CCPoint quadCornerOffset(cocos2d::CCPoint start, cocos2d::CCPoint end, float width) = win inline, imac 0x65250, m1 0x5dfcc;
-    void reset() = win inline, imac 0x64db0, m1 0x5db98;
+    void reset() = win inline, imac 0x64db0, m1 0x5db98, ios 0x667ec;
     void resumeStroke() = win inline, imac 0x64d50, m1 0x5db50, ios 0x667a4;
     void scheduleAutoUpdate() = win inline, imac 0x641b0, m1 0x5d1cc;
     void stopStroke() = win 0x3bfb20, imac 0x64d70, m1 0x5db5c, ios 0x667b0;
