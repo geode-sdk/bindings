@@ -2154,7 +2154,7 @@ class CCSpriteWithHue : cocos2d::CCSprite {
     void setCustomLuminance(float r, float g, float b) = win inline, imac 0x6c3a00, m1 0x5dc2fc, ios inline;
     void setEvenLuminance(float luminance) = win inline, imac 0x6c39d0, m1 0x5dc2dc, ios 0x238a44;
     void setHue(float hue) = win inline, imac 0x6c33f0, m1 0x5dbddc, ios inline;
-    void setHueDegrees(float degrees) = win inline, imac 0x6c3980, m1 0x5dc28c;
+    void setHueDegrees(float degrees) = win inline, imac 0x6c3980, m1 0x5dc28c, ios 0x238a00;
     void setLuminance(float luminance) = win inline, imac 0x6c3410, m1 0x5dbde4;
     void setupDefaultSettings() = win inline, imac 0x6c30e0, m1 0x5dba90, ios inline;
     void updateColorMatrix() = win 0x4ca60, imac 0x6c34f0, m1 0x5dbecc;
@@ -7487,7 +7487,7 @@ class GameLevelManager : cocos2d::CCNode {
     cocos2d::CCArray* createAndGetEditorSoundConfigs(std::string) = win 0x230750;
     cocos2d::CCArray* createAndGetLevelComments(std::string, int, CommentKeyType) = win inline, imac 0x56a660, m1 0x4bd578, ios 0xc0260;
     cocos2d::CCArray* createAndGetLevelLists(std::string str) = win 0x21e6a0, imac 0x542ee0, m1 0x499834;
-    cocos2d::CCArray* createAndGetLevels(std::string str) = win 0x21e130;
+    cocos2d::CCArray* createAndGetLevels(std::string str) = win 0x21e130, imac 0x540a10, m1 0x497830, ios 0xa7ae8;
     cocos2d::CCArray* createAndGetMapPacks(std::string str) = win 0x21e970, imac 0x543950, m1 0x49a294, ios 0xa9970;
     cocos2d::CCArray* createAndGetScores(std::string str, GJScoreType type) = win 0x21ec40, imac 0x5445a0, m1 0x49ada8, ios 0xaa0a0;
     GJGameLevel* createNewLevel() = win 0x21bff0, imac 0x53e200, m1 0x495280, ios 0xa6390;
@@ -7776,7 +7776,7 @@ class GameLevelManager : cocos2d::CCNode {
     void onUpdateEditorSoundDescriptionCompleted(std::string, std::string) = win 0x230390, imac 0x530a80, m1 0x489378, ios 0x9ee54;
     void onUpdateLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524b30, m1 0x47df1c;
     void onUpdateThreadCompleted(std::string, std::string) = win 0x252fe0, imac 0x53a950, m1 0x491ed8, ios 0xa42e0;
-    void onUpdateUserScoreCompleted(std::string response, std::string tag) = win 0x237d70, imac 0x5250a0, m1 0x47e4cc;
+    void onUpdateUserScoreCompleted(std::string response, std::string tag) = win 0x237d70, imac 0x5250a0, m1 0x47e4cc, ios 0x97cfc;
     void onUploadCommentCompleted(std::string response, std::string tag) = win 0x23ed90, imac 0x526030, m1 0x47f3c8;
     void onUploadDeathDataCompleted(std::string, std::string) = win 0x227360, imac 0x522ac0, m1 0x47c298, ios 0x966e8;
     void onUploadEditorSoundCompleted(std::string, std::string) = imac 0x52fd80, m1 0x4887d4, ios 0x9e748;
@@ -7859,7 +7859,7 @@ class GameLevelManager : cocos2d::CCNode {
     void storeUserMessage(GJUserMessage* message) = win inline, imac 0x567d80, m1 0x4baea0, ios inline;
     void storeUserMessageReply(int id, GJUserMessage* message) = win inline, imac 0x567dc0, m1 0x4baec0;
     void storeUserName(int userID, int accountID, std::string userName) = win 0x21d580, imac 0x53ffb0, m1 0x496ef0, ios 0xa74d4;
-    void storeUserNames(std::string usernameString) = win 0x21d240, imac 0x53f7e0, m1 0x4966c4;
+    void storeUserNames(std::string usernameString) = win 0x21d240, imac 0x53f7e0, m1 0x4966c4, ios 0xa70c4;
     void submitUserInfo() = win 0x260b20, imac 0x564c20, m1 0x4b8294;
     bool suggestLevelStars(int, int, int, bool, int) = win 0x2352d0;
     void syncFollowing() = win 0x251520, imac 0x5768a0, m1 0x4c8eb8;
