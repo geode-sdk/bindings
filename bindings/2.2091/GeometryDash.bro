@@ -6187,12 +6187,12 @@ class EmoteSprite : cocos2d::CCSprite {
     virtual ~EmoteSprite() = win 0x7e780, imac 0x8e100, m1 0x8357c, ios 0x17c08;
     EmoteSprite() = win inline, ios inline;
 
-    static EmoteSprite* createWithDef(EmoteDef const*) = win 0x7F0E0, ios 0x4dc4fc;
+    static EmoteSprite* createWithDef(EmoteDef const*) = win 0x7F0E0, imac 0x904430, m1 0x7eb420, ios 0x4dc4fc;
     static EmoteSprite* createWithName(std::string const&) = win 0x7f1e0, m1 0x7eb598, imac 0x904590, ios 0x4dc61c;
 
     static void attachToLabel(cocos2d::CCLabelBMFont* label, cocos2d::CCNode* parent, std::vector<EmoteToken> const& tokens, float heightFactor) = win 0x80140, ios 0x4dcfb8;
     static EmoteDef* defForName(std::string const& name) = win 0x7EFA0, imac 0x9042c0, m1 0x7eb1e0, ios 0x4dc380;
-    static std::string translateUnicodeEmoji(std::string const& text) = win 0x7F330, ios 0x4dc788;
+    static std::string translateUnicodeEmoji(std::string const& text) = win 0x7F330, imac 0x904730, m1 0x7eb704, ios 0x4dc788;
     static float heightFactor() = win inline;
     static float jumboMaxAspect() = win inline;
     static float jumboMultiScale() = win inline;
@@ -6209,7 +6209,7 @@ class EmoteSprite : cocos2d::CCSprite {
     virtual void setColor(cocos2d::ccColor3B const& color) = win 0x3f5c0, ios 0x4dc780, m1 0x7eb6fc, imac 0x904710;
 
     bool initWithDef(EmoteDef const*) = win inline, ios 0x4dc590;
-    static int parseTokens(std::string const&, std::vector<EmoteToken>*, int) = win 0x7F9B0, ios 0x4dca3c;
+    static int parseTokens(std::string const&, std::vector<EmoteToken>*, int) = win 0x7F9B0, imac 0x904a70, m1 0x7eba38, ios 0x4dca3c;
     static std::string replaceTokens(std::string const&, std::vector<EmoteToken>&, float) = win 0x7FFA0, ios 0x4dcd5c;
 
 
