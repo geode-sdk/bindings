@@ -1857,14 +1857,14 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
 }
 
 class cocos2d::CCKeyboardHandler : cocos2d::CCObject {
-    virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10;
+    virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10, ios 0x2b3418;
 
-    static cocos2d::CCKeyboardHandler* handlerWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bcd0, m1 0x3a2f80;
+    static cocos2d::CCKeyboardHandler* handlerWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bcd0, m1 0x3a2f80, ios 0x2b34cc;
 
     virtual bool initWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc80, m1 0x3a2f2c, ios 0x2b3484;
 
     cocos2d::CCKeyboardDelegate* getDelegate() = imac 0x42bae0, m1 0x3a2db0, ios 0x2b3410;
-    void setDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc10, m1 0x3a2ec0;
+    void setDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc10, m1 0x3a2ec0, ios inline;
 }
 
 [[link(win, android)]]
