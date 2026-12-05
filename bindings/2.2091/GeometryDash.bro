@@ -18513,7 +18513,7 @@ class PlatformFileDelegate {
 [[link(android), depends(cocos2d::CCPoint)]]
 class PlatformToolbox {
     static void activateGameCenter() = win inline, imac 0x4bce00, m1 0x420ef4;
-    static bool copyToClipboard(std::string str) = win 0x8bc20, imac 0x4bdc30, m1 0x421af0;
+    static bool copyToClipboard(std::string str) = win 0x8bc20, imac 0x4bdc30, m1 0x421af0, ios 0x1f965c;
     static bool doesFileExist(std::string path) = win inline, imac 0x4bd450, m1 0x421400;
     static void downloadAndSavePromoImage(std::string url, std::string path) = win inline, imac 0x4bd540, m1 0x4214b8, ios inline;
     static void gameDidSave() = win inline;
