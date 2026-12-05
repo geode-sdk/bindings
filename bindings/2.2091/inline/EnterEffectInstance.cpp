@@ -48,7 +48,7 @@ EnterEffectInstance::EnterEffectInstance(EnterEffectObject* object, int targetID
     m_reversed = false;
     m_targetID = targetID;
     m_centerID = centerID;
-    m_unkFloat3 = unknown;
+    m_startOrder = unknown;
     m_easeIndex = 0;
     m_paused = false;
     m_paused2 = false;

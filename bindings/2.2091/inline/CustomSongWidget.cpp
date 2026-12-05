@@ -33,10 +33,10 @@ CustomSongWidget::CustomSongWidget() {
     m_isInCell = false;
     m_playbackDelegate = nullptr;
     m_hasLibrarySongs = false;
-    m_hasSFX = false;
+    m_hasMultiAssets = false;
     m_usageBtn = nullptr;
     m_showUsageBtn = false;
-    m_unkBool2 = false;
+    m_hasUndownloadedAssets = false;
     m_totalBytes = 0;
 }
 #endif

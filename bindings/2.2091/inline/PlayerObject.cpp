@@ -28,14 +28,14 @@ PlayerObject::PlayerObject() {
     m_lastCollisionTop = -1;
     m_lastCollisionLeft = -1;
     m_lastCollisionRight = -1;
-    m_unk50C = -1;
-    m_unk510 = -1;
+    m_prevCollisionBottom = -1;
+    m_prevCollisionTop = -1;
     new (&m_rotateObjectsRelated) decltype(m_rotateObjectsRelated)();
     new (&m_potentialSlopeMap) decltype(m_potentialSlopeMap)();
     m_rotateSpeed = 1.0f;
     new (&m_usedRings) decltype(m_usedRings)();
     m_playerSpeed = 0.9f;
-    m_platformerVelocityRelated = 1.0f;
+    m_decelerationRamp = 1.0f;
     new (&m_touchedRings) decltype(m_touchedRings)();
     m_gravityMod = 1.0f;
     new (&m_touchedForceIds) decltype(m_touchedForceIds)();
@@ -184,7 +184,7 @@ void PlayerObject::spawnCircle2() {
 void PlayerObject::specialGroundHit() {
     this->setYVelocity(this->flipMod() * -5, 47);
     if (!m_isBall && !this->isFlying()) this->stopRotation(false, 21);
-    m_maybeSpriteRelated = true;
+    m_specialGroundHit = true;
 }
 
 void PlayerObject::speedDown() {
@@ -238,11 +238,11 @@ void PlayerObject::unrotatePreSlopeObjects() {
 
 void PlayerObject::updateJumpVariables() {
     m_stateJumpBuffered = m_jumpBuffered;
-    m_stateRingJump2 = m_stateRingJump;
+    m_statePreJump = m_stateRingJump;
     m_touchedRing = false;
     m_touchedCustomRing = false;
     m_touchedGravityPortal = false;
-    m_maybeTouchedBreakableBlock = false;
+    m_brokeBlockSincePress = false;
 }
 
 void PlayerObject::updateLastGroundObject(GameObject* object) {
@@ -373,9 +373,9 @@ void PlayerObject::hardFlipGravity() {
 
 bool PlayerObject::isBoostValid(float yVelocity) {
     if (m_isUpsideDown) {
-        if (m_isCurrentSlopeTop || !m_slopeFlipGravityRelated) return m_yVelocity > yVelocity;
+        if (m_isCurrentSlopeTop || !m_slopeIsDownhill) return m_yVelocity > yVelocity;
     }
-    else if (m_isCurrentSlopeTop && m_slopeFlipGravityRelated) {
+    else if (m_isCurrentSlopeTop && m_slopeIsDownhill) {
         return m_yVelocity > yVelocity;
     }
     return m_yVelocity < yVelocity;
@@ -442,26 +442,26 @@ void PlayerObject::modeDidChange() {
 }
 
 void PlayerObject::performSlideCheck() {
-    if (m_currentSlope2 && (m_isOnSlope || m_wasOnSlope) && !m_maybeUpsideDownSlope && !m_currentSlope2->m_isGripSlope && std::abs(m_slopeAngle * (180.f / M_PI)) > 40.f) {
-        auto movingLeft = m_platformerMovingLeft;
-        auto movingRight = m_platformerMovingRight;
+    if (m_currentSlope2 && (m_isOnSlope || m_wasOnSlope) && !m_slopeResnapped && !m_currentSlope2->m_isGripSlope && std::abs(m_slopeAngle * (180.f / M_PI)) > 40.f) {
+        auto movingLeft = m_forcedSlideLeft;
+        auto movingRight = m_forcedSlideRight;
         if (m_slopeSlidingMaybeRotated) {
-            m_platformerMovingLeft = !m_isUpsideDown;
-            m_platformerMovingRight = m_isUpsideDown;
+            m_forcedSlideLeft = !m_isUpsideDown;
+            m_forcedSlideRight = m_isUpsideDown;
         }
         else {
-            m_platformerMovingLeft = m_isUpsideDown;
-            m_platformerMovingRight = !m_isUpsideDown;
+            m_forcedSlideLeft = m_isUpsideDown;
+            m_forcedSlideRight = !m_isUpsideDown;
         }
-        if (m_platformerMovingLeft != movingLeft || m_platformerMovingRight != movingRight) {
+        if (m_forcedSlideLeft != movingLeft || m_forcedSlideRight != movingRight) {
             m_changedDirectionsTime = m_totalTime;
         }
-        m_maybeChangedDirectionAngle = std::abs(m_slopeAngle * (180.f / M_PI));
-        m_maybeGoingCorrectSlopeDirection = true;
+        m_slideSlopeAngle = std::abs(m_slopeAngle * (180.f / M_PI));
+        m_forcedSlopeSlide = true;
     }
     else {
-        m_platformerMovingLeft = false;
-        m_platformerMovingRight = false;
+        m_forcedSlideLeft = false;
+        m_forcedSlideRight = false;
     }
 }
 
@@ -484,7 +484,7 @@ void PlayerObject::playBurstEffect() {
 }
 
 void PlayerObject::playerTeleported() {
-    m_isOnGround2 = false;
+    m_touchingGround = false;
     m_lastGroundedPos = cocos2d::CCPoint { 0.f, 0.f };
     this->placeStreakPoint();
 }
@@ -502,12 +502,12 @@ void PlayerObject::preCollision() {
     m_collidedRightMinX = 0.0;
     m_wasOnSlope = m_isOnSlope;
     m_isOnSlope = false;
-    m_isOnGround4 = m_isOnGround2;
-    if (m_isOnGround2 && !m_platformerMovingLeft && !m_platformerMovingRight && m_maybeSlidingTime > 0) {
-        m_maybeSlidingTime = 0;
-        m_maybeSlidingStartTime = m_totalTime;
+    m_wasTouchingGround = m_touchingGround;
+    if (m_touchingGround && !m_forcedSlideLeft && !m_forcedSlideRight && m_slopeJumpCount > 0) {
+        m_slopeJumpCount = 0;
+        m_slopeJumpResetTime = m_totalTime;
     }
-    if (!m_unk669) m_unk669 = true;
+    if (!m_noPotentialSlope) m_noPotentialSlope = true;
     else m_currentPotentialSlope = nullptr;
     m_potentialSlopeMap.clear();
     if (auto slope = m_currentPotentialSlope) {
@@ -520,7 +520,7 @@ void PlayerObject::preCollision() {
 
 void PlayerObject::pushDown() {
     this->setYVelocity(0.0, 46);
-    m_isOnGround2 = false;
+    m_touchingGround = false;
     m_isOnGround = false;
 }
 
@@ -565,12 +565,12 @@ void PlayerObject::resetCollisionLog(bool full) {
     m_collisionLogLeft->removeAllObjects();
     m_collisionLogRight->removeAllObjects();
     if (full) {
-        m_unk50C = -1;
-        m_unk510 = -1;
+        m_prevCollisionBottom = -1;
+        m_prevCollisionTop = -1;
     }
     else {
-        m_unk50C = m_lastCollisionBottom;
-        m_unk510 = m_lastCollisionTop;
+        m_prevCollisionBottom = m_lastCollisionBottom;
+        m_prevCollisionTop = m_lastCollisionTop;
     }
     m_lastCollisionBottom = -1;
     m_lastCollisionTop = -1;
@@ -586,7 +586,7 @@ void PlayerObject::resetStateVariables() {
     m_stateFlipGravity = 0;
     m_stateBoostX = 0;
     m_stateBoostY = 0;
-    m_maybeStateForce2 = 0;
+    m_stateNoWallPush = 0;
     m_stateScale = 0;
     m_stateForce = 0;
     m_stateForceVector = cocos2d::CCPoint { 0.f, 0.f };
@@ -619,14 +619,14 @@ void PlayerObject::spawnFromPlayer(PlayerObject* player, bool flip) {
         this->setYVelocity(player->getYVelocity(), 49);
     }
     m_isOnGround = false;
-    m_isOnGround2 = false;
+    m_touchingGround = false;
     this->toggleVisibility(!player->m_isHidden);
     if (m_isDart) this->placeStreakPoint();
 }
 
 void PlayerObject::stopRotation(bool ground, int type) {
     m_isRotating = false;
-    m_isBallRotating2 = false;
+    m_ballSpinning = false;
     m_isBallRotating = false;
     m_rotationSpeed = 0.f;
 }
@@ -772,10 +772,10 @@ void PlayerObject::updatePlayerSpiderFrame(int frame) {
 }
 
 void PlayerObject::updateSpecial(float dt) {
-    m_unk838 += dt;
-    if (m_unk838 >= .01f) {
+    m_followSampleTimer += dt;
+    if (m_followSampleTimer >= .01f) {
         m_followRelated++;
-        m_unk838 -= .01f;
+        m_followSampleTimer -= .01f;
     }
     m_playerFollowFloats[m_followRelated % 200] = m_obPosition.y;
 }
@@ -788,7 +788,7 @@ void PlayerObject::updateStateVariables() {
     m_stateOnGround--;
     m_stateBoostX--;
     m_stateBoostY--;
-    m_maybeStateForce2--;
+    m_stateNoWallPush--;
     m_stateScale--;
     m_stateForce--;
     m_stateForceVector = cocos2d::CCPoint { 0.f, 0.f };
@@ -819,11 +819,11 @@ void PlayerObject::updateStaticForce(float rotation, float staticForce, bool add
 #if defined(GEODE_IS_IOS)
 void PlayerObject::hitGroundNoJump(GameObject* object, bool notFlipped) {
     auto isOnGround = m_isOnGround;
-    auto isOnGround2 = m_isOnGround2;
+    auto isOnGround2 = m_touchingGround;
     auto lastLandTime = m_lastLandTime;
     this->hitGround(nullptr, notFlipped);
     m_isOnGround = isOnGround;
-    m_isOnGround2 = isOnGround2;
+    m_touchingGround = isOnGround2;
     m_lastLandTime = lastLandTime;
 }
 

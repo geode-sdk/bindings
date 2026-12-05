@@ -221,7 +221,7 @@ GJGameLevel::GJGameLevel() {
     m_downloads = 0;
     m_isEditable = false;
     m_gauntletLevel = false;
-    m_gauntletLevel2 = false;
+    m_gauntletLevelUnlocked = false;
     m_workingTime = 0;
     m_workingTime2 = 0;
     m_lowDetailMode = false;

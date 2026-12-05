@@ -34,7 +34,7 @@ PlayerCheckpoint::PlayerCheckpoint() {
     m_accelerationOrSpeed = 0.0;
     m_decreaseBoostSlide = false;
     m_followRelated = 0;
-    m_unk838 = 0.f;
+    m_followSampleTimer = 0.f;
     m_isOnSlope = false;
     m_wasOnSlope = false;
     m_slopeVelocity = 0.f;

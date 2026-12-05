@@ -3,21 +3,21 @@
 DynamicObjectAction::DynamicObjectAction() {}
 
 DynamicObjectAction::DynamicObjectAction(EffectGameObject* object, GameObject* targetObject, GameObject* centerObject) {
-		m_gameObject1 = object;
-		m_gameObject2 = targetObject;
-		m_gameObject3 = centerObject;
-		m_gameObject4 = nullptr;
-		m_gameObject5 = nullptr;
-		m_gameObject6 = nullptr;
-		m_gameObject7 = nullptr;
-		m_gameObject8 = nullptr;
-		m_unkFloat1 = 0.f;
-		m_unkFloat2 = 0.f;
-		m_unkFloat3 = 0.f;
-		m_unkBool1 = false;
-		m_unkBool2 = false;
-		m_unkBool3 = false;
-		m_unkBool4 = false;
+		m_trigger = object;
+		m_centerObject = targetObject;
+		m_aimTargetObject = centerObject;
+		m_targetObject = nullptr;
+		m_minXObject = nullptr;
+		m_minYObject = nullptr;
+		m_maxXObject = nullptr;
+		m_maxYObject = nullptr;
+		m_elapsed = 0.f;
+		m_easedElapsed = 0.f;
+		m_easedProgress = 0.f;
+		m_justStarted = false;
+		m_stopped = false;
+		m_paused = false;
+		m_pausePending = false;
 		m_controlID = object->m_controlID;
 		m_targetGroupID = object->m_targetGroupID;
 		m_centerGroupID = object->m_centerGroupID;

@@ -34,6 +34,7 @@
 #ifndef GEODE_DEFINE_ALIAS
 #if defined(_MSC_VER) || __has_declspec_attribute(property)
 #define GEODE_DEFINE_ALIAS(canonical, alias) \
+    [[deprecated("This name is deprecated, use " #canonical " instead of " #alias)]] \
     __declspec(property(get = GEODE_BINDINGS_CONCAT(_get_member_, canonical), put = GEODE_BINDINGS_CONCAT(_set_member_, canonical))) \
     decltype(canonical) alias;
 #else

@@ -14,7 +14,7 @@ GJComment::GJComment() {
     m_isFriend = false;
     m_commentType = 0;
     m_isSelected = false;
-    m_unk1d4 = 0;
+    m_uploadDateUnix = 0;
     m_color.r = 255;
     m_color.g = 255;
     m_color.b = 255;

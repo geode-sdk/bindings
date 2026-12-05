@@ -329,7 +329,7 @@ void PlayLayer::screenFlipObject(GameObject* object) {
     auto flip = m_cameraFlip;
     auto flipping = m_gameState.m_levelFlipProgress;
     if ((flip != 1.f && flipping > .5f) || (flip == 1.f && flipping < .5f)) {
-        if (!m_gameState.m_unkBool11) return;
+        if (!m_gameState.m_inSecondHalfOfFlipAnimation) return;
         auto sign = flip == 1.f ? 1 : -1;
         if (rotated) object->setFlipY(object->m_startFlipY * sign != 0);
         else object->setFlipX(object->m_startFlipX * sign != 0);

@@ -1,8 +1,8 @@
 #include <Geode/binding/CCMoveCNode.hpp>
 
 CCMoveCNode::CCMoveCNode() {
-    m_unk038 = 0.0;
-    m_unk040 = 0.0;
+    m_moveX = 0.0;
+    m_moveY = 0.0;
     m_unk048 = 0.0;
     m_unk058 = 0.0;
     m_unk060 = 0.0;
@@ -12,10 +12,10 @@ CCMoveCNode::CCMoveCNode() {
     m_unk074 = 0;
     m_unk078 = false;
     m_unk07c = 0;
-    m_unk080 = 1.0;
-    m_unk088 = 1.0;
-    m_unk090 = 0.0;
-    m_unk098 = 0.0;
+    m_followModX = 1.0;
+    m_followModY = 1.0;
+    m_optimizedMoveX = 0.0;
+    m_optimizedMoveY = 0.0;
     m_unk0a0 = 0.0;
     m_unk0a8 = 0.0;
     m_unk0b0 = 0.0;
@@ -30,8 +30,8 @@ CCMoveCNode::CCMoveCNode() {
 bool CCMoveCNode::init() { return true; }
 
 void CCMoveCNode::reset() {
-    m_unk038 = 0.0;
-    m_unk040 = 0.0;
+    m_moveX = 0.0;
+    m_moveY = 0.0;
     m_unk048 = 0.0;
     m_unk058 = 0.0;
     m_unk060 = 0.0;
@@ -41,10 +41,10 @@ void CCMoveCNode::reset() {
     m_unk074 = 0;
     m_unk078 = false;
     m_unk07c = 0;
-    m_unk080 = 1.0;
-    m_unk088 = 1.0;
-    m_unk090 = 0.0;
-    m_unk098 = 0.0;
+    m_followModX = 1.0;
+    m_followModY = 1.0;
+    m_optimizedMoveX = 0.0;
+    m_optimizedMoveY = 0.0;
     m_unk0a0 = 0.0;
     m_unk0a8 = 0.0;
     m_unk0b0 = 0.0;
