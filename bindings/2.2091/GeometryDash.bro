@@ -7706,16 +7706,16 @@ class GameLevelManager : cocos2d::CCNode {
     void onBanUserCompleted(std::string response, std::string tag) = win 0x234f70, imac 0x52b750, m1 0x4847f0, ios 0x9bce0;
     void onBlockUserCompleted(std::string response, std::string tag) = win 0x256950, imac 0x528e70, m1 0x4820d4, ios 0x9a5b8;
     void onClaimNotificationRewardCompleted(std::string, std::string) = win 0x252030, imac 0x53ce00, m1 0x494118, ios 0xa5898;
-    void onDeleteCommentCompleted(std::string response, std::string tag) = win 0x2407f0, imac 0x526e90, m1 0x48008c;
+    void onDeleteCommentCompleted(std::string response, std::string tag) = win 0x2407f0, imac 0x526e90, m1 0x48008c, ios 0x98f1c;
     void onDeleteCommentsCompleted(std::string, std::string) = win 0x241050, imac 0x527030, m1 0x480238, ios 0x99038;
     void onDeleteFriendRequestCompleted(std::string response, std::string tag) = win 0x2554f0, imac 0x528690, m1 0x4818f0, ios 0x9a0a8;
     void onDeleteLevelControlsCompleted(std::string, std::string) = win 0x259920, imac 0x527b60, m1 0x480de8, ios 0x9985c;
     void onDeleteServerEditorSoundCompleted(std::string, std::string) = win 0x230570, imac 0x530800, m1 0x489190, ios 0x9ed28;
-    void onDeleteServerLevelCompleted(std::string response, std::string tag) = win 0x234de0, imac 0x524da0, m1 0x47e1c8;
+    void onDeleteServerLevelCompleted(std::string response, std::string tag) = win 0x234de0, imac 0x524da0, m1 0x47e1c8, ios 0x97adc;
     void onDeleteServerLevelListCompleted(std::string response, std::string tag) = win inline, imac 0x52fc30, m1 0x4886f8, ios 0x9e694;
     void onDeleteUserMessagesCompleted(std::string response, std::string tag) = win 0x23bdf0, imac 0x52ad30, m1 0x483dd8, ios 0x9b654;
     void onDownloadEditorSoundCompleted(std::string, std::string) = win 0x22f720, imac 0x530410, m1 0x488d9c, ios 0x9eab4;
-    void onDownloadLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524a50, m1 0x47de04;
+    void onDownloadLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524a50, m1 0x47de04, ios 0x97824;
     void onDownloadUserMessageCompleted(std::string response, std::string tag) = win 0x23b5e0, imac 0x52aef0, m1 0x483fac, ios 0x9b79c;
     void onFollowUserCompleted(std::string, std::string, bool) = win 0x250fb0, imac 0x53cfe0, m1 0x494328, ios 0xa59d0;
     void onGetAccountCommentsCompleted(std::string response, std::string tag) = win 0x23d100, imac 0x525af0, m1 0x47eec4, ios 0x98450;
@@ -7738,10 +7738,10 @@ class GameLevelManager : cocos2d::CCNode {
     void onGetLevelRateInfoCompleted(std::string response, std::string tag) = win 0x253c10, imac 0x530e20, m1 0x4896d4, ios 0x9f110;
     void onGetLevelSaveDataCompleted(std::string response, std::string tag) = win 0x22c290, imac 0x52bcb0, m1 0x484d38, ios 0x9c054;
     void onGetMapPacksCompleted(std::string response, std::string tag) = win 0x22c900, imac 0x523f40, m1 0x47d4b4, ios 0x97264;
-    void onGetNewsCompleted(std::string response, std::string tag) = win inline, ios inline;
+    void onGetNewsCompleted(std::string response, std::string tag) = win inline, imac 0x530ca0, m1 0x489520, ios inline;
     void onGetNotificationsCompleted(std::string, std::string) = win 0x24fb10, imac 0x53c050, m1 0x493430, ios 0xa5024;
-    void onGetOnlineLevelsCompleted(std::string response, std::string tag) = win 0x22b650, imac 0x523250, m1 0x47c9c4;
-    void onGetSongUsageCompleted(std::string, std::string) = imac 0x530f70, m1 0x489854, ios 0x9f240;
+    void onGetOnlineLevelsCompleted(std::string response, std::string tag) = win 0x22b650, imac 0x523250, m1 0x47c9c4, ios 0x96b48;
+    void onGetSongUsageCompleted(std::string, std::string) = win inline, imac 0x530f70, m1 0x489854, ios 0x9f240;
     void onGetThreadInvitesCompleted(std::string, std::string) = win 0x24e870, imac 0x53b520, m1 0x492a18, ios 0xa4a5c;
     void onGetThreadMessagesCompleted(std::string, std::string) = win 0x24c420, imac 0x539560, m1 0x490d04, ios 0xa3718;
     void onGetThreadsCompleted(std::string, std::string) = win 0x24a780, imac 0x5386d0, m1 0x4900a8, ios 0xa2f54;
@@ -7754,34 +7754,34 @@ class GameLevelManager : cocos2d::CCNode {
     void onMuteUserCompleted(std::string, std::string, bool) = win 0x24f920, imac 0x53d340, m1 0x494688, ios 0xa5bd4;
     void onProcessHttpRequestCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x2195e0, imac 0x51bf80, m1 0x476b24, ios 0x911c8;
     void onRateDemonCompleted(std::string response, std::string tag) = win 0x235d50, imac 0x52e190, m1 0x486da8, ios 0x9d610;
-    void onRateEditorSoundAdminCompleted(std::string, std::string);
-    void onRateLevelAdminCompleted(std::string response, std::string tag) = win inline, imac 0x8640a0, m1 0x758dac, ios inline;
-    void onRateLevelListAdminCompleted(std::string, std::string);
-    void onRateStarsCompleted(std::string response, std::string tag) = win 0x2345c0, imac 0x524c20, m1 0x47e034;
+    void onRateEditorSoundAdminCompleted(std::string response, std::string tag) = win inline, imac 0x53cfd0, m1 0x494324, ios inline;
+    void onRateLevelAdminCompleted(std::string response, std::string tag) = win inline, imac 0x5310c0, m1 0x4899d0, ios inline;
+    void onRateLevelListAdminCompleted(std::string response, std::string tag) = win inline, imac 0x5310d0, m1 0x4899d4, ios inline;
+    void onRateStarsCompleted(std::string response, std::string tag) = win 0x2345c0, imac 0x524c20, m1 0x47e034, ios 0x979ec;
     void onReadFriendRequestCompleted(std::string response, std::string tag) = win inline, imac 0x528ad0, m1 0x481d18, ios 0x9a38c;
     void onRemoveFriendCompleted(std::string response, std::string tag) = win 0x256310, imac 0x528bc0, m1 0x481e1c, ios 0x9a400;
-    void onReportContentCompleted(std::string, std::string) = ios 0x99524;
+    void onReportContentCompleted(std::string response, std::string tag) = win inline, imac 0x527690, m1 0x480928, ios 0x99524;
     void onReportLevelCompleted(std::string response, std::string tag) = win 0x260f70, imac 0x527530, m1 0x4807b8, ios 0x99444;
     void onRequestThreadMembersCompleted(std::string, std::string) = win 0x2525b0, imac 0x53b360, m1 0x492840, ios 0xa4924;
     void onRequestUserAccessCompleted(std::string response, std::string tag) = win 0x25b9b0, imac 0x52bb00, m1 0x484b5c, ios 0x9beb4;
     void onRestoreItemsCompleted(std::string response, std::string tag) = win 0x260820, imac 0x527360, m1 0x4805a4, ios 0x9927c;
     void onSearchThreadMessagesCompleted(std::string, std::string) = win 0x24c0e0, imac 0x53a580, m1 0x491b00, ios 0xa4074;
     void onSendThreadMessageCompleted(std::string, std::string) = win 0x249eb0, imac 0x538370, m1 0x48fd50, ios 0xa2d08;
-    void onSetLevelFeaturedCompleted(std::string response, std::string tag) = win inline, imac 0x525090, m1 0x47e4c8;
-    void onSetLevelStarsCompleted(std::string response, std::string tag) = win 0x2360d0, imac 0x524f10, m1 0x47e344;
+    void onSetLevelFeaturedCompleted(std::string response, std::string tag) = win inline, imac 0x525090, m1 0x47e4c8, ios 0x97cc4;
+    void onSetLevelStarsCompleted(std::string response, std::string tag) = win 0x2360d0, imac 0x524f10, m1 0x47e344, ios 0x97bcc;
     void onSubmitUserInfoCompleted(std::string response, std::string tag) = win inline, imac 0x527520, m1 0x4807b4, ios 0x9940c;
     void onSuggestLevelStarsCompleted(std::string response, std::string tag) = win 0x235640, imac 0x52bfa0, m1 0x485014, ios 0x9c27c;
     void onUnblockUserCompleted(std::string response, std::string tag) = win 0x256fe0, imac 0x5291d0, m1 0x48244c, ios 0x9a758;
     void onUpdateDescriptionCompleted(std::string response, std::string tag) = win 0x258c50, imac 0x5276a0, m1 0x48092c, ios 0x9955c;
     void onUpdateEditorSoundDescriptionCompleted(std::string, std::string) = win 0x230390, imac 0x530a80, m1 0x489378, ios 0x9ee54;
-    void onUpdateLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524b30, m1 0x47df1c;
+    void onUpdateLevelCompleted(std::string response, std::string tag) = win inline, imac 0x524b30, m1 0x47df1c, ios 0x97908;
     void onUpdateThreadCompleted(std::string, std::string) = win 0x252fe0, imac 0x53a950, m1 0x491ed8, ios 0xa42e0;
     void onUpdateUserScoreCompleted(std::string response, std::string tag) = win 0x237d70, imac 0x5250a0, m1 0x47e4cc, ios 0x97cfc;
-    void onUploadCommentCompleted(std::string response, std::string tag) = win 0x23ed90, imac 0x526030, m1 0x47f3c8;
+    void onUploadCommentCompleted(std::string response, std::string tag) = win 0x23ed90, imac 0x526030, m1 0x47f3c8, ios 0x98730;
     void onUploadDeathDataCompleted(std::string, std::string) = win 0x227360, imac 0x522ac0, m1 0x47c298, ios 0x966e8;
-    void onUploadEditorSoundCompleted(std::string, std::string) = imac 0x52fd80, m1 0x4887d4, ios 0x9e748;
+    void onUploadEditorSoundCompleted(std::string response, std::string tag) = win inline, imac 0x52fd80, m1 0x4887d4, ios 0x9e748;
     void onUploadFriendRequestCompleted(std::string response, std::string tag) = win 0x254f00, imac 0x5284c0, m1 0x481724, ios 0x99f60;
-    void onUploadLevelCompleted(std::string response, std::string tag) = win 0x22a0b0, imac 0x522710, m1 0x47bf34;
+    void onUploadLevelCompleted(std::string response, std::string tag) = win 0x22a0b0, imac 0x522710, m1 0x47bf34, ios 0x964e4;
     void onUploadLevelControlsCompleted(std::string, std::string) = win 0x259230, imac 0x5278e0, m1 0x480b74, ios 0x996a8;
     void onUploadLevelListCompleted(std::string response, std::string tag) = win inline, imac 0x52fa40, m1 0x488554, ios 0x9e5b4;
     void onUploadUserMessageCompleted(std::string response, std::string tag) = win 0x23b760, imac 0x52b0e0, m1 0x48417c, ios 0x9b8d8;
@@ -7931,8 +7931,10 @@ class GameLevelManager : cocos2d::CCNode {
     bool m_unkThreadBool2;
     bool m_unkThreadBool;
     bool m_unkThreadBool3;
-    void* m_notificationDelegate;
-    void* m_userListDelegate2;
+    [[renamed_from(m_notificationDelegate)]]
+    NotificationListDelegate* m_notificationListDelegate;
+    [[renamed_from(m_userListDelegate2)]]
+    FollowUserDelegate* m_followUserDelegate;
     bool m_followListLoaded;
     [[renamed_from(m_getThreadsCounterIdx3)]]
     int m_threadsInviteCount;
@@ -7963,7 +7965,7 @@ class GameLevelManager : cocos2d::CCNode {
     cocos2d::CCArray* m_ccarrayUsedInApplyThreadAddReply;
     cocos2d::CCArray* m_ccarrayUsedInApplyThreadAddReply2;
     cocos2d::CCArray* m_ccarrayUsedInApplyThreadAddReply3;
-    void* m_levelControlsDelegate;
+    LevelControlsDelegate* m_levelControlsDelegate;
     std::set<std::string> m_queuedLists;
     cocos2d::CCDictionary* m_mainLevels;
     cocos2d::CCDictionary* m_searchFilters;
@@ -8032,18 +8034,23 @@ class GameLevelManager : cocos2d::CCNode {
     LevelDownloadDelegate* m_levelDownloadDelegate;
     LevelCommentDelegate* m_levelCommentDelegate;
     CommentUploadDelegate* m_commentUploadDelegate;
-    void* m_adminDelegate;
-    void* m_sendThreadMessageDelegate;
+    [[renamed_from(m_adminDelegate)]]
+    CommentAdminDelegate* m_commentAdminDelegate;
+    [[renamed_from(m_sendThreadMessageDelegate)]]
+    ThreadMessageDelegate* m_threadMessageDelegate;
     LevelUploadDelegate* m_levelUploadDelegate;
     ListUploadDelegate* m_listUploadDelegate;
     LevelUpdateDelegate* m_levelUpdateDelegate;
     LeaderboardManagerDelegate* m_leaderboardManagerDelegate;
     LevelDeleteDelegate* m_levelDeleteDelegate;
     LevelListDeleteDelegate* m_levelListDeleteDelegate;
-    void* m_editorSoundUploadDelegate;
-    void* m_getEditorSoundsDelegate;
-    void* m_downloadEditorSoundDelegate;
-    void* m_deleteEditorSoundDelegate;
+    EditorSoundUploadDelegate* m_editorSoundUploadDelegate;
+    [[renamed_from(m_getEditorSoundsDelegate)]]
+    EditorSoundListDelegate* m_editorSoundListDelegate;
+    [[renamed_from(m_downloadEditorSoundDelegate)]]
+    EditorSoundDownloadDelegate* m_editorSoundDownloadDelegate;
+    [[renamed_from(m_deleteEditorSoundDelegate)]]
+    EditorSoundDeleteDelegate* m_editorSoundDeleteDelegate;
     UserInfoDelegate* m_userInfoDelegate;
     UploadActionDelegate* m_uploadActionDelegate;
     UserListDelegate* m_userListDelegate;
@@ -8055,12 +8062,13 @@ class GameLevelManager : cocos2d::CCNode {
     GJOnlineRewardDelegate* m_GJOnlineRewardDelegate;
     GJChallengeDelegate* m_GJChallengeDelegate;
     GJDailyLevelDelegate* m_GJDailyLevelDelegate;
-    void* m_contentStatusDelegate;
+    [[renamed_from(m_contentStatusDelegate)]]
+    GJContentStatusDelegate* m_GJContentStatusDelegate;
     [[renamed_from(m_unkBool7)]]
     bool m_shouldShowNewGauntletPage; // evaluated in CreatorLayer::onGauntlets for GauntletSelectLayer::setupGauntlets
     OnlineListDelegate* m_onlineListDelegate;
     LevelRateInfoDelegate* m_levelRateInfoDelegate;
-    void* m_songUsageDelegate;
+    SongUsageDelegate* m_songUsageDelegate;
     SearchType m_searchType;
     int m_mapPack;
     std::string m_tempSave;

@@ -15,6 +15,7 @@
 #include <Geode/binding/GJLevelList.hpp>
 #include <Geode/binding/GJMultiplayerManager.hpp>
 #include <Geode/binding/GameStatsManager.hpp>
+#include <Geode/binding/EditorSoundUploadDelegate.hpp>
 #include <Geode/binding/LevelBrowserLayer.hpp>
 #include <Geode/binding/LevelListDeleteDelegate.hpp>
 #include <Geode/binding/ListUploadDelegate.hpp>
@@ -23,6 +24,7 @@
 #include <Geode/binding/GJSmartTemplate.hpp>
 #include <Geode/binding/GJMapPack.hpp>
 #include <Geode/binding/GJSearchObject.hpp>
+#include <Geode/binding/SongUsageDelegate.hpp>
 
 GameLevelManager* GameLevelManager::get() {
     return GameLevelManager::sharedState();
@@ -139,7 +141,11 @@ bool GameLevelManager::isPastDailyCopy(GJGameLevel* level) {
 
 void GameLevelManager::onGetNewsCompleted(std::string response, std::string tag) {}
 
+void GameLevelManager::onRateEditorSoundAdminCompleted(std::string response, std::string tag) {}
+
 void GameLevelManager::onRateLevelAdminCompleted(std::string response, std::string tag) {}
+
+void GameLevelManager::onRateLevelListAdminCompleted(std::string response, std::string tag) {}
 
 void GameLevelManager::parseRestoreData(std::string str) {}
 
@@ -625,9 +631,23 @@ void GameLevelManager::onDownloadLevelCompleted(std::string response, std::strin
     this->processOnDownloadLevelCompleted(response, tag, false);
 }
 
+void GameLevelManager::onGetSongUsageCompleted(std::string response, std::string tag) {
+    removeDLFromActive(tag.c_str());
+    int songID = getSplitIntFromKey(tag.c_str(), 1);
+    if (m_songUsageDelegate) {
+        if (response == "-1") {
+            m_songUsageDelegate->songUsageFailed(songID);
+        } else {
+            m_songUsageDelegate->songUsageFinished(songID, response);
+        }
+    }
+}
+
 void GameLevelManager::onReadFriendRequestCompleted(std::string response, std::string tag) {
     m_friendReqAndUserBlocks->removeObjectForKey(tag);
 }
+
+void GameLevelManager::onReportContentCompleted(std::string response, std::string tag) {}
 
 void GameLevelManager::onSetLevelFeaturedCompleted(std::string response, std::string tag) {}
 
@@ -635,6 +655,18 @@ void GameLevelManager::onSubmitUserInfoCompleted(std::string response, std::stri
 
 void GameLevelManager::onUpdateLevelCompleted(std::string response, std::string tag) {
     this->processOnDownloadLevelCompleted(response, tag, true);
+}
+
+void GameLevelManager::onUploadEditorSoundCompleted(std::string response, std::string tag) {
+    m_queuedLists.erase(tag);
+    int result = std::atoi(response.c_str());
+    if (m_editorSoundUploadDelegate) {
+        if (result < 1) {
+            m_editorSoundUploadDelegate->uploadEditorSoundFailed(result);
+        } else {
+            m_editorSoundUploadDelegate->uploadEditorSoundFinished(result);
+        }
+    }
 }
 
 void GameLevelManager::onUploadLevelListCompleted(std::string response, std::string tag) {
