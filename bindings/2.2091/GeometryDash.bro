@@ -11278,8 +11278,10 @@ class GJEffectManager : cocos2d::CCNode {
     float m_unk784;
     float m_unk788;
     float m_unk78C;
-    float m_unk790;
-    float m_unk794;
+    [[renamed_from(m_unk790)]]
+    float m_p1RotStepDiff;
+    [[renamed_from(m_unk794)]]
+    float m_p2RotStepDiff;
     bool m_unk798;
 }
 
@@ -18729,9 +18731,11 @@ class PlayerCheckpoint : cocos2d::CCNode {
     int m_reverseCooldown; // set to 2 when the direction flips, decremented every step
     double m_reverseSyncStep; // part of m_reverseSyncRemaining added to the next step's X move
     float m_ballRollSpeed; // ball sprite roll speed: equals m_platformerXVelocity, lags behind it on ice
-    cocos2d::CCPoint m_shipRotation;
+    [[renamed_from(m_shipRotation)]]
+    cocos2d::CCPoint m_lastPlayerPos;
     cocos2d::CCPoint m_lastPortalPos;
-    float m_unkUnused3; // unused as of 2.2091
+    [[renamed_from(m_unkUnused3)]]
+    float m_lastRotation;
     bool m_touchingGround; // set on any landing, cleared by jumps / boosts
     double m_lastLandTime;
     float m_decelerationRamp; // horizontal friction after letting go of input in platformer, friction = min(1, value + 0.2)
@@ -19291,9 +19295,11 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     int m_groundObjectMaterial;
     float m_vehicleSize;
     float m_playerSpeed;
-    cocos2d::CCPoint m_shipRotation;
+    [[renamed_from(m_shipRotation)]]
+    cocos2d::CCPoint m_lastPlayerPos;
     cocos2d::CCPoint m_lastPortalPos;
-    float m_unkUnused3;
+    [[renamed_from(m_unkUnused3)]]
+    float m_lastRotation;
     [[renamed_from(m_isOnGround2)]]
     bool m_touchingGround; // set on any landing, cleared by jumps / boosts
     double m_lastLandTime;
