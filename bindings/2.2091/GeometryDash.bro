@@ -18806,13 +18806,13 @@ class PlayerControlGameObject : EffectGameObject {
 class PlayerFireBoostSprite : cocos2d::CCSprite {
     virtual ~PlayerFireBoostSprite() = win 0x7e780, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
-    static PlayerFireBoostSprite* create() = win 0x5023e0, imac 0x3e9470, m1 0x367280;
+    static PlayerFireBoostSprite* create() = win 0x5023e0, imac 0x3e9470, m1 0x367280, ios 0x2b570c;
 
     virtual bool init() = win 0x502480, imac 0x40a980, m1 0x384498, ios 0x2cb7e8;
 
     void animateFireIn() = win inline, imac 0x404c70, m1 0x37f330, ios 0x2c75c4;
     void animateFireOut() = win inline, imac 0x404ce0, m1 0x37f3b0, ios 0x2c763c;
-    void loopFireAnimation() = win 0x5024e0, imac 0x404990, m1 0x37f060;
+    void loopFireAnimation() = win 0x5024e0, imac 0x404990, m1 0x37f060, ios 0x2c737c;
 
     float m_size;
 }
