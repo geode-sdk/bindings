@@ -6761,7 +6761,7 @@ class FindObjectPopup : EditorWindowPopup {
     virtual void onFieldEnter() = win 0x180a90, imac 0x906850, m1 0x7ed5e0, ios 0x4ddc78;
 
     bool init(EditorUI* editorUI) = win inline, imac 0x906000, m1 0x7ece04, ios 0x4dd628;
-    void onFindStep(cocos2d::CCObject* sender) = win 0x180aa0, imac 0x9065d, m1 0x7ed3b4, ios 0x4ddac0;
+    void onFindStep(cocos2d::CCObject* sender) = win 0x180aa0, imac 0x9065d0, m1 0x7ed3b4, ios 0x4ddac0;
     void onOptions(cocos2d::CCObject* sender) = win 0x180ad0, imac 0x906650, m1 0x7ed430, ios 0x4ddafc;
     void onSelect(cocos2d::CCObject* sender) = win 0x180a90, imac 0x906580, m1 0x7ed364, ios 0x4ddab8;
     void runFind(int id) = win 0x1809f0, ios 0x4ddb2c;
@@ -9571,8 +9571,8 @@ class GauntletLayer : cocos2d::CCLayer, LevelManagerDelegate {
     GauntletLayer() = inline;
     ~GauntletLayer() = win inline, imac 0x37d4d0, m1 0x308cd0, ios 0x2ce1f4;
 
-    static GauntletLayer* create(GauntletType type) = win inline, imac 0x37d910, m1 0x308f20, ios 0x2ce278;
-    static cocos2d::CCScene* scene(GauntletType type) = win 0x2fab50, imac 0x37d7f0, m1 0x309048, ios 0x2ce22c;
+    static GauntletLayer* create(GauntletType type) = win inline, imac 0x37d910, m1 0x309048, ios 0x2ce278;
+    static cocos2d::CCScene* scene(GauntletType type) = win 0x2fab50, imac 0x37d7f0, m1 0x308f20, ios 0x2ce22c;
 
     virtual void keyBackClicked() = win 0x2fd280, imac 0x37fb90, m1 0x30b1dc, ios 0x2cff1c;
     virtual void loadLevelsFinished(cocos2d::CCArray* levels, char const* key, int type) = win 0x2fb6a0, imac 0x37f140, m1 0x30a6c4, ios 0x2cf87c;
