@@ -2045,12 +2045,12 @@ class CCSpritePlus : cocos2d::CCSprite {
     /// Creates a sprite by a given sprite frame
     /// @param frame the frame to give to the specific sprite
     /// @return CCSpritePlus object and returns null if initialization fails
-    static CCSpritePlus* createWithSpriteFrame(cocos2d::CCSpriteFrame* frame) = win inline, imac 0x476390, m1 0x3e0fc4;
+    static CCSpritePlus* createWithSpriteFrame(cocos2d::CCSpriteFrame* frame) = win inline, imac 0x476390, m1 0x3e0fc4, ios 0x24d82c;
 
     /// Creates a sprite by a given sprite's frame name
     /// @param frame the frame or filename to give to the specific sprite
     /// @return CCSpritePlus object and returns null if initialization fails
-    static CCSpritePlus* createWithSpriteFrameName(char const* frame) = win 0x4be20, imac 0x476430, m1 0x3e1074;
+    static CCSpritePlus* createWithSpriteFrameName(char const* frame) = win 0x4be20, imac 0x476430, m1 0x3e1074, ios 0x24d8d0;
 
     /// Sets X's scale on itself and it's followers
     /// @param scaleX the scale of X to set
@@ -2100,24 +2100,24 @@ class CCSpritePlus : cocos2d::CCSprite {
 
     /// Adds a follower to the sprite
     /// @param follower Something that will follow this sprite
-    void addFollower(cocos2d::CCNode* follower) = win inline, imac 0x476a40, m1 0x3e1630;
+    void addFollower(cocos2d::CCNode* follower) = win inline, imac 0x476a40, m1 0x3e1630, ios 0x24ddf4;
 
     /// Attaches a sprite to the sprite. and other way around
     /// you can think of this as attaching 2 lego blocks together and letting
     /// it drag along.
     /// @param sprite the sprite to attach to the main sprite and vice versa
-    void followSprite(CCSpritePlus* sprite) = win inline, imac 0x476ae0, m1 0x3e16c8;
+    void followSprite(CCSpritePlus* sprite) = win inline, imac 0x476ae0, m1 0x3e16c8, ios 0x24de74;
 
     /// Obtains the first following sprite if it has a follower on hand
     /// @return nullptr if there is no follower avalible
-    CCSpritePlus* getFollower() = win inline, imac 0x476b80, m1 0x3e1770;
+    CCSpritePlus* getFollower() = win inline, imac 0x476b80, m1 0x3e1770, ios 0x24de9c;
 
     /// Removes a specific following sprite from this sprite.
     /// @param sprite follower sprite that will be removed.
-    void removeFollower(cocos2d::CCNode* sprite) = win 0x4c490, imac 0x476a90, m1 0x3e1680;
+    void removeFollower(cocos2d::CCNode* sprite) = win 0x4c490, imac 0x476a90, m1 0x3e1680, ios 0x24de38;
 
     /// Stops this child sprite from following it's given parent
-    void stopFollow() = win inline, imac 0x476b30, m1 0x3e1720;
+    void stopFollow() = win inline, imac 0x476b30, m1 0x3e1720, ios 0x24de88;
 
     cocos2d::CCArray* m_followers;
     CCSpritePlus* m_followingSprite;
@@ -3518,16 +3518,16 @@ class CurrencyRewardLayer : cocos2d::CCLayer {
 
 [[link(android)]]
 class CurrencySprite : CCSpritePlus {
-    CurrencySprite() = win 0x139a70, inline;
+    CurrencySprite() = win 0x139a70, ios 0x3c04e0, inline;
     ~CurrencySprite() = win inline, imac 0x88cf40, m1 0x7814c4, ios 0x3bf9a8;
 
-    static CurrencySprite* create(CurrencySpriteType type, bool burst) = win inline, imac 0x88aee0, m1 0x77f798;
-    static CurrencySprite* createWithSprite(cocos2d::CCSprite* sprite) = win 0x13ec10, imac 0x88bcf0, m1 0x780480;
-    static CurrencySpriteType rewardToSpriteType(int rewardType) = win 0x13edf0, imac 0x88daf0, m1 0x781fd8;
-    static std::string spriteTypeToStat(CurrencySpriteType type) = win 0x13eea0, imac 0x88ade0, m1 0x77f5f4;
+    static CurrencySprite* create(CurrencySpriteType type, bool burst) = win inline, imac 0x88aee0, m1 0x77f798, ios 0x3be060;
+    static CurrencySprite* createWithSprite(cocos2d::CCSprite* sprite) = win 0x13ec10, imac 0x88bcf0, m1 0x780480, ios 0x3bec2c;
+    static CurrencySpriteType rewardToSpriteType(int rewardType) = win 0x13edf0, imac 0x88daf0, m1 0x781fd8, ios 0x3c03f4;
+    static std::string spriteTypeToStat(CurrencySpriteType type) = win 0x13eea0, imac 0x88ade0, m1 0x77f5f4, ios 0x3be030;
 
-    bool init(CurrencySpriteType type, bool burst) = win 0x13d450, imac 0x88d000, m1 0x781560;
-    bool initWithSprite(cocos2d::CCSprite* sprite) = win inline, imac 0x88d940, m1 0x781e28;
+    bool init(CurrencySpriteType type, bool burst) = win 0x13d450, imac 0x88d000, m1 0x781560, ios 0x3bf9c0;
+    bool initWithSprite(cocos2d::CCSprite* sprite) = win inline, imac 0x88d940, m1 0x781e28, ios 0x3c0248;
 
     float m_unkFloat1;
     float m_unkFloat2;
