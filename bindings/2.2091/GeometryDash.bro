@@ -11111,7 +11111,7 @@ class GJEffectManager : cocos2d::CCNode {
 
     virtual bool init() = win 0x364f50, imac 0x2c7f40, m1 0x267520, ios 0xefbc;
 
-    cocos2d::ccColor3B activeColorForIndex(int index) = win inline, imac 0x2c8ec0, m1 0x26808c;
+    cocos2d::ccColor3B activeColorForIndex(int index) = win inline, imac 0x2c8ec0, m1 0x26808c, ios 0xf5a4;
     float activeOpacityForIndex(int index) = win inline, imac 0x2c9020, m1 0x2681f4;
     void addAllInheritedColorActions(cocos2d::CCArray* actions) = win inline, imac 0x2c9ab0, m1 0x268b08, ios inline;
     void addCountToItem(int itemId, int value) = win inline, imac 0x2d4cc0, m1 0x271b40;
@@ -11983,7 +11983,7 @@ class GJGroundLayer : cocos2d::CCLayer {
     void updateGround01Color(cocos2d::ccColor3B color) = win inline, imac 0x6be420, m1 0x5d7140, ios 0x2fac0;
     void updateGround02Color(cocos2d::ccColor3B color) = win inline, imac 0x6be560, m1 0x5d7278, ios 0x2fbec;
     void updateGroundPos(cocos2d::CCPoint pos) = win inline, imac 0x6be510, m1 0x5d7228, ios 0x2fb9c;
-    void updateGroundWidth(bool useThis) = win inline, imac 0x6be700, m1 0x5d73f0;
+    void updateGroundWidth(bool useThis) = win inline, imac 0x6be700, m1 0x5d73f0, ios 0x2fcf4;
     void updateLineBlend(bool blend) = win inline, imac 0x6be910, m1 0x5d75ec, ios 0x2fef0;
     void updateShadows() = win 0x387a00, imac 0x6be880, m1 0x5d7558;
     void updateShadowXPos(float leftX, float rightX) = win 0x387aa0, imac 0x6bea50, m1 0x5d7740;
@@ -12403,7 +12403,7 @@ class GJMGLayer : cocos2d::CCLayer {
     void updateGroundColor(cocos2d::ccColor3B color, bool ground1) = win inline, imac 0x6bf420, m1 0x5d80b0, ios 0x306d4;
     void updateGroundOpacity(unsigned char opacity, bool ground1) = win 0x388270, imac 0x6bf570, m1 0x5d81f8, ios 0x307dc;
     void updateGroundPos(cocos2d::CCPoint pos) = win inline, imac 0x6bf520, m1 0x5d81a8, ios 0x3078c;
-    void updateGroundWidth(bool useThis) = win inline, imac 0x6bf680, m1 0x5d82fc;
+    void updateGroundWidth(bool useThis) = win inline, imac 0x6bf680, m1 0x5d82fc, ios 0x308e0;
     void updateMG01Blend(bool blend) = win inline, imac 0x6bf7a0, m1 0x5d8418, ios 0x309d8;
     void updateMG02Blend(bool blend) = win inline, imac 0x6bf7f0, m1 0x5d8454, ios 0x30a14;
 
@@ -19501,7 +19501,7 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     float getCurrentPercent() = win 0x512300, imac 0x87040, m1 0x7d1b4, ios 0x147390;
     int getCurrentPercentInt() = win inline, imac 0x87760, m1 0x7d8bc, ios inline;
     cocos2d::CCPoint getEndPosition() = win inline, imac 0x80ac0, m1 0x775c0;
-    CheckpointObject* getLastCheckpoint() = win inline, imac 0x8a4c0, m1 0x7fd9c;
+    CheckpointObject* getLastCheckpoint() = win inline, imac 0x8a4c0, m1 0x7fd9c, ios 0x149a08;
     float getRelativeMod(cocos2d::CCPoint position, float right, float left, float offset) = win inline, imac 0x86b90, m1 0x7cd7c, ios inline;
     float getRelativeModNew(cocos2d::CCPoint position, float mod, float offset, bool unused, bool isRight) = win inline, imac 0x85730, m1 0x7bb04, ios inline;
     double getTempMilliTime() = inline;
@@ -23777,7 +23777,7 @@ class ShaderLayer : cocos2d::CCLayer {
     void preMotionBlurShader() = win 0x627f10, imac 0x3b9ce0, m1 0x33fe78;
     cocos2d::CCPoint prepareTargetContainer() = win 0x627410, imac 0x3b92e0, m1 0x33f504;
     void prePinchShader() = win inline, imac 0x3ba360, m1 0x340448;
-    void prePixelateShader() = win 0x627250, imac 0x3b9080, m1 0x33f320;
+    void prePixelateShader() = win 0x627250, imac 0x3b9080, m1 0x33f320, ios 0x30f5ec;
     void preRadialBlurShader() = win inline, imac 0x3b9a30, m1 0x33fbc8;
     void preSepiaShader() = win inline, imac 0x3ba510, m1 0x3405c0;
     void preShockLineShader() = win 0x6260f0;
@@ -23799,7 +23799,7 @@ class ShaderLayer : cocos2d::CCLayer {
     void setupPinchShader() = win inline;
     void setupRadialBlurShader() = win inline;
     void setupSepiaShader() = win inline, imac 0x3b5100, m1 0x33bd40, ios inline;
-    void setupShader(bool reset) = win 0x622a30, imac 0x3b3c20, m1 0x33a8f8;
+    void setupShader(bool reset) = win 0x622a30, imac 0x3b3c20, m1 0x33a8f8, ios 0x30ba7c;
     void setupShockLineUniforms() = win 0x625ec0;
     void setupShockWaveUniforms() = win 0x6252f0;
     void setupSplitScreenShader() = win 0x628dd0;
