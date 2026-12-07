@@ -7869,7 +7869,7 @@ class GameLevelManager : cocos2d::CCNode {
     CommentType typeFromCommentKey(char const* key) = win inline;
     LikeItemType typeFromLikeKey(char const* key) = win inline;
     bool unblockUser(int id) = win 0x256ca0, imac 0x57c640, m1 0x4ce634, ios 0xcaea4;
-    void unfollowUser(int id) = win 0x224580;
+    void unfollowUser(int id) = win 0x224580, imac 0x54e850, m1 0x4a4430, ios 0xb0850;
     bool unrateEditorSoundAdmin(int);
     bool unrateLevelAdmin(int id) = win inline, imac 0x579b80, m1 0x4cbe00;
     bool unrateLevelListAdmin(int);
