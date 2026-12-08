@@ -22322,7 +22322,7 @@ class SetupObjectOptionsPopup : FLAlertLayer {
     void onApplyScaleStick(cocos2d::CCObject* sender) = win 0x5970e0, imac 0x305b90, m1 0x2993f4;
     void onCenterEffect(cocos2d::CCObject* sender) = win 0x5975c0, imac 0x305830, m1 0x2990f4;
     void onDisableGlow(cocos2d::CCObject* sender) = win 0x596bd0, imac 0x3059e0, m1 0x299280;
-    void onDisableObject(cocos2d::CCObject* sender) = win 0x596a10, imac 0x305410, m1 0x298d28;
+    void onDisableObject(cocos2d::CCObject* sender) = win 0x596a10, imac 0x305410, m1 0x298d28, ios 0x449b0;
     void onDontBoost(cocos2d::CCObject* sender) = win 0x596f30, imac 0x3051d0, m1 0x298b20;
     void onDontBoostX(cocos2d::CCObject* sender) = win 0x596fc0, imac 0x305260, m1 0x298b9c;
     void onDontEnter(cocos2d::CCObject* sender) = win 0x596860, imac 0x304f90, m1 0x298930;
