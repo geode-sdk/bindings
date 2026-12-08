@@ -8139,7 +8139,7 @@ class GameManager : GManager {
     void calculateBaseKeyForIcons() = win inline, imac 0x35ff60, m1 0x2eec88;
     bool canShowRewardedVideo() = imac 0x369670, m1 0x2f6c80;
     void checkSteamAchievementUnlock() = win 0x279180, imac 0x3632f0, m1 0x2f1d50, ios inline;
-    void checkUsedIcons() = win 0x27f960, imac 0x368240, m1 0x2f57a4;
+    void checkUsedIcons() = win 0x27f960, imac 0x368240, m1 0x2f57a4, ios 0x3b3600;
     void claimItemsResponse(std::string str) = win inline, imac 0x368ef0, m1 0x2f6524, ios inline;
     void clearGJLog() = win inline, imac 0x3701a0, m1 0x2fd01c;
     cocos2d::ccColor3B colorForIdx(int index) = win 0x27c5b0, imac 0x368f00, m1 0x2f6528, ios 0x3b3a6c;
@@ -9406,7 +9406,7 @@ class GameStatsManager : cocos2d::CCNode {
     void toggleEnableItem(UnlockType type, int id, bool enabled) = win 0x2e9810, imac 0x3d970, m1 0x3753c, ios 0x3d47d0;
     void tryFixPathBug() = win 0x2da780, imac 0x316b0, m1 0x2b2d4, ios 0x3cdda0;
     void trySelectActivePath() = win 0x2da5f0, imac 0x31220, m1 0x2ad24;
-    void uncompleteLevel(GJGameLevel* level) = win 0x2e2450, imac 0x33b70, m1 0x2d8b0;
+    void uncompleteLevel(GJGameLevel* level) = win 0x2e2450, imac 0x33b70, m1 0x2d8b0, ios 0x3cf0e8;
     bool unlockDailyRecall(int) = imac 0x3a500, m1 0x34370, ios 0x3d2b4c;
     void unlockGauntlet(int id) = win inline, imac 0x3e630, m1 0x3823c, ios inline;
     GJRewardItem* unlockGauntletChest(int id) = win inline, imac 0x3e790, m1 0x383c4, ios 0x3d4ecc;
@@ -10043,7 +10043,7 @@ class GJBaseGameLayer : cocos2d::CCLayer, TriggerEffectDelegate {
     void drawHitboxTrail(std::vector<PlayerTrailState>& trail, int offset, cocos2d::CCRect const& cullRect, float borderWidth) = win 0x3178a0;
     void enterDualMode(GameObject* object, bool unused) = win inline, imac 0x107760, m1 0xe56dc, ios 0x285cac;
     void exitStaticCamera(bool exitX, bool exitY, float time, int easingType, float easingRate, bool smoothVelocity, float smoothVelocityMod, bool exitInstant) = win 0x349410, imac 0x13bae0, m1 0x110884, ios 0x2a0bec;
-    StartPosObject* findStartPosWinnerInArray(cocos2d::CCArray* startPosObjects) = win 0x3191c0, imac 0x1009f0, m1 0xdf460;
+    StartPosObject* findStartPosWinnerInArray(cocos2d::CCArray* startPosObjects) = win 0x3191c0, imac 0x1009f0, m1 0xdf460, ios 0x281374;
     void flipFinished() = win inline, imac 0x134380, m1 0x10a4b0, ios 0x29d2b0;
     void flipGravity(PlayerObject* object, bool flip, bool noEffects) = win 0x319e20, imac 0x102310, m1 0xe0b7c, ios 0x2821b0;
     void flipObjects() = win 0x350d30, imac 0x142bd0, m1 0x1163dc, ios 0x2a4ec4;
@@ -11166,7 +11166,7 @@ class GJEffectManager : cocos2d::CCNode {
     void postMoveActions() = win 0x36af30, imac 0x2d2170, m1 0x26f754;
     void preCollisionCheck() = win inline, imac 0x2cacf0, m1 0x269b38;
     void prepareMoveActions(float dt, bool intermediate) = win 0x369ae0, imac 0x2d0070, m1 0x26dd8c, ios 0x130cc;
-    void processColors() = win 0x365640, imac 0x2c9080, m1 0x268250;
+    void processColors() = win 0x365640, imac 0x2c9080, m1 0x268250, ios 0xf6d0;
     void processCopyColorPulseActions() = win 0x36bc50, imac 0x2c9740, m1 0x2687d8;
     void processInheritedColors() = win 0x365820, imac 0x2c93a0, m1 0x268500;
     void processMoveCalculations() = win inline, imac 0x2d2610, m1 0x26fab4;
@@ -13306,13 +13306,13 @@ class GJShopLayer : cocos2d::CCLayer, GJPurchaseDelegate, DialogDelegate, Reward
     void exitVideoAdItems() = imac 0x310540, m1 0x2a3210;
     bool init(ShopType type) = win 0x3af9b0, imac 0x30e690, m1 0x2a142c, ios 0x1c8f60;
     void onBack(cocos2d::CCObject* sender) = win 0x3b30c0, imac 0x310030, m1 0x2a2d18, ios 0x1ca47c;
-    void onCommunityCredits(cocos2d::CCObject* sender) = win 0x3b1e20, imac 0x30ffb0, m1 0x2a2ca0;
-    void onPlushies(cocos2d::CCObject* sender) = win inline, imac 0x30ffa0, m1 0x2a2c9c;
-    void onSelectItem(cocos2d::CCObject* sender) = win 0x3b2040, imac 0x3101f0, m1 0x2a2ecc;
+    void onCommunityCredits(cocos2d::CCObject* sender) = win 0x3b1e20, imac 0x30ffb0, m1 0x2a2ca0, ios 0x1ca450;
+    void onPlushies(cocos2d::CCObject* sender) = win inline, imac 0x30ffa0, m1 0x2a2c9c, ios 0x1ca44c;
+    void onSelectItem(cocos2d::CCObject* sender) = win 0x3b2040, imac 0x3101f0, m1 0x2a2ecc, ios 0x1ca604;
     void onVideoAd(cocos2d::CCObject* sender) = imac 0x30ffe0, m1 0x2a2ccc;
-    void showCantAffordMessage(GJStoreItem* item) = win 0x3b2280;
-    void showReactMessage() = win 0x3b3300, imac 0x3113d0, m1 0x2a3f34;
-    void updateCurrencyCounter() = win 0x3b1fd0, imac 0x310660, m1 0x2a3334;
+    void showCantAffordMessage(GJStoreItem* item) = win 0x3b2280, ios 0x1ca948;
+    void showReactMessage() = win 0x3b3300, imac 0x3113d0, m1 0x2a3f34, ios 0x1cb24c;
+    void updateCurrencyCounter() = win 0x3b1fd0, imac 0x310660, m1 0x2a3334, ios 0x1ca90c;
 
     bool m_closing;
     CCCounterLabel* m_currencyLabel;
@@ -24837,10 +24837,10 @@ class StartPosBrowser : FLAlertLayer, TableViewCellDelegate, OptionsObjectDelega
     virtual int getSelectedCellIdx() = win 0x4dc320, imac 0x3c4430, m1 0x348dfc, ios 0x1c1ca8;
     virtual void stateChanged(OptionsObject*) = win 0x3f5c0, imac 0x3c41b0, m1 0x348bb0, ios 0x1c1b44;
 
-    bool init(cocos2d::CCArray*, int) = win 0x4dba20, imac 0x3c38f0, m1 0x3483d0;
-    void onClose(cocos2d::CCObject* sender) = win 0x4dc330, imac 0x3c3c50, m1 0x34870c;
-    void setupList() = win 0x4dbdd0, imac 0x3c3cd0, m1 0x348780;
-    void updatePageLabel() = win inline, imac 0x3c41d0, m1 0x348bb8;
+    bool init(cocos2d::CCArray*, int) = win 0x4dba20, imac 0x3c38f0, m1 0x3483d0, ios 0x1c1470;
+    void onClose(cocos2d::CCObject* sender) = win 0x4dc330, imac 0x3c3c50, m1 0x34870c, ios 0x1c17a4;
+    void setupList() = win 0x4dbdd0, imac 0x3c3cd0, m1 0x348780, ios 0x1c1818;
+    void updatePageLabel() = win inline, imac 0x3c41d0, m1 0x348bb8, ios 0x1c1b4c;
 
     cocos2d::CCArray* m_startPosObjects;
     GJCommentListLayer* m_listLayer;
