@@ -8145,7 +8145,7 @@ class GameManager : GManager {
     cocos2d::ccColor3B colorForIdx(int index) = win 0x27c5b0, imac 0x368f00, m1 0x2f6528, ios 0x3b3a6c;
     int colorForPos(int pos) = win inline, imac 0x3693c0, m1 0x2f69f4, ios inline;
     std::string colorKey(int id, UnlockType type) = win 0x277680, imac 0x3616b0, m1 0x2f00a0;
-    bool commentsRestricted() = imac 0x36d760, m1 0x2fab7c;
+    bool commentsRestricted() = win inline, imac 0x36d760, m1 0x2fab7c, ios 0x3b6004;
     void completedAchievement(std::string key) = win 0x278140, imac 0x362470, m1 0x2f0f5c, ios 0x3b03f0;
     int countForType(IconType type) = win 0x27d010, imac 0x36a1d0, m1 0x2f770c, ios 0x3b44d4;
     int defaultFrameForAnimation(int objectID) = win inline, imac 0x247950, m1 0x1f12f4, ios inline;
