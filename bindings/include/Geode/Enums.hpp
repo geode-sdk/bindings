@@ -1171,7 +1171,7 @@ enum class LeaderboardStat {
 };
 
 // Geode addition
-enum class Gamemode {
+enum class GJGamemode {
     Cube = 0,
     Ship = 1,
     Ball = 2,
