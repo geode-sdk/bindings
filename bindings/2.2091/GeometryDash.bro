@@ -2131,12 +2131,12 @@ class CCSpriteWithHue : cocos2d::CCSprite {
     CCSpriteWithHue() = inline;
     virtual ~CCSpriteWithHue() = win 0x4c570, imac 0x8e100, m1 0x8357c, ios 0x17c08;
 
-    static CCSpriteWithHue* create(std::string const& file) = win inline, ios inline;
-    static CCSpriteWithHue* create(std::string const& file, cocos2d::CCRect const& rect) = win inline, ios inline;
+    static CCSpriteWithHue* create(std::string const& file) = win inline, imac 0x6c2c20, m1 0x5db564, ios inline;
+    static CCSpriteWithHue* create(std::string const& file, cocos2d::CCRect const& rect) = win inline, imac 0x6c2ce0, m1 0x5db630, ios inline;
     static CCSpriteWithHue* createWithSpriteFrame(cocos2d::CCSpriteFrame* frame) = win inline, imac 0x6c2f80, m1 0x5db91c, ios 0x238374;
     static CCSpriteWithHue* createWithSpriteFrameName(std::string const& frameName) = win 0x4c5b0, imac 0x6c3060, m1 0x5dba18, ios 0x238460;
     static CCSpriteWithHue* createWithTexture(cocos2d::CCTexture2D* texture) = win inline, imac 0x6c2db0, m1 0x5db710, ios inline;
-    static CCSpriteWithHue* createWithTexture(cocos2d::CCTexture2D* texture, cocos2d::CCRect const& rect, bool rotated) = win inline, ios inline;
+    static CCSpriteWithHue* createWithTexture(cocos2d::CCTexture2D* texture, cocos2d::CCRect const& rect, bool rotated) = win inline, imac 0x6c2eb0, m1 0x5db828, ios inline;
 
     virtual void draw() = win 0x4ccf0, imac 0x6c3a20, m1 0x5dc30c, ios 0x238a60;
     virtual bool initWithTexture(cocos2d::CCTexture2D* texture) = win 0x4c710, imac 0x6c32e0, m1 0x5dbcc0, ios 0x238690;
@@ -2149,15 +2149,15 @@ class CCSpriteWithHue : cocos2d::CCSprite {
 
     float getAlpha() = win inline, imac 0x6c3950, m1 0x5dc26c, ios inline;
     float getHue() = win inline, imac 0x6c3970, m1 0x5dc284, ios inline;
-    void getUniformLocations() = win inline, imac 0x6c3440, m1 0x5dbe0c;
+    void getUniformLocations() = win inline, imac 0x6c3440, m1 0x5dbe0c, ios 0x2387a4;
     void initShader() = win 0x4c7f0, imac 0x6c3100, m1 0x5dbaa4, ios 0x2384d8;
     void setCustomLuminance(float r, float g, float b) = win inline, imac 0x6c3a00, m1 0x5dc2fc, ios inline;
     void setEvenLuminance(float luminance) = win inline, imac 0x6c39d0, m1 0x5dc2dc, ios 0x238a44;
     void setHue(float hue) = win inline, imac 0x6c33f0, m1 0x5dbddc, ios inline;
     void setHueDegrees(float degrees) = win inline, imac 0x6c3980, m1 0x5dc28c, ios 0x238a00;
-    void setLuminance(float luminance) = win inline, imac 0x6c3410, m1 0x5dbde4;
+    void setLuminance(float luminance) = win inline, imac 0x6c3410, m1 0x5dbde4, ios 0x238780;
     void setupDefaultSettings() = win inline, imac 0x6c30e0, m1 0x5dba90, ios inline;
-    void updateColorMatrix() = win 0x4ca60, imac 0x6c34f0, m1 0x5dbecc;
+    void updateColorMatrix() = win 0x4ca60, imac 0x6c34f0, m1 0x5dbecc, ios 0x238858;
     void updateHue(float unused) = win inline, imac 0x6c33c0, m1 0x5dbdb0, ios inline;
 
     float m_hue;
@@ -7538,7 +7538,7 @@ class GameLevelManager : cocos2d::CCNode {
     int getCompletedGauntletLevels() = win inline, imac 0x548ef0, m1 0x49efcc, ios 0xacd64;
     cocos2d::CCArray* getCompletedLevels(bool useOrbCompletion) = win 0x21f3b0, imac 0x546c40, m1 0x49d114, ios 0xabb10;
     int getCompletedWeeklyLevels() = win 0x2200b0, imac 0x548820, m1 0x49e974, ios 0xac860;
-    int getDailyID(GJTimedLevelType type) = win inline, imac 0x580fd0, m1 0x4d2c74;
+    int getDailyID(GJTimedLevelType type) = win inline, imac 0x580fd0, m1 0x4d2c74, ios 0xcd764;
     int getDailyTimer(GJTimedLevelType type) = win inline, imac 0x581000, m1 0x4d2ca8;
     // levelVersion = 0 for latest
     void getDeathData(int levelID, int levelVersion, bool refresh) = win 0x2283a0;
