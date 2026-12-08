@@ -11277,8 +11277,10 @@ class GJEffectManager : cocos2d::CCNode {
     std::map<std::pair<int, int>, std::vector<GroupCommandObject2*>> m_unkMap770;
     float m_unk780;
     float m_unk784;
-    float m_unk788;
-    float m_unk78C;
+    [[renamed_from(m_unk788)]]
+    float m_cameraMoveX;
+    [[renamed_from(m_unk78C)]]
+    float m_cameraMoveY;
     [[renamed_from(m_unk790)]]
     float m_p1RotStepDiff;
     [[renamed_from(m_unk794)]]
