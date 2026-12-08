@@ -13788,8 +13788,9 @@ class GJUserScore : cocos2d::CCNode {
     int m_messageState;
     int m_friendStatus;
     int m_commentHistoryStatus;
-    int m_groupStatus;
-    int m_property63;
+    [[renamed_from(m_groupStatus)]]
+    int m_groupFriends;
+    int m_groupOthers;
     int m_friendTimestamp;
     std::string m_youtubeURL;
     std::string m_twitterURL;
