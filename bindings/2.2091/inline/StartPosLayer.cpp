@@ -3,7 +3,7 @@
 
 StartPosLayer::StartPosLayer() {
     m_startPosObject = nullptr;
-    m_startMode = GJGamemode::Cube;
+    m_startMode = 0;
     m_startSpeed = Speed::Normal;
     m_modeButtons = nullptr;
     m_speedButtons = nullptr;
