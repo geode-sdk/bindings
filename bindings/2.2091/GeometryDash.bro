@@ -19255,7 +19255,7 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     bool m_stateRingJump;
     bool m_wasJumpBuffered;
     bool m_wasRobotJump;
-    unsigned char m_stateJumpBuffered;
+    bool m_stateJumpBuffered;
     [[renamed_from(m_stateRingJump2)]]
     bool m_statePreJump; // input buffered but no jump triggered yet
     bool m_touchedRing;
