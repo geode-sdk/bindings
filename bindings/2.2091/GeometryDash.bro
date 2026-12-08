@@ -16367,14 +16367,14 @@ class LevelStatsInfoPopup : FLAlertLayer {
 
     virtual void keyBackClicked() = win 0x4281a0, ios 0x4f3b50, m1 0x80a364, imac 0x927c80;
 
-    std::string buildInfoText() = win 0x427250, ios 0x4f2d90;
-    std::string buildStatsText() = win 0x426da0;
-    std::string decodeProgress(std::string const&) = win 0x427c70;
+    std::string buildInfoText() = win 0x427250, imac 0x926430, m1 0x8092ec, ios 0x4f2d90;
+    std::string buildStatsText() = win 0x426da0, imac 0x926430, m1 0x808d9c, ios 0x4f296c;
+    std::string decodeProgress(std::string const&) = win 0x427c70, imac 0x927ab0, m1 0x80a1a4, ios 0x4f3980;
     bool init(GJGameLevel* level) = win 0x426920, imac 0x926000, m1 0x8089a8, ios 0x4f2584;
-    void onClose(cocos2d::CCObject* sender) = win 0x428190;
-    void onNextPage(cocos2d::CCObject* sender) = win 0x428170;
-    void onPrevPage(cocos2d::CCObject* sender) = win 0x428180;
-    void updatePage() = win 0x427e30;
+    void onClose(cocos2d::CCObject* sender) = win 0x428190, imac 0x809d1c, m1 0x809d1c, ios 0x4f35b8;
+    void onNextPage(cocos2d::CCObject* sender) = win 0x428170, imac 0x927620, m1 0x809d34, ios 0x4f35d0;
+    void onPrevPage(cocos2d::CCObject* sender) = win 0x428180, imac 0x927600, m1 0x809d2c, ios 0x4f35c8;
+    void updatePage() = win 0x427e30, imac 0x927640, m1 0x809d40, ios 0x4f35dc;
 
     GJGameLevel* m_level;
     TextArea* m_statsText;
