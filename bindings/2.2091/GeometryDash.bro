@@ -16237,7 +16237,7 @@ class LevelSettingsObject : cocos2d::CCNode {
 
     GJEffectManager* m_effectManager;
     // property kA2
-    int m_startMode;
+    Gamemode m_startMode;
     // property kA4
     Speed m_startSpeed;
     // property kA3
@@ -24871,7 +24871,7 @@ class StartPosLayer : SetupTriggerPopup {
     void onSelectSpeed(cocos2d::CCObject* sender) = win 0x45fc90, imac 0x25e280, m1 0x206074, ios 0x210e68;
 
     StartPosObject* m_startPosObject;
-    int m_startMode;
+    Gamemode m_startMode;
     Speed m_startSpeed;
     cocos2d::CCArray* m_modeButtons;
     cocos2d::CCArray* m_speedButtons;

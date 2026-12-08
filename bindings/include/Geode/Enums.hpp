@@ -1170,6 +1170,18 @@ enum class LeaderboardStat {
     UserCoins = 3
 };
 
+// Geode addition
+enum class Gamemode {
+    Cube = 0,
+    Ship = 1,
+    Ball = 2,
+    UFO = 3,
+    Wave = 4,
+    Robot = 5,
+    Spider = 6,
+    Swing = 7,
+};
+
 // Wylie Addition (https://github.com/Wyliemaster/GD-Decompiled/blob/main/GD/code/headers/Layers/LevelSettingsLayer.h)
 enum class Speed {
     Normal = 0,
