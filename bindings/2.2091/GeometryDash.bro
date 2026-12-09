@@ -11128,7 +11128,7 @@ class GJEffectManager : cocos2d::CCNode {
     cocos2d::ccColor3B colorForPulseEffect(cocos2d::ccColor3B const& color, PulseEffectAction* action) = win 0x36bfb0, imac 0x2c9e70, m1 0x268e84, ios 0xfe5c;
     void controlActionsForControlID(int id, GJActionCommand command) = win 0x368280, imac 0x2cd150, m1 0x26b830;
     void controlActionsForTrigger(EffectGameObject* object, GJActionCommand command) = win 0x368bc0, imac 0x2ce0d0, m1 0x26c488, ios 0x1237c;
-    int countForItem(int id) = win 0x36cb70, imac 0x2d4b60, m1 0x271a48;
+    int countForItem(int id) = win 0x36cb70, imac 0x2d4b60, m1 0x271a48, ios 0x15640;
     void createFollowCommand(float xMod, float yMod, float duration, int targetID, int centerID, int uniqueID, int controlID) = win 0x366da0, imac 0x2cb760, m1 0x26a45c;
     GroupCommandObject2* createKeyframeCommand(int targetID, cocos2d::CCArray* group, GameObject* object, int uniqueID, int controlID, bool temporary, float posXMod, float posYMod, float rotMod, float scaleXMod, float scaleYMod, float timeMod, std::vector<int> const& remapKeys) = win 0x366fd0, imac 0x2cba20, m1 0x26a6fc;
     void createMoveCommand(cocos2d::CCPoint pt, int groupID, float duration, int easingType, float easingRate, bool lockPlayerX, bool lockPlayerY, bool lockCameraX, bool lockCameraY, float moveModX, float moveModY, int uniqueID, int controlID) = win 0x3669e0, imac 0x2cb3b0, m1 0x26a100;
@@ -11216,7 +11216,7 @@ class GJEffectManager : cocos2d::CCNode {
     void updateColorAction(ColorAction* action) = win inline, imac 0x2d2870, m1 0x26fcf4;
     void updateColorEffects(float dt) = win inline, imac 0x2ca230, m1 0x269234;
     void updateColors(cocos2d::ccColor3B color1, cocos2d::ccColor3B color2) = win inline, imac 0x2c8ce0, m1 0x267edc;
-    void updateCountForItem(int id, int count) = win 0x36cc30, imac 0x2d4d30, m1 0x271bb4;
+    void updateCountForItem(int id, int count) = win 0x36cc30, imac 0x2d4d30, m1 0x271bb4, ios 0x156f4;
     void updateEffects(float dt) = win 0x366180, imac 0x2ca110, m1 0x269138, ios 0x10094;
     void updateOpacityAction(OpacityEffectAction* action) = win inline, imac 0x2d2da0, m1 0x2700cc;
     void updateOpacityEffects(float dt) = win inline, imac 0x2ca750, m1 0x269674;
