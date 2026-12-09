@@ -111,7 +111,7 @@ void GJBaseGameLayer::animateInGroundNew(bool unk1, float unk2, bool unk3) {}
 void GJBaseGameLayer::animatePortalY(float fromY, float toY, float duration, float easingRate) {
     m_gameState.m_portalY = fromY;
     if (fromY != toY) {
-        m_gameState.tweenValue(fromY, toY, 9, duration, 1, easingRate, -1, -1);
+        m_gameState.tweenValue(fromY, toY, std::to_underlying(TweenAction::PortalY), duration, 1, easingRate, -1, -1);
         if (m_gameState.m_cameraZoom != m_gameState.m_targetCameraZoom) {
             m_gameState.m_portalYDuringZoom = true;
         }
@@ -137,7 +137,7 @@ int GJBaseGameLayer::buttonIDToButton(int id) {
 void GJBaseGameLayer::cameraMoveX(float value, float duration, float rate, bool unused) {
     float x = m_gameState.m_cameraPosition.x;
     m_gameState.m_cameraMoveXActive = true;
-    m_gameState.tweenValue(x, value, 1, duration, 1, rate, -1, -1);
+    m_gameState.tweenValue(x, value, std::to_underlying(TweenAction::CameraPosX), duration, 1, rate, -1, -1);
 }
 
 void GJBaseGameLayer::cameraMoveY(float value, float duration, float rate, bool force) {
@@ -145,7 +145,7 @@ void GJBaseGameLayer::cameraMoveY(float value, float duration, float rate, bool 
         float y = m_gameState.m_cameraPosition.y;
         m_gameState.m_cameraMoveYActive = true;
         m_gameState.m_cameraMoveYTarget = value;
-        m_gameState.tweenValue(y, value, 2, duration, 1, rate, -1, -1);
+        m_gameState.tweenValue(y, value, std::to_underlying(TweenAction::CameraPosY), duration, 1, rate, -1, -1);
     }
 }
 
@@ -321,10 +321,10 @@ void GJBaseGameLayer::unlinkAllEvents() {
 void GJBaseGameLayer::updateInternalCamOffsetX(float offsetX, float duration, float easingRate) {
     m_gameState.m_internalCameraOffsetTarget.x = offsetX;
     if (duration > 0.f) {
-        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.x, offsetX, 18, duration, 1, easingRate, -1, -1);
+        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.x, offsetX, std::to_underlying(TweenAction::InternalCameraOffsetX), duration, 1, easingRate, -1, -1);
     }
     else {
-        m_gameState.stopTweenAction(18);
+        m_gameState.stopTweenAction(std::to_underlying(TweenAction::InternalCameraOffsetX));
         m_gameState.m_internalCameraOffset.x = m_gameState.m_internalCameraOffsetTarget.x;
     }
 }
@@ -332,10 +332,10 @@ void GJBaseGameLayer::updateInternalCamOffsetX(float offsetX, float duration, fl
 void GJBaseGameLayer::updateInternalCamOffsetY(float offsetY, float duration, float easingRate) {
     m_gameState.m_internalCameraOffsetTarget.y = offsetY;
     if (duration > 0.f) {
-        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.y, offsetY, 19, duration, 1, easingRate, -1, -1);
+        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.y, offsetY, std::to_underlying(TweenAction::InternalCameraOffsetY), duration, 1, easingRate, -1, -1);
     }
     else {
-        m_gameState.stopTweenAction(19);
+        m_gameState.stopTweenAction(std::to_underlying(TweenAction::InternalCameraOffsetY));
         m_gameState.m_internalCameraOffset.y = m_gameState.m_internalCameraOffsetTarget.y;
     }
 }
@@ -412,7 +412,7 @@ void GJBaseGameLayer::animateOutGroundNew(bool instant) {
     if (m_gameState.m_dualStaticCamera) {
         this->resetStaticCamera(false, true);
     }
-    m_gameState.tweenValue(m_gameState.m_dualAnimationProgress, 0.f, 25, m_gameState.m_isDualMode ? .32f : .4f, 1, 1.5f, -1, -1);
+    m_gameState.tweenValue(m_gameState.m_dualAnimationProgress, 0.f, std::to_underlying(TweenAction::DualGroundProgress), m_gameState.m_isDualMode ? .32f : .4f, 1, 1.5f, -1, -1);
 }
 
 void GJBaseGameLayer::applyLevelSettings(GameObject* object) {

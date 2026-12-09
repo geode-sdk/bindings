@@ -1227,6 +1227,28 @@ enum class GameObjectClassType {
     Smart = 5,
 };
 
+// Geode addition
+enum class TweenAction {
+    CameraPosX = 1,
+    CameraPosY = 2,
+    LevelFlipProgress = 7,
+    PortalY = 9,
+    StaticCameraPositionX = 10,
+    StaticCameraPositionY = 11,
+    StaticExitOffsetX = 12,
+    StaticExitOffsetY = 13,
+    CameraZoom = 14,
+    CameraOffsetX = 15,
+    CameraOffsetY = 16,
+    CameraAngle = 17,
+    InternalCameraOffsetX = 18,
+    InternalCameraOffsetY = 19,
+    MiddleGroundOffsetY = 20,
+    StaticTransitionProgressX = 21,
+    StaticTransitionProgressY = 22,
+    DualGroundProgress = 25,
+};
+
 // 2.209 Additions
 
 enum class EditorCommand {
