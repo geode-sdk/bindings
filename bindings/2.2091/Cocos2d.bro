@@ -1840,7 +1840,7 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
     void updateModifierKeys(bool, bool, bool, bool) = imac 0x1e6a70, m1 0x199fac, ios inline;
     void flushPendingDelegates() = ios inline;
     void releaseAllKeys(double) = ios inline;
-    void dispatchToTopDelegate(enumKeyCodes key, bool down, std::vector<int> const& actions, double timestamp) = ios inline;
+    void dispatchToTopDelegate(cocos2d::enumKeyCodes key, bool down, std::vector<int> const& actions, double timestamp) = ios inline;
 
     [[renamed_from(m_pDelegates)]]
     cocos2d::CCArray* m_pHandlers;
