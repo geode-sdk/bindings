@@ -1817,7 +1817,7 @@ class cocos2d::CCKeyboardActionManager : cocos2d::CCObject {
     virtual bool handleGlobalAction(int, bool) = mac inline, ios inline;
 }
 
-[[link(win, android, ios)]]
+[[link(win, android)]]
 class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
     // bool getAltKeyPressed() const;
     // bool getBlockRepeat() const;
@@ -1829,15 +1829,19 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
     CCKeyboardDispatcher() = imac 0x1e5a10, m1 0x199120, ios 0x2d6404;
     virtual ~CCKeyboardDispatcher() = imac 0x1e5b90, m1 0x199270, ios 0x2d6514;
 
-    static cocos2d::enumKeyCodes convertKeyCode(cocos2d::enumKeyCodes) = imac 0x1e6600, m1 0x199b48;
+    static cocos2d::enumKeyCodes convertKeyCode(cocos2d::enumKeyCodes) = imac 0x1e6600, m1 0x199b48, ios inline;
 
     void addDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d00, m1 0x1993e4, ios 0x2d6608;
-    bool dispatchKeyboardMSG(cocos2d::enumKeyCodes, bool, bool, double) = imac 0x1e5d80, m1 0x19947c;
+    bool dispatchKeyboardMSG(cocos2d::enumKeyCodes, bool, bool, double) = imac 0x1e5d80, m1 0x19947c, ios inline;
     void forceAddDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d50, m1 0x199440, ios 0x2d6650;
     void forceRemoveDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5c70, m1 0x199350, ios 0x2d6574;
     char const* keyToString(cocos2d::enumKeyCodes) = imac 0x1e6ab0, m1 0x199fc4, ios 0x2d668c;
     void removeDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5bc0, m1 0x199288, ios 0x2d652c;
-    void updateModifierKeys(bool, bool, bool, bool) = imac 0x1e6a70, m1 0x199fac;
+    void updateModifierKeys(bool, bool, bool, bool) = imac 0x1e6a70, m1 0x199fac, ios inline;
+    void flushPendingDelegates() = ios inline;
+    void releaseAllKeys(double) = ios inline;
+    [[missing(mac)]] // causes compile errors on macos
+    protected void dispatchToTopDelegate(cocos2d::enumKeyCodes key, bool down, std::vector<int> const& actions, double timestamp) = ios inline;
 
     [[renamed_from(m_pDelegates)]]
     cocos2d::CCArray* m_pHandlers;
@@ -1853,7 +1857,6 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
     bool m_bBlockRepeat;
 }
 
-[[link(win, android, ios)]]
 class cocos2d::CCKeyboardHandler : cocos2d::CCObject {
     virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10, ios 0x2b3418;
 
@@ -1862,7 +1865,7 @@ class cocos2d::CCKeyboardHandler : cocos2d::CCObject {
     virtual bool initWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc80, m1 0x3a2f2c, ios 0x2b3484;
 
     cocos2d::CCKeyboardDelegate* getDelegate() = imac 0x42bae0, m1 0x3a2db0, ios 0x2b3410;
-    void setDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc10, m1 0x3a2ec0;
+    void setDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc10, m1 0x3a2ec0, ios inline;
 }
 
 [[link(win, android)]]
