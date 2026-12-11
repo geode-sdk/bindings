@@ -905,6 +905,7 @@ class cocos2d::CCDirector : cocos2d::CCObject, cocos2d::TypeInfo {
     // bool isPaused();
     // bool isSendCleanupToScene();
     int levelForSceneInStack(cocos2d::CCScene*) = imac 0x478fe0, m1 0x3e37d8, ios inline;
+    void noteInput() = imac 0x4794c0, m1 0x3e3c1c, ios 0x207c5c;
     void pause() = imac 0x4791d0, m1 0x3e3978, ios 0x207a08;
     void popScene() = imac 0x478d40, m1 0x3e3560, ios 0x207668;
     bool popSceneWithTransition(float, cocos2d::PopTransition) = imac 0x478dd0, m1 0x3e35ec, ios 0x2076ec;
@@ -1830,11 +1831,11 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
 
     static cocos2d::enumKeyCodes convertKeyCode(cocos2d::enumKeyCodes) = imac 0x1e6600, m1 0x199b48;
 
-    void addDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d00, m1 0x1993e4;
+    void addDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d00, m1 0x1993e4, ios 0x2d6608;
     bool dispatchKeyboardMSG(cocos2d::enumKeyCodes, bool, bool, double) = imac 0x1e5d80, m1 0x19947c;
-    void forceAddDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d50, m1 0x199440;
+    void forceAddDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5d50, m1 0x199440, ios 0x2d6650;
     void forceRemoveDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5c70, m1 0x199350, ios 0x2d6574;
-    char const* keyToString(cocos2d::enumKeyCodes) = imac 0x1e6ab0, m1 0x199fc4;
+    char const* keyToString(cocos2d::enumKeyCodes) = imac 0x1e6ab0, m1 0x199fc4, ios 0x2d668c;
     void removeDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x1e5bc0, m1 0x199288, ios 0x2d652c;
     void updateModifierKeys(bool, bool, bool, bool) = imac 0x1e6a70, m1 0x199fac;
 
@@ -1854,9 +1855,9 @@ class cocos2d::CCKeyboardDispatcher : cocos2d::CCObject {
 
 [[link(win, android, ios)]]
 class cocos2d::CCKeyboardHandler : cocos2d::CCObject {
-    virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10;
+    virtual ~CCKeyboardHandler() = imac 0x42bb50, m1 0x3a2e10, ios 0x2b3418;
 
-    static cocos2d::CCKeyboardHandler* handlerWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bcd0, m1 0x3a2f80;
+    static cocos2d::CCKeyboardHandler* handlerWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bcd0, m1 0x3a2f80, ios 0x2b34cc;
 
     virtual bool initWithDelegate(cocos2d::CCKeyboardDelegate*) = imac 0x42bc80, m1 0x3a2f2c, ios 0x2b3484;
 

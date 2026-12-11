@@ -396,6 +396,10 @@ void GameManager::clearGJLog() {
     m_gjLog->removeAllObjects();
 }
 
+bool GameManager::commentsRestricted() {
+    return this->safeModeEnabled() || this->getGameVariable(GameVar::DisableComments);
+}
+
 void GameManager::didExitPlayscene() {
     if (this->m_unkBool8) {
         this->m_unkBool8 = false;

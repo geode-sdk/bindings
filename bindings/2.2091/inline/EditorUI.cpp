@@ -172,11 +172,6 @@ void EditorUI::showDeleteConfirmation() {
     m_gridSize = size;
     m_editorLayer->m_drawGridLayer->m_gridSize = size;
 }*/
-
-void EditorUI::updateGroupIDBtn2() {
-    m_goToBaseBtn->setVisible(m_editorLayer->m_currentLayer >= 0);
-    m_layerPlusBtn->setVisible(!(m_editorLayer->m_currentLayer >= 0));
-}
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
@@ -631,6 +626,13 @@ void EditorUI::setupEditMenu() {
 
 #if defined(GEODE_IS_IOS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_ANDROID)
 EditorUI* EditorUI::getUI() { return this; }
+#endif
+
+#if defined(GEODE_IS_IOS) || defined(GEODE_IS_MACOS) || defined(GEODE_IS_WINDOWS)
+void EditorUI::updateGroupIDBtn2() {
+    m_goToBaseBtn->setVisible(m_editorLayer->m_currentLayer >= 0);
+    m_layerPlusBtn->setVisible(!(m_editorLayer->m_currentLayer >= 0));
+}
 #endif
 
 #if defined(GEODE_IS_IOS)
