@@ -15,4 +15,6 @@ CCMenuExtra::CCMenuExtra() {
     m_repeatInterval = 0.f;
     m_repeatActive = false;
 }
+
+CCMenuExtra::~CCMenuExtra() {}
 #endif

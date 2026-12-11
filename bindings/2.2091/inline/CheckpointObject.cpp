@@ -38,4 +38,3 @@ void CheckpointObject::setObject(GameObject* object) {
 
 #if defined(GEODE_IS_IOS)
 #endif
-

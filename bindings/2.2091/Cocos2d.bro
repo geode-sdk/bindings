@@ -4326,7 +4326,7 @@ class cocos2d::CCSpriteFrame : cocos2d::CCObject {
 class cocos2d::CCSpriteFrameCache : cocos2d::CCObject {
     // CCSpriteFrameCache();
     // CCSpriteFrameCache(cocos2d::CCSpriteFrameCache const&);
-    virtual ~CCSpriteFrameCache() = imac 0x307460, m1 0x29aa20, ios 0x462ca8;
+    virtual ~CCSpriteFrameCache() = imac 0x307460, m1 0x29aa20, ios 0x462d10;
 
     static void purgeSharedSpriteFrameCache() = imac 0x307430, m1 0x29a9f4, ios 0x462c7c;
     static cocos2d::CCSpriteFrameCache* sharedSpriteFrameCache() = imac 0x3072d0, m1 0x29a888, ios 0x462b98;
