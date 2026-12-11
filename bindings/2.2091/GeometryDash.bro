@@ -1856,7 +1856,8 @@ class CCMoveCNode : cocos2d::CCObject {
     double m_unk068;
     bool m_unk070;
     bool m_unk071;
-    int m_unk074;
+    [[renamed_from(m_unk074)]]
+    int m_centerGroupID;
     bool m_unk078;
     int m_unk07c;
     [[renamed_from(m_unk080)]]
@@ -1868,10 +1869,14 @@ class CCMoveCNode : cocos2d::CCObject {
     [[renamed_from(m_unk098)]]
     double m_optimizedMoveY;
     double m_unk0a0;
-    double m_unk0a8;
-    double m_unk0b0;
-    int m_unk0b8;
-    double m_unk0c0;
+    [[renamed_from(m_unk0a8)]]
+    double m_followYSpeed;
+    [[renamed_from(m_unk0b0)]]
+    double m_followYDelay;
+    [[renamed_from(m_unk0b8)]]
+    int m_followYOffset;
+    [[renamed_from(m_unk0c0)]]
+    double m_followYMaxSpeed;
     GroupCommandObject2* m_groupObject;
     bool m_unk0d0;
     bool m_unk0d1;

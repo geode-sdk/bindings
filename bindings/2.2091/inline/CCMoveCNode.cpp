@@ -9,7 +9,7 @@ CCMoveCNode::CCMoveCNode() {
     m_unk068 = 0.0;
     m_unk070 = false;
     m_unk071 = false;
-    m_unk074 = 0;
+    m_centerGroupID = 0;
     m_unk078 = false;
     m_unk07c = 0;
     m_followModX = 1.0;
@@ -17,10 +17,10 @@ CCMoveCNode::CCMoveCNode() {
     m_optimizedMoveX = 0.0;
     m_optimizedMoveY = 0.0;
     m_unk0a0 = 0.0;
-    m_unk0a8 = 0.0;
-    m_unk0b0 = 0.0;
-    m_unk0b8 = 0;
-    m_unk0c0 = 0.0;
+    m_followYSpeed = 0.0;
+    m_followYDelay = 0.0;
+    m_followYOffset = 0;
+    m_followYMaxSpeed = 0.0;
     m_groupObject = nullptr;
     m_unk0d0 = false;
     m_unk0d1 = false;
@@ -38,7 +38,7 @@ void CCMoveCNode::reset() {
     m_unk068 = 0.0;
     m_unk070 = false;
     m_unk071 = false;
-    m_unk074 = 0;
+    m_centerGroupID = 0;
     m_unk078 = false;
     m_unk07c = 0;
     m_followModX = 1.0;
@@ -46,10 +46,10 @@ void CCMoveCNode::reset() {
     m_optimizedMoveX = 0.0;
     m_optimizedMoveY = 0.0;
     m_unk0a0 = 0.0;
-    m_unk0a8 = 0.0;
-    m_unk0b0 = 0.0;
-    m_unk0b8 = 0;
-    m_unk0c0 = 0.0;
+    m_followYSpeed = 0.0;
+    m_followYDelay = 0.0;
+    m_followYOffset = 0;
+    m_followYMaxSpeed = 0.0;
     m_groupObject = nullptr;
     m_unk0d0 = false;
     m_groupObjects.clear();
