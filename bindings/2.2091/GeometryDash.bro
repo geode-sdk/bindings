@@ -18871,7 +18871,7 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     void boostPlayer(float yVelocity) = win 0x4fe2f0, imac 0x3f36b0, m1 0x37013c, ios 0x2bcb68;
     void bumpPlayer(float bumpMod, int objectType, bool noEffects, GameObject* object) = win 0x4fdae0, imac 0x4078c0, m1 0x381d78, ios 0x2c97d4;
     bool buttonDown(PlayerButton button) = win inline, imac 0x402710, m1 0x37cfbc, ios inline;
-    bool canStickToGround() = win inline, imac 0x403080, m1 0x37d8b4;
+    bool canStickToGround() = win inline, imac 0x403080, m1 0x37d8b4, ios 0x2c62e4;
     void checkSnapJumpToObject(GameObject* object) = win 0x4f1eb0, imac 0x3f9f40, m1 0x375664;
     bool collidedWithObject(float dt, GameObject* object) = win inline, imac 0x3f9e90, m1 0x3755a4, ios 0x2c1080;
     bool collidedWithObject(float dt, GameObject* object, cocos2d::CCRect rect, bool skipCheck) = win 0x4efc90, imac 0x3f3950, m1 0x3703b0, ios 0x2bcda8;
@@ -18885,7 +18885,7 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     void createSpider(int frame) = win 0x4e64c0, imac 0x3e9540, m1 0x367354, ios 0x2b579c;
     void deactivateParticle() = win 0x4e9b40, imac 0x3ee9a0, m1 0x36bbc4, ios 0x2b92f0;
     void deactivateStreak(bool stop) = win inline, imac 0x3e9f60, m1 0x367cf4, ios 0x2b608c;
-    bool destroyFromHitHead() = win inline, imac 0x405ff0, m1 0x38059c;
+    bool destroyFromHitHead() = win inline, imac 0x405ff0, m1 0x38059c, ios 0x2c838c;
     void didHitHead() = win 0x4f1e30, imac 0x3fa4b0, m1 0x375b64;
     void disableCustomGlowColor() = win inline, imac 0x406d80, m1 0x3811f4, ios inline;
     void disablePlayerControls() = win 0x4fd790, imac 0x4075c0, m1 0x381a30, ios 0x2c9610;
@@ -18930,8 +18930,8 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     /// @note this will return false for PlayerObjects in MenuGameLayer
     /// @note this might break if you call from PlayerObject::init
     bool isPlayer2() = inline;
-    bool isSafeFlip(float flipTime) = win inline, imac 0x3f8d00, m1 0x374584;
-    bool isSafeHeadTest() = win inline, imac 0x408270, m1 0x38267c;
+    bool isSafeFlip(float flipTime) = win inline, imac 0x3f8d00, m1 0x374584, ios 0x2c0308;
+    bool isSafeHeadTest() = win inline, imac 0x408270, m1 0x38267c, ios 0x2c9f58;
     bool isSafeMode(float changeTime) = win inline, imac 0x3f8cc0, m1 0x374558, ios inline;
     bool isSafeSpiderFlip(float flipTime) = win inline, imac 0x3fa6c0, m1 0x375d20, ios inline;
 
@@ -18968,7 +18968,7 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
     bool preSlopeCollision(float dt, GameObject* object) = win 0x4ed660, imac 0x3f87d0, m1 0x3740c0;
     void propellPlayer(float yVelocity, bool noEffects, int objectType) = win 0x4fdc90, imac 0x407bd0, m1 0x382054, ios 0x2c9a28;
     bool pushButton(PlayerButton button) = win 0x4f6200, imac 0x401090, m1 0x37bbd8, ios 0x2c4b0c;
-    void pushDown() = win inline, imac 0x4082e0, m1 0x3826f4;
+    void pushDown() = win inline, imac 0x4082e0, m1 0x3826f4, ios 0x2c9fb4;
     void pushPlayer(float yVelocity) = win inline, imac 0x407dd0, m1 0x38227c, ios inline;
     void redirectDash(float rotation) = win inline, imac 0x3fdbe0, m1 0x378c40, ios 0x2c2774;
     void redirectPlayerForce(float rotation, float modifier, float minimum, float maximum) = win 0x4fe0a0, imac 0x407fa0, m1 0x382404, ios 0x2c9d20;
