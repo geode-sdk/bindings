@@ -26,4 +26,3 @@ MusicDelegateHandler* MusicDelegateHandler::create(MusicDownloadDelegate* delega
 
 #if defined(GEODE_IS_IOS)
 #endif
-

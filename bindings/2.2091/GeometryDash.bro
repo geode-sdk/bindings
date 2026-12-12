@@ -17515,7 +17515,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     bool isMusicFavorite(int);
     bool isMusicLibraryLoaded() = win inline, imac 0x65cb50, m1 0x596454, ios inline;
     bool isNewsFeedLoaded() = win inline, imac inline, m1 inline, ios inline;
-    bool isNewsImageDownloaded(std::string imageKey) = win 0x493510;
+    bool isNewsImageDownloaded(std::string imageKey) = win 0x493510, imac 0x663640, m1 0x59c4a0;
     bool isResourceSFX(int id) = win inline, imac 0x650010, m1 0x58a9a8, ios inline;
     bool isResourceSong(int id) = win inline, imac 0x64f9c0, m1 0x58a474, ios inline;
     bool isRunningActionForSongID(int id) = win 0x482870, imac 0x64b650, m1 0x5864f4, ios 0x1d2da0;
@@ -17551,8 +17551,8 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void parseMusicLibrary() = win 0x48cf00, imac 0x65a610, m1 0x594654, ios 0x1dbc84;
     void parseNewsFeed() = win 0x492170, imac 0x661c20, m1 0x59b008, ios 0x1e0638;
     void parseSFXLibrary() = win 0x48fc30, imac 0x65f910, m1 0x5990fc, ios 0x1df084;
-    std::string pathForNewsFolder() = win 0x4933b0, imac 0x663510, m1 0x59c370, ios 0x1e05b4;
-    std::string pathForNewsImage(std::string imageKey) = win 0x493430, m1 inline, ios 0x1e12d4;
+    std::string pathForNewsFolder() = win 0x4933b0, imac 0x661ba0, m1 0x59af84, ios 0x1e05b4;
+    std::string pathForNewsImage(std::string imageKey) = win 0x493430, imac 0x663510, m1 0x59c370, ios 0x1e12d4;
     std::string pathForSFX(int id) = win 0x484b70, imac 0x650150, m1 0x58aa8c, ios 0x1d586c;
     std::string pathForSFXFolder(int id) = win 0x484a20, imac 0x650210, m1 0x58ab70, ios 0x1d5938;
     std::string pathForSong(int id) = win 0x484830, imac 0x64eb00, m1 0x58961c, ios 0x1d4bc0;
@@ -17765,7 +17765,7 @@ class NewsPopup : FLAlertLayer, FLAlertLayerProtocol, MusicDownloadDelegate {
     void onNextPage(cocos2d::CCObject* sender) = win 0x49fc50, imac 0x958f40, m1 0x83775c;
     void onPrevPage(cocos2d::CCObject* sender) = win 0x49fc30, imac 0x958f20, m1 0x837748;
     bool pageReferencesImage(int, std::string) = win 0x49fb10;
-    void prefetchPageImages(int) = win 0x49f920;
+    void prefetchPageImages(int) = win 0x49f920, imac 0x95ab50, m1 0x8390e8;
     void rebuildPage(int) = win 0x49e6c0, imac 0x959040, m1 0x837844, ios 0x518264;
     void refreshFromManager() = win 0x49e4c0, imac 0x958f80, m1 0x837794;
 
@@ -17870,8 +17870,8 @@ class NotificationFilterPopup : SetupTriggerPopup {
 
     static NotificationFilterPopup* create(NotificationsPage*) = imac 0x98be40, m1 0x8662dc;
 
-    virtual void keyBackClicked() = win 0xa6580, ios 0x53c760, m1 0x8679e8, imac 0x98d630;
-    virtual void onClose(cocos2d::CCObject* sender) = win 0x479e30, ios 0x53c70c, m1 0x867904, imac 0x98d540;
+    virtual void keyBackClicked() = win 0xa6580, imac 0x98d630, m1 0x8679e8, ios 0x53c760;
+    virtual void onClose(cocos2d::CCObject* sender) = win 0x479e30, imac 0x98d540, m1 0x867904, ios 0x53c70c;
 
     bool init(NotificationsPage*) = win 0x4790f0, imac 0x98ca80, m1 0x866eac;
     void onDownloadMilestones(cocos2d::CCObject* sender) = win 0x479d40, imac 0x98d3b0, m1 0x867758;
@@ -17948,7 +17948,7 @@ class NumberInputDelegate {
 [[link(android)]]
 class NumberInputLayer : FLAlertLayer {
     NumberInputLayer() = win 0x4a1060, inline;
-    virtual ~NumberInputLayer() = win 0x4a11a0, ios 0x11d808, imac 0x488e40, m1 0x3f268c;
+    virtual ~NumberInputLayer() = win 0x4a11a0, imac 0x488e40, m1 0x3f268c, ios 0x11d808;
 
     static NumberInputLayer* create() = win inline, ios 0x11d840;
 
@@ -18008,7 +18008,7 @@ class ObjectControlGameObject : EffectGameObject {
 
 [[link(android)]]
 class ObjectManager : cocos2d::CCNode {
-    virtual ~ObjectManager() = win 0x7be40, ios 0x2eb154, imac 0x877eb0, m1 0x76dcbc;
+    virtual ~ObjectManager() = win 0x7be40, imac 0x877eb0, m1 0x76dcbc, ios 0x2eb154;
 
     static ObjectManager* instance() = win 0x7bec0, imac 0x876060, m1 0x76c090, ios 0x2ea334;
     static cocos2d::CCDictionary* replaceAllOccurencesOfString(cocos2d::CCString* target, cocos2d::CCString* replacement, cocos2d::CCDictionary* dict) = win 0x7cd70, imac 0x876e90, m1 0x76ce2c;
@@ -18030,7 +18030,7 @@ class ObjectManager : cocos2d::CCNode {
 
 [[link(android)]]
 class ObjectToolbox : cocos2d::CCNode {
-    virtual ~ObjectToolbox() = win 0x4a1b60, ios 0x3166a0, imac 0x749340, m1 0x655d88;
+    virtual ~ObjectToolbox() = win 0x4a1b60, imac 0x749340, m1 0x655d88, ios 0x3166a0;
 
     static ObjectToolbox* sharedState() = win 0x4a1be0, imac 0x749280, m1 0x655cd4, ios 0x316630;
 
@@ -18122,7 +18122,7 @@ class OptionsLayer : GJDropDownLayer, FLAlertLayerProtocol, VolumeChangeDelegate
 
 [[link(android)]]
 class OptionsObject : cocos2d::CCObject {
-    virtual ~OptionsObject() = win 0x399c70, ios 0x37ee6c, imac 0x29d8e0, m1 0x240d68;
+    virtual ~OptionsObject() = win 0x399c70, imac 0x29d8e0, m1 0x240d68, ios 0x37ee6c;
 
     static OptionsObject* create(int id, bool enabled, std::string name, OptionsObjectDelegate* delegate) = win 0x3a99e0, imac 0x29d960, m1 0x240e00;
 
@@ -18145,7 +18145,7 @@ class OptionsObjectDelegate {
 
 [[link(android)]]
 class OptionsScrollLayer : FLAlertLayer, TableViewCellDelegate {
-    virtual ~OptionsScrollLayer() = win 0x47a040, ios 0x46adc8, imac 0x6eb020, m1 0x5fe8d4;
+    virtual ~OptionsScrollLayer() = win 0x47a040, imac 0x6eb020, m1 0x5fe8d4, ios 0x46adc8;
 
     static OptionsScrollLayer* create(cocos2d::CCArray*, bool, std::string, MusicSearchResult*) = win 0x47e380, imac 0x6ea930, m1 0x5fe33c, ios 0x46a918;
 
@@ -18227,7 +18227,7 @@ class PagedListPopup : FLAlertLayer {
 [[link(android)]]
 class ParentalGateLayer : NumberInputLayer {
     ParentalGateLayer() = win inline;
-    virtual ~ParentalGateLayer() = win 0x4a11a0, ios 0x119084, imac 0x488d80, m1 0x3f25f0;
+    virtual ~ParentalGateLayer() = win 0x4a11a0, imac 0x488d80, m1 0x3f25f0, ios 0x119084;
 
     static ParentalGateLayer* create() = win 0x4d3ba0, imac 0x87beb0, m1 0x77164c;
 
@@ -18289,7 +18289,7 @@ class ParentalOptionsLayer : FLAlertLayer {
 
 [[link(android)]]
 class ParentalPrivacyPopup : UploadActionPopup, GJAccountSettingsDelegate, UserInfoDelegate {
-    virtual ~ParentalPrivacyPopup() = win 0x4cac00, ios 0x1186e4, imac 0x887070, m1 0x77bccc;
+    virtual ~ParentalPrivacyPopup() = win 0x4cac00, imac 0x887070, m1 0x77bccc, ios 0x1186e4;
 
     static ParentalPrivacyPopup* create(bool) = win 0x4d4010, imac 0x8868c0, m1 0x77b538;
 
@@ -18455,7 +18455,7 @@ class PlatformDownloadDelegate {
 
 [[link(android)]]
 class PlatformerControlsPopup : SetupTriggerPopup, UploadActionDelegate, UploadPopupDelegate, LevelControlsDelegate, FLAlertLayerProtocol {
-    virtual ~PlatformerControlsPopup() = win 0x4502c0, ios 0x51cc5c, imac 0x95f260, m1 0x83d1dc;
+    virtual ~PlatformerControlsPopup() = win 0x4502c0, imac 0x95f260, m1 0x83d1dc, ios 0x51cc5c;
 
     static PlatformerControlsPopup* create(GJGameLevel*, bool) = win 0x450060, imac 0x95f080, m1 0x83d078, ios 0x51ca10;
 
