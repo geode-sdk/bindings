@@ -1727,11 +1727,11 @@ class CCMenuExtra : cocos2d::CCMenu {
     CCMenuExtra() = inline;
 	virtual ~CCMenuExtra() = inline;
 
-	static CCMenuExtra* create();
+	static CCMenuExtra* create() = ios inline;
 
 	virtual void onExit() = ios 0x2affc0;
-	virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
-	virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
+	virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = ios inline;
+	virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = ios inline;
 	virtual void ccTouchEnded(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = ios 0x2afe9c;
 	virtual void ccTouchCancelled(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = ios 0x2aff20;
 
