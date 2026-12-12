@@ -102,7 +102,9 @@ void CCGrid3D::blit(void)
 
     glDrawElements(GL_TRIANGLES, (GLsizei) n*6, GL_UNSIGNED_SHORT, m_pIndices);
 #endif // EMSCRIPTEN
-    CC_INCREMENT_GL_DRAWS(1);
+
+    // TODO: this can work again if Broma gets support for global variables
+    // CC_INCREMENT_GL_DRAWS(1);
 }
 
 void CCGrid3D::calculateVertexPoints(void)
@@ -184,7 +186,7 @@ void CCGrid3D::calculateVertexPoints(void)
 ccVertex3F CCGrid3D::vertex(const CCPoint& pos)
 {
     CCAssert( pos.x == (unsigned int)pos.x && pos.y == (unsigned int) pos.y , "Numbers must be integers");
-    
+
     int index = (pos.x * (m_sGridSize.height+1) + pos.y) * 3;
     float *vertArray = (float*)m_pVertices;
 
@@ -196,7 +198,7 @@ ccVertex3F CCGrid3D::vertex(const CCPoint& pos)
 ccVertex3F CCGrid3D::originalVertex(const CCPoint& pos)
 {
     CCAssert( pos.x == (unsigned int)pos.x && pos.y == (unsigned int) pos.y , "Numbers must be integers");
-    
+
     int index = (pos.x * (m_sGridSize.height+1) + pos.y) * 3;
     float *vertArray = (float*)m_pOriginalVertices;
 
@@ -224,4 +226,3 @@ void CCGrid3D::reuse(void)
     }
 }
 #endif
-

@@ -71,7 +71,6 @@ void CCTiledGrid3D::blit(void)
 {
     int n = m_sGridSize.width * m_sGridSize.height;
 
-    
     m_pShaderProgram->use();
     m_pShaderProgram->setUniformsForBuiltins();
 
@@ -102,8 +101,8 @@ void CCTiledGrid3D::blit(void)
     glDrawElements(GL_TRIANGLES, (GLsizei)n*6, GL_UNSIGNED_SHORT, m_pIndices);
 #endif // EMSCRIPTEN
 
-
-    CC_INCREMENT_GL_DRAWS(1);
+    // TODO: this can work again if Broma gets support for global variables
+    // CC_INCREMENT_GL_DRAWS(1);
 }
 
 void CCTiledGrid3D::calculateVertexPoints(void)
@@ -111,7 +110,7 @@ void CCTiledGrid3D::calculateVertexPoints(void)
     float width = (float)m_pTexture->getPixelsWide();
     float height = (float)m_pTexture->getPixelsHigh();
     float imageH = m_pTexture->getContentSizeInPixels().height;
-    
+
     int numQuads = m_sGridSize.width * m_sGridSize.height;
     CC_SAFE_FREE(m_pVertices);
     CC_SAFE_FREE(m_pOriginalVertices);
@@ -126,9 +125,9 @@ void CCTiledGrid3D::calculateVertexPoints(void)
     GLfloat *vertArray = (GLfloat*)m_pVertices;
     GLfloat *texArray = (GLfloat*)m_pTexCoordinates;
     GLushort *idxArray = m_pIndices;
-    
+
     int x, y;
-    
+
     for( x = 0; x < m_sGridSize.width; x++ )
     {
         for( y = 0; y < m_sGridSize.height; y++ )
@@ -137,7 +136,7 @@ void CCTiledGrid3D::calculateVertexPoints(void)
             float x2 = x1 + m_obStep.x;
             float y1 = y * m_obStep.y;
             float y2 = y1 + m_obStep.y;
-            
+
             *vertArray++ = x1;
             *vertArray++ = y1;
             *vertArray++ = 0;
@@ -150,11 +149,11 @@ void CCTiledGrid3D::calculateVertexPoints(void)
             *vertArray++ = x2;
             *vertArray++ = y2;
             *vertArray++ = 0;
-            
+
             float newY1 = y1;
             float newY2 = y2;
-            
-            if (m_bIsTextureFlipped) 
+
+            if (m_bIsTextureFlipped)
             {
                 newY1 = imageH - y1;
                 newY2 = imageH - y2;
@@ -170,18 +169,18 @@ void CCTiledGrid3D::calculateVertexPoints(void)
             *texArray++ = newY2 / height;
         }
     }
-    
+
     for (x = 0; x < numQuads; x++)
     {
         idxArray[x*6+0] = (GLushort)(x * 4 + 0);
         idxArray[x*6+1] = (GLushort)(x * 4 + 1);
         idxArray[x*6+2] = (GLushort)(x * 4 + 2);
-        
+
         idxArray[x*6+3] = (GLushort)(x * 4 + 1);
         idxArray[x*6+4] = (GLushort)(x * 4 + 2);
         idxArray[x*6+5] = (GLushort)(x * 4 + 3);
     }
-    
+
     memcpy(m_pOriginalVertices, m_pVertices, numQuads * 12 * sizeof(GLfloat));
 }
 
@@ -228,4 +227,3 @@ void CCTiledGrid3D::reuse(void)
     }
 }
 #endif
-
