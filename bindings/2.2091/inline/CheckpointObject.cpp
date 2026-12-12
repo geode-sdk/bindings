@@ -6,12 +6,12 @@
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
-CheckpointObject::~CheckpointObject() {
+/*CheckpointObject::~CheckpointObject() {
     CC_SAFE_RELEASE(m_physicalCheckpointObject);
     CC_SAFE_RELEASE(m_player1Checkpoint);
     CC_SAFE_RELEASE(m_player2Checkpoint);
     CC_SAFE_RELEASE(m_gradientTriggerObjectArray);
-}
+}*/
 
 CheckpointObject* CheckpointObject::create() {
     auto ret = new CheckpointObject();
