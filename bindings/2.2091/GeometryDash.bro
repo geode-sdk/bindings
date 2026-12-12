@@ -11641,7 +11641,7 @@ class GJGameLoadingLayer : cocos2d::CCLayer {
 
 [[link(android), depends(EventTriggerInstance, SongChannelState, DynamicObjectAction, AdvancedFollowInstance, EnterEffectInstance, GameObjectPhysics, GJValueTween, SFXTriggerInstance, SFXTriggerState, SongTriggerState, EnterEffectAnimValue)]]
 class GJGameState {
-    GJGameState() = win 0x30a660, ios 0x14d6cc;
+    GJGameState() = win 0x30a660, imac 0x8fa20, m1 0x845b0, ios 0x14d6cc;
     // ~GJGameState();
 
     void controlTweenAction(int uniqueID, int controlID, GJActionCommand command) = win 0x30b370, imac 0xea1a0, m1 0xcbf08;
