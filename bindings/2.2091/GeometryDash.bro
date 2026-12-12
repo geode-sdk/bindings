@@ -1887,7 +1887,7 @@ class CCMoveCNode : cocos2d::CCObject {
 class CCNodeContainer : cocos2d::CCNode {
     virtual ~CCNodeContainer() = win 0x353030, imac 0x56a80, m1 0x505d4, ios 0x17c58;
 
-    static CCNodeContainer* create() = win 0x352fa0, imac 0xf0010, m1 0xd0cbc;
+    static CCNodeContainer* create() = win 0x352fa0, imac 0xf0010, m1 0xd0cbc, ios 0x277c08;
 
     virtual bool init() = win 0x8b060, imac 0x144800, m1 0x117c28, ios 0x2a623c;
     virtual void visit() = win 0x353070, imac 0x144810, m1 0x117c2c, ios 0x2a6240;
@@ -1898,7 +1898,7 @@ class CCPartAnimSprite : cocos2d::CCSprite {
     CCPartAnimSprite() = inline;
     ~CCPartAnimSprite() = win inline, imac 0x35ecc0, m1 0x2edbf0, ios 0x87f1c;
 
-    static CCPartAnimSprite* createWithAnimDesc(char const* definition, cocos2d::CCTexture2D* texture, bool useTexture) = win inline, imac 0x35cf40, m1 0x2ebf94;
+    static CCPartAnimSprite* createWithAnimDesc(char const* definition, cocos2d::CCTexture2D* texture, bool useTexture) = win inline, imac 0x35cf40, m1 0x2ebf94, ios 0x86d38;
 
     virtual void setScaleX(float scaleX) = win 0x4a460, imac 0x35e750, m1 0x2ed604, ios 0x87bc8;
     virtual void setScaleY(float scaleY) = win 0x4a480, imac 0x35e770, m1 0x2ed62c, ios 0x87bf0;
@@ -1913,7 +1913,7 @@ class CCPartAnimSprite : cocos2d::CCSprite {
     int countParts() = win inline, imac 0x35eb70, m1 0x2edaa4, ios inline;
     void dirtify() = win inline, imac 0x35eb90, m1 0x2edac0, ios inline;
     CCSpritePart* getSpriteForKey(char const* key) = win inline, imac 0x35e220, m1 0x2ed0b0;
-    bool initWithAnimDesc(char const* definition, cocos2d::CCTexture2D* texture, bool useTexture) = win 0x49670, imac 0x35d020, m1 0x2ec080;
+    bool initWithAnimDesc(char const* definition, cocos2d::CCTexture2D* texture, bool useTexture) = win 0x49670, imac 0x35d020, m1 0x2ec080, ios 0x86dc4;
     void setColor(cocos2d::ccColor3B color) = win 0x4a570, imac 0x35e910, m1 0x2ed804;
     void setFlipX(bool flipX) = win inline, imac 0x35e6a0, m1 0x2ed534;
     void setFlipY(bool flipY) = win inline, imac 0x35e6f0, m1 0x2ed58c, ios inline;
@@ -7376,15 +7376,15 @@ class FriendsProfilePage : PagedListPopup, VirtualRowSource, FLAlertLayerProtoco
     bool init(UserListType type) = win 0x213620, imac 0x734bd0, m1 0x642b54, ios 0x27169c;
     void onClearSearch(cocos2d::CCObject* sender) = win 0x216b80, imac 0x735c50, m1 0x643b80;
     void onGlobalSearch(cocos2d::CCObject* sender) = win 0x216440, imac 0x735b70, m1 0x6439fc;
-    void onSendMessage(cocos2d::CCObject* sender) = win 0x2157c0, imac 0x736b30, m1 0x644a4c;
+    void onSendMessage(cocos2d::CCObject* sender) = win 0x2157c0, imac 0x736b30, m1 0x644a4c, ios 0x272f58;
     void onSwitchList(cocos2d::CCObject* sender) = win 0x216fa0, imac 0x735ae0, m1 0x643968, ios 0x272264;
     void onToggleSort(cocos2d::CCObject* sender) = win 0x214ba0, imac 0x735d40, m1 0x643c64;
     void onToggleSortDir(cocos2d::CCObject* sender) = win 0x214c40, imac 0x735e60, m1 0x643d64;
     void onUnblock(cocos2d::CCObject* sender) = win 0x215cc0, imac 0x7365d0, m1 0x6444d8;
-    void onUnfollow(cocos2d::CCObject* sender) = win 0x215840, imac 0x736bd0, m1 0x644afc;
-    void onUnmute(cocos2d::CCObject* sender) = win 0x215a80, imac 0x736880, m1 0x644794;
+    void onUnfollow(cocos2d::CCObject* sender) = win 0x215840, imac 0x736bd0, m1 0x644afc, ios 0x272ff8;
+    void onUnmute(cocos2d::CCObject* sender) = win 0x215a80, imac 0x736880, m1 0x644794, ios 0x272da8;
     void onUpdate(cocos2d::CCObject* sender) = win 0x216e80, imac 0x735fb0, m1 0x643ea8;
-    void onViewProfile(cocos2d::CCObject* sender) = win 0xe8810, imac 0x736590, m1 0x644490;
+    void onViewProfile(cocos2d::CCObject* sender) = win 0xe8810, imac 0x736590, m1 0x644490, ios 0x272bac;
     void rebuildList() = imac 0x736030, m1 0x643f14;
     void sortUsers() = win 0x214b20, imac 0x736ea0, m1 0x644dbc;
     void updateCountLabel() = win 0x2145a0, imac 0x736060, m1 0x643f3c;
@@ -7809,7 +7809,7 @@ class GameLevelManager : cocos2d::CCNode {
     void readFriendRequests(std::string const&) = win 0x255c70;
     void removeDelimiterChars(std::string str, bool colon) = win 0x261620, imac 0x556560, m1 0x4aaffc, ios 0xb4e2c;
     void removeDLFromActive(char const* key) = win 0x221b70, imac 0x54a870, m1 0x4a07c8, ios 0xadc9c;
-    bool removeFriend(int accountID) = win 0x255fd0;
+    bool removeFriend(int accountID) = win 0x255fd0, imac 0x57bac0, m1 0x4cdb24, ios 0xca864;
     void removeLevelDownloadedKeysFromDict(cocos2d::CCDictionary* dict) = imac 0x54e940, m1 0x4a4538;
     void removePlatformerSaveJournalEntry(GJGameLevel* level);
     void removeUserFromList(int id, UserListType type) = win 0x2571a0, imac 0x57c590, m1 0x4ce578, ios 0xcade8;
@@ -8713,7 +8713,7 @@ class GameObject : CCSpritePlus {
     bool didScaleYChange() = win inline, imac 0x68dd20, m1 0x5ade40, ios inline;
     void dirtifyObjectPos() = win inline, imac 0x68cd30, m1 0x5acebc;
     void dirtifyObjectRect() = win inline, imac 0x68cd20, m1 0x5aceb0;
-    void disableObject() = win inline, imac 0x68ea20, m1 0x5aea04;
+    void disableObject() = win inline, imac 0x68ea20, m1 0x5aea04, ios 0x2f9564;
     bool dontCountTowardsLimit() = win inline, imac 0x687360, m1 0x5abd48, ios inline;
     void duplicateAttributes(GameObject* object) = win 0x29eb90, imac 0x69ba30, m1 0x5b9a4c;
     void duplicateColorMode(GameObject* object) = win 0x29eab0, imac 0x69b980, m1 0x5b99b4, ios 0x2ff130;
@@ -10987,8 +10987,8 @@ class GJCompactUserCell : TableViewCell {
     static cocos2d::CCLabelBMFont* buildUserRow(GJUserScore* score, cocos2d::CCNode* mainLayer, cocos2d::CCNode* playerNameMenu, cocos2d::CCObject* selectorTarget, cocos2d::SEL_MenuHandler selector, float y, bool dimmed, bool showFriendIcon) = win 0x157e90, imac 0x23f400, m1 0x1ea62c, ios 0x1391f4;
     static void createStatStrip(GJUserScore*, cocos2d::CCNode*, float, float, bool) = imac 0x23ff60, m1 0x1eb060;
     void loadFromScore(GJUserScore* score) = win 0x157c60, imac 0x231b80, m1 0x1de220, ios 0x12edf4;
-    void onSendMessage(cocos2d::CCObject* sender) = win 0x158c00, imac 0x23fec0, m1 0x1eafbc;
-    void onViewProfile(cocos2d::CCObject* sender) = win 0x157b80, imac 0x23fe90, m1 0x1eaf84;
+    void onSendMessage(cocos2d::CCObject* sender) = win 0x158c00, imac 0x23fec0, m1 0x1eafbc, ios 0x139a28;
+    void onViewProfile(cocos2d::CCObject* sender) = win 0x157b80, imac 0x23fe90, m1 0x1eaf84, ios 0x1399f0;
     void updateBGColor(int index) = imac 0x231b20, m1 0x1de1a0, ios 0x12ed74;
 
     GJUserScore* m_userScore;
@@ -11154,7 +11154,7 @@ class GJEffectManager : cocos2d::CCNode {
     GroupCommandObject2* getTempGroupCommand() = imac 0x2cf330, m1 0x26d3d4;
     void handleObjectCollision(bool triggerOnExit, int blockAID, int blockBID) = win 0x366820, imac 0x2cade0, m1 0x269c08;
     bool hasActiveDualTouch() = win inline, imac 0x2d43a0, m1 0x271378;
-    bool hasBeenTriggered(int objectUniqueID, int playerUniqueID) = win inline, imac 0x2d4200, m1 0x27120c;
+    bool hasBeenTriggered(int objectUniqueID, int playerUniqueID) = win inline, imac 0x2d4200, m1 0x27120c, ios 0x15084;
     bool hasPulseEffectForGroupID(int id) = win inline, imac 0x2d3800, m1 0x270990, ios inline;
     bool isGroupEnabled(int id) = win inline, imac 0x2d4250, m1 0x271250;
     void itemWasUsed(int id) = win inline, imac 0x2d6f70, m1 0x2734b4, ios inline;
@@ -12173,7 +12173,7 @@ class GJLevelScoreCell : TableViewCell {
     virtual void draw() = win 0x1487a0, imac 0x23f000, m1 0x1ea35c, ios 0x1390a8;
 
     void loadFromScore(GJUserScore* score) = win 0x157080, imac 0x230e60, m1 0x1dd49c, ios 0x12e17c;
-    void onViewProfile(cocos2d::CCObject* sender) = win 0x157b80, imac 0x23efd0, m1 0x1ea324;
+    void onViewProfile(cocos2d::CCObject* sender) = win 0x157b80, imac 0x23efd0, m1 0x1ea324, ios 0x139070;
     void updateBGColor(int index) = win inline, imac 0x230e00, m1 0x1dd41c, ios 0x12e0fc;
 
     GJUserScore* m_userScore;
@@ -12305,10 +12305,10 @@ class GJMessageCell : TableViewCell, FLAlertLayerProtocol, UploadPopupDelegate, 
 
     void loadFromMessage(GJUserMessage* message) = win 0x15caa0, imac 0x2320e0, m1 0x1de768, ios 0x12f324;
     void markAsRead() = win 0x15d470, imac 0x2424b0, m1 0x1ed080, ios 0x13b058;
-    void onDeleteMessage(cocos2d::CCObject* sender) = win 0x15d580, imac 0x242330, m1 0x1ecf08;
+    void onDeleteMessage(cocos2d::CCObject* sender) = win 0x15d580, imac 0x242330, m1 0x1ecf08, ios 0x13af0c;
     void onToggle(cocos2d::CCObject* sender) = win 0x15d720, imac 0x242480, m1 0x1ed04c;
     void onViewMessage(cocos2d::CCObject* sender) = win 0x15d3c0, imac 0x242250, m1 0x1ece34, ios 0x13aebc;
-    void onViewProfile(cocos2d::CCObject* sender) = win 0x15d540, imac 0x242450, m1 0x1ed014;
+    void onViewProfile(cocos2d::CCObject* sender) = win 0x15d540, imac 0x242450, m1 0x1ed014, ios 0x13afec;
     void updateBGColor(int index) = win inline, imac 0x234e10, m1 0x1e129c, ios 0x12fc30;
     void updateToggle() = win inline, imac 0x236280, m1 0x1e2400, ios inline;
 
@@ -15814,7 +15814,7 @@ class LevelListCell : TableViewCell {
     void loadFromList(GJLevelList* list) = win 0x15e330, imac 0x22b1a0, m1 0x1d7ab4, ios 0x128b48;
     void onClick(cocos2d::CCObject* sender) = win 0x15f850, imac 0x2431e0, m1 0x1edb64, ios 0x13b72c;
     void onListInfo(cocos2d::CCObject* sender) = win 0x15fa50, imac 0x243320, m1 0x1edc90;
-    void onViewProfile(cocos2d::CCObject* sender) = win 0x15fa70, imac 0x2432f0, m1 0x1edc5c;
+    void onViewProfile(cocos2d::CCObject* sender) = win 0x15fa70, imac 0x2432f0, m1 0x1edc5c, ios 0x13b824;
     void updateBGColor(int index) = win inline, imac 0x22c6f0, m1 0x1d9070, ios 0x12a044;
 
     GJLevelList* m_levelList;
@@ -15871,7 +15871,7 @@ class LevelListLayer : LevelBrowserLayer, TextInputDelegate, SelectListIconDeleg
     void onSelectIcon(cocos2d::CCObject* sender) = win 0x42fb70, imac 0x3495c0, m1 0x2d9e18;
     void onShare(cocos2d::CCObject* sender) = win 0x42fcf0;
     void onToggleEditMode(cocos2d::CCObject* sender) = win 0x42ff70, imac 0x349580, m1 0x2d9df0;
-    void onViewProfile(cocos2d::CCObject* sender) = win 0x42f540, imac 0x348e50, m1 0x2d96b0;
+    void onViewProfile(cocos2d::CCObject* sender) = win 0x42f540, imac 0x348e50, m1 0x2d96b0, ios 0x2e1b90;
     void ownerDelete() = win inline;
     void startServerDelete(std::string const&, std::vector<int> const&) = win 0x430740;
     void updateEditMode() = win inline, imac 0x34ade0, m1 0x2db5c0, ios inline;
@@ -17917,7 +17917,7 @@ class NotificationsPage : FLAlertLayer, NotificationListDelegate {
     virtual void notificationMuteFailed(int) = win 0x478fe0, imac 0x98c920, m1 0x866d34, ios 0x53becc;
 
     void loadPage(int) = win 0x4787c0, imac 0x98bd90, m1 0x866228;
-    void onClose(cocos2d::CCObject* sender) = win 0x4786f0, imac 0x98ba50, m1 0x865f08;
+    void onClose(cocos2d::CCObject* sender) = win 0x4786f0, imac 0x98ba50, m1 0x865f08, ios 0x53b54c;
     void onFilter(cocos2d::CCObject* sender) = win 0x4784e0, imac 0x98bd70, m1 0x86620c;
     void onNextPage(cocos2d::CCObject* sender) = win 0x4790d0, imac 0x98bbc0, m1 0x866064;
     void onPrevPage(cocos2d::CCObject* sender) = win 0x4790e0, imac 0x98bb00, m1 0x865fac;
@@ -20170,7 +20170,7 @@ class ReportPopup : SetupTriggerPopup, FLAlertLayerProtocol {
     static void buildReasonRows(std::vector<int> const&, cocos2d::CCMenu*, cocos2d::CCNode*, cocos2d::CCObject*, cocos2d::SEL_MenuHandler, float, float, float, float, float, float, std::vector<CCMenuItemToggler*>&, int, float) = win 0xbec10;
     static cocos2d::ccColor3B contentTypeColor(int) = win 0xbea60;
     static char const* contentTypeName(int) = win 0xbe9c0;
-    static ReportPopup* create(ReportPopupConfig const&) = win 0xbf0a0;
+    static ReportPopup* create(ReportPopupConfig const&) = win 0xbf0a0, imac 0x9649f0, m1 0x841e28, ios 0x51ff74;
     static ReportPopup* createForComment(GJComment*) = win 0xbfaf0;
     static ReportPopup* createForFriendRequest(GJFriendRequest*) = win 0xbffa0;
     static ReportPopup* createForLevel(GJGameLevel*) = win 0xbf4a0;
@@ -20178,7 +20178,7 @@ class ReportPopup : SetupTriggerPopup, FLAlertLayerProtocol {
     static ReportPopup* createForMessage(GJUserMessage*) = win 0xc02c0;
     static ReportPopup* createForSoundConfig(GJEditorSoundConfig*) = win 0xbf8e0;
     static ReportPopup* createForThread(GJMessageThread*, GJThreadMessage*, std::string const&) = win 0xc05d0;
-    static ReportPopup* createForUser(GJUserScore*) = win 0xbf270;
+    static ReportPopup* createForUser(GJUserScore*) = win 0xbf270, imac 0x9655e0, m1 0x842878, ios 0x520844;
     static std::vector<int> reasonIndicesForTextModeration() = win 0xbef60;
     static std::vector<int> reasonIndicesForType(int) = win 0xbe7c0;
     static std::vector<int> reasonIndicesForUploadModeration() = win 0xbf000;
@@ -20190,7 +20190,7 @@ class ReportPopup : SetupTriggerPopup, FLAlertLayerProtocol {
     virtual void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x967600, m1 0x844770, ios 0x52213c;
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0xc1e10, imac 0x967450, m1 0x8444a4, ios 0x521fd0;
 
-    bool init(ReportPopupConfig const&) = win 0xc07f0;
+    bool init(ReportPopupConfig const&) = win 0xc07f0, imac 0x964b50, m1 0x841f30, ios 0x51ffe8;
     void onReasonToggle(cocos2d::CCObject* sender);
     void onSubmit(cocos2d::CCObject* sender) = win 0xc1460;
     std::vector<int> selectedReasons() = win 0xc13a0;
@@ -20466,10 +20466,10 @@ class ScrollableContentLayer : cocos2d::CCLayer, cocos2d::CCTouchClipper {
     cocos2d::CCNode* getOrCreateSection(int section) = win 0x823c0;
     cocos2d::CCMenu* getOrCreateSectionMenu(int section);
     bool handleTouchBegan(cocos2d::CCTouch* touch) = win 0x817b0, m1 0x8489fc, imac 0x96bdb0, ios 0x525210;
-    void handleTouchCancelled(cocos2d::CCTouch* touch) = win inline;
-    void handleTouchEnded(cocos2d::CCTouch* touch) = win 0x81c60;
-    void handleTouchMoved(cocos2d::CCTouch* touch) = win 0x819a0;
-    bool init(cocos2d::CCSize);
+    void handleTouchCancelled(cocos2d::CCTouch* touch) = win inline, imac 0x96c7a0, m1 0x849320, ios 0x525990;
+    void handleTouchEnded(cocos2d::CCTouch* touch) = win 0x81c60, imac 0x96c5e0, m1 0x849174, ios 0x525820;
+    void handleTouchMoved(cocos2d::CCTouch* touch) = win 0x819a0, imac 0x96c1b0, m1 0x848db0, ios 0x525598;
+    bool init(cocos2d::CCSize size) = win inline, imac 0x96b030, m1 0x847ce4, ios 0x5248b0;
     bool itemTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x82890;
     TodoReturn itemTouchCancelled(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
     TodoReturn itemTouchEnded(cocos2d::CCTouch* touch, cocos2d::CCEvent* event);
