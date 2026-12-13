@@ -4336,7 +4336,7 @@ class DialogDelegate {
 
 [[link(android)]]
 class DialogLayer : cocos2d::CCLayerColor, TextAreaDelegate {
-    DialogLayer() = inline;
+    DialogLayer() = inline, ios 0x90cc0;
     ~DialogLayer() = win inline, imac 0x3b0400, m1 0x337538, ios 0x8fc30;
 
     static DialogLayer* create(DialogObject* object, int background) = win inline, imac 0x3b0680, m1 0x3376ec, ios 0x8fc68;
