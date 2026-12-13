@@ -79,10 +79,10 @@ CCMenuItemSpriteExtra* EditorUI::getSpriteButton(char const* spriteFrameName, co
 }
 
 #if defined(GEODE_IS_IOS)
-GJTransformState& EditorUI::getTransformState() {
+/*GJTransformState& EditorUI::getTransformState() {
     m_transformControl->saveToState(m_transformState);
     return m_transformState;
-}
+}*/
 #endif
 
 bool EditorUI::isLiveColorSelectTrigger(GameObject* object) {

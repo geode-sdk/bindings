@@ -871,7 +871,7 @@ class cocos2d::CCDirector : cocos2d::CCObject, cocos2d::TypeInfo {
     cocos2d::CCPoint convertToUI(cocos2d::CCPoint const&) = imac 0x478870, m1 0x3e3118, ios inline;
     void createStatsLabel() = imac 0x4780d0, m1 0x3e2aa0, ios 0x206fe4;
     void drawScene() = imac 0x477750, m1 0x3e21e0, ios 0x206b78;
-    void end() = imac 0x478dc0, m1 0x3e35e0;
+    void end() = imac 0x478dc0, m1 0x3e35e0, ios 0x2076e0;
     // float getActualDeltaTime() const;
     // double getAnimationInterval();
     // float getContentScaleFactor();
@@ -4326,7 +4326,7 @@ class cocos2d::CCSpriteFrame : cocos2d::CCObject {
 class cocos2d::CCSpriteFrameCache : cocos2d::CCObject {
     // CCSpriteFrameCache();
     // CCSpriteFrameCache(cocos2d::CCSpriteFrameCache const&);
-    virtual ~CCSpriteFrameCache() = imac 0x307460, m1 0x29aa20, ios 0x462ca8;
+    virtual ~CCSpriteFrameCache() = imac 0x307460, m1 0x29aa20, ios 0x462d10;
 
     static void purgeSharedSpriteFrameCache() = imac 0x307430, m1 0x29a9f4, ios 0x462c7c;
     static cocos2d::CCSpriteFrameCache* sharedSpriteFrameCache() = imac 0x3072d0, m1 0x29a888, ios 0x462b98;
