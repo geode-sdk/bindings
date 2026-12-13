@@ -7189,7 +7189,7 @@ class FRequestProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
     virtual void forceReloadRequests(bool sent) = win 0x212d20, imac 0x872380, m1 0x768924, ios 0x24d2d0;
     virtual bool ownsTouchPrio() = inline;
 
-    void deleteSelected() = win 0x211400, imac 0x871520, m1 0x767a74;
+    void deleteSelected() = win 0x211400, imac 0x871520, m1 0x767a74, ios 0x24ca00;
     void doSearch(float) = win 0x212a30;
     void exitGlobalMode();
     bool init(bool sent) = win 0x20f420, imac 0x86ef70, m1 0x765698, ios 0x24ad3c;
@@ -7326,7 +7326,7 @@ class FriendRequestPopup : FLAlertLayer, UploadActionDelegate, UploadPopupDelega
     void onBlock(cocos2d::CCObject* sender) = win 0x3a2c60, imac 0x2925c0, m1 0x236554;
     void onClose(cocos2d::CCObject* sender) = win 0x3a28a0;
     void onIgnore(cocos2d::CCObject* sender) = win 0x3a2720;
-    void onRemove(cocos2d::CCObject* sender) = win 0x3a2b30, imac 0x2922b0, m1 0x236274;
+    void onRemove(cocos2d::CCObject* sender) = win 0x3a2b30, imac 0x2922b0, m1 0x236274, ios 0x378994;
     void onReport(cocos2d::CCObject* sender) = win 0x3a2ed0;
 
     bool m_actionFinished;
@@ -7500,12 +7500,12 @@ class GameLevelManager : cocos2d::CCNode {
     void deleteAccountComment(int id, int accountID) = win inline, imac 0x56e430, m1 0x4c1024;
     void deleteComment(int id, CommentType type, int parentID) = win 0x240290, imac 0x56dbc0, m1 0x4c08d8;
     void deleteComments(CommentType, std::vector<BulkCommentKey> const&, std::string const&, std::vector<int> const&) = win 0x240b30;
-    bool deleteFriendRequests(int accountID, cocos2d::CCArray* accounts, bool sent) = win 0x2550e0, imac 0x57a610, m1 0x4cc79c;
+    bool deleteFriendRequests(int accountID, cocos2d::CCArray* accounts, bool sent) = win 0x2550e0, imac 0x57a610, m1 0x4cc79c, ios 0xc9d68;
     void deleteLevel(GJGameLevel* level) = win 0x21c870, imac 0x53ed90, m1 0x495d18, ios 0xa6a28;
     void deleteLevelComment(int id, int levelID) = win inline, imac 0x56dbb0, m1 0x4c08c8;
     bool deleteLevelControls(int) = win 0x259650;
     void deleteLevelList(GJLevelList* list) = win 0x21d120, imac 0x53f690, m1 0x496558, ios 0xa7014;
-    bool deleteSentFriendRequest(int accountID) = win inline, imac 0x57a5f0, m1 0x4cc790;
+    bool deleteSentFriendRequest(int accountID) = win inline, imac 0x57a5f0, m1 0x4cc790, ios 0xc9d5c;
     void deleteServerEditorSound(int, std::string const&, std::vector<int> const&) = win 0x22fb80;
     void deleteServerLevel(int, std::string const&, std::vector<int> const&) = win 0x234980, imac 0x562240, m1 0x4b5d04;
     void deleteServerLevelList(int, std::string const&, std::vector<int> const&) = win 0x22d7a0, imac 0x55a900, m1 0x4aedbc;
@@ -7519,13 +7519,13 @@ class GameLevelManager : cocos2d::CCNode {
     void encodeDataTo(DS_Dictionary* dict) = win 0x224b60, imac 0x54f4b0, m1 0x4a4fa8, ios 0xb10fc;
     void evictDeathDataCache(int levelID);
     void firstSetup() = win 0x2247a0, imac 0x54f0f0, m1 0x4a4c7c, ios 0xb0b7c;
-    void followUser(int id) = win 0x224400, imac 0x54e6f0, m1 0x4a42a8;
+    void followUser(int id) = win 0x224400, imac 0x54e6f0, m1 0x4a42a8, ios 0xb077c;
     bool followUserOnline(int, bool) = win 0x250db0;
     void forceDeathDataRefetch(int levelID, int levelVersion);
     GJFriendRequest* friendRequestFromAccountID(int accountID) = win inline, imac 0x567d60, m1 0x4bae94, ios 0xbed9c;
     void friendRequestWasRemoved(int accountID, bool sent) = win 0x258140;
     const char* getAccountCommentKey(int accountID, int page) = win inline, imac 0x56aa40, m1 0x4bd970;
-    void getAccountComments(int accountID, int page, int total) = win 0x23cee0, imac 0x56a6f0, m1 0x4bd640;
+    void getAccountComments(int accountID, int page, int total) = win 0x23cee0, imac 0x56a6f0, m1 0x4bd640, ios 0xc030c;
     int getActiveDailyID(GJTimedLevelType type) = win inline, imac 0x5584d0, m1 0x4acc3c, ios 0xb5bd0;
     GJSmartTemplate* getActiveSmartTemplate() = win inline, imac 0x54ef40, m1 0x4a4af8, ios 0xb0a14;
     cocos2d::CCArray* getAllSmartTemplates() = win inline, imac 0x54f0c0, m1 0x4a4c4c;
@@ -7570,7 +7570,7 @@ class GameLevelManager : cocos2d::CCNode {
     int getHighestLevelOrder() = win inline, imac 0x5469b0, m1 0x49ceb4;
     int getIntForKey(char const* key) = win inline, imac 0x5822e0, m1 0x4d3f68, ios 0xcdd64;
     std::string getLeaderboardKey(LeaderboardType type, LeaderboardStat stat) = win inline, imac 0x5628a0, m1 0x4b62a4, ios 0xbb9c8;
-    void getLeaderboardScores(LeaderboardType type, LeaderboardStat stat) = win 0x2380b0, imac 0x565340, m1 0x4b88c4;
+    void getLeaderboardScores(LeaderboardType type, LeaderboardStat stat) = win 0x2380b0, imac 0x565340, m1 0x4b88c4, ios 0xbd33c;
     std::string getLengthStr(bool isTiny, bool isShort, bool isMedium, bool isLong, bool isXL, bool isPlat) = win 0x22a660, imac 0x557890, m1 0x4ac1c0;
     const char* getLenKey(int len) = win inline, ios inline;
     bool getLenVal(int len) = win inline;
@@ -7600,7 +7600,7 @@ class GameLevelManager : cocos2d::CCNode {
     std::string getNextLevelName(std::string name) = win 0x21c300, imac 0x53e6f0, m1 0x495724;
     bool getNotifications(int, int) = win 0x24f310, imac 0x575a20, m1 0x4c8034;
     void getOnlineLevels(GJSearchObject* object) = win 0x22ab80, imac 0x558520, m1 0x4acc8c, ios 0xb5c20;
-    const char* getPageInfo(char const* key) = win 0x2218d0, imac 0x54a4f0, m1 0x4a03e8;
+    const char* getPageInfo(char const* key) = win 0x2218d0, imac 0x54a4f0, m1 0x4a03e8, ios 0xadad8;
     void getPlatformerSaveStats(int mode, int& count, unsigned long& size);
     const char* getPostCommentKey(int parentID) = win inline, imac 0x56bdf0, m1 0x4bec68;
     const char* getRateStarsKey(int levelID) = win inline, imac 0x561fc0, m1 0x4b5a84, ios inline;
@@ -14261,7 +14261,7 @@ class IDNameBrowserDelegate {
 class IDNameBrowserPopup : FLAlertLayer, VirtualRowSource {
     virtual ~IDNameBrowserPopup() = win 0x3c1580, ios 0x4df7cc, imac 0x908f30, m1 0x7efab0;
 
-    static IDNameBrowserPopup* create(int, int, IDNameBrowserDelegate*) = imac 0x909330, m1 0x7efdb0;
+    static IDNameBrowserPopup* create(int, int, IDNameBrowserDelegate*) = imac 0x909330, m1 0x7efdb0, ios 0x4df804;
 
     virtual bool ccTouchBegan(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x3c4e00, ios 0x4e23a8, m1 0x7f3190, imac 0x90c9c0;
     virtual void ccTouchMoved(cocos2d::CCTouch* touch, cocos2d::CCEvent* event) = win 0x3c4e70, ios 0x4e2414, m1 0x7f324c, imac 0x90ca70;
@@ -14276,7 +14276,7 @@ class IDNameBrowserPopup : FLAlertLayer, VirtualRowSource {
     virtual void mountVirtualRow(int, cocos2d::CCNode*, cocos2d::CCMenu*) = win 0x3c30d0, ios 0x4e17f4, m1 0x7f2418, imac 0x90bbd0;
 
     int getFormID() const = win 0x3c3a20;
-    bool init(int, int, IDNameBrowserDelegate*) = win 0x3c1650, imac 0x909590, m1 0x7eff60;
+    bool init(int, int, IDNameBrowserDelegate*) = win 0x3c1650, imac 0x909590, m1 0x7eff60, ios 0x4df904;
     void onClose(cocos2d::CCObject* sender) = win 0x3c4ce0, imac 0x90a8a0, m1 0x7f120c, ios 0x4e0a50;
     void onDeleteRow(cocos2d::CCObject* sender) = win 0x3c3870;
     void onEditRow(cocos2d::CCObject* sender) = win 0x3c3650;
@@ -14322,9 +14322,9 @@ class IDNameInput : cocos2d::CCNode, TextInputDelegate, IDNameBrowserDelegate, D
     virtual void enterPressed(CCTextInputNode* node) = win 0x3cb040, imac 0x916430, m1 0x7fb824, ios 0x4e8cb4;
     virtual void dropdownListPopupClosed(DropdownListPopup*) = win 0x3cb140, imac 0x916470, m1 0x7fb854, ios 0x4e8ce4;
 
-    void collectMatches(std::string const&, std::vector<DropdownListRow>&) = win 0x3c9f00;
+    void collectMatches(std::string const&, std::vector<DropdownListRow>&) = win 0x3c9f00, ios 0x4e81d8;
     void commitID(int) = win 0x3c96d0, ios 0x4e7e8c;
-    bool commitTypedName() = win 0x3ca930;
+    bool commitTypedName() = win 0x3ca930, ios 0xdef774;
     TodoReturn dismissAutocomplete();
     TodoReturn idNameTypeForItemValueType(int);
     bool initCore(FLAlertLayer* parent, TextInputDelegate* delegate, int idType, int property, std::string const& label, cocos2d::CCPoint position, float scale, int maxDigits, int group, int page, bool horizontal) = win 0x3c7ab0, imac 0x913570, m1 0x7f8cac, ios 0x4e6d68;
@@ -14332,14 +14332,14 @@ class IDNameInput : cocos2d::CCNode, TextInputDelegate, IDNameBrowserDelegate, D
     void onArrowLeft(cocos2d::CCObject* sender) = win 0x3c8ad0, ios 0x4e7840;
     void onArrowRight(cocos2d::CCObject* sender) = win 0x3c8ae0, ios 0x4e7848;
     void onAutocompleteRow(cocos2d::CCObject* sender) = win 0x3cb060;
-    void onBrowser(cocos2d::CCObject* sender) = win 0x3c8af0;
+    void onBrowser(cocos2d::CCObject* sender) = win 0x3c8af0, ios 0x4e7a48;
     void onNextFree(cocos2d::CCObject* sender) = win 0x3c8dd0, ios 0x4e7850;
     void refreshLabel() = win 0x3c9770, imac 0x9147b0, m1 0x7f9d48, ios 0x4e7bb0;
     TodoReturn revertToLastID();
     void setType(int) = win 0x3c8900;
-    void stepArrow(int) = win 0x3c8980;
-    TodoReturn textIsPureInt(std::string const&);
-    void updateAutocomplete() = win 0x3c9b50, imac 0x914e80, m1 0x7fa3f4;
+    void stepArrow(int) = win 0x3c8980, ios 0x4e7dec;
+    bool textIsPureInt(std::string const&) = ios 0x4e68a8;
+    void updateAutocomplete() = win 0x3c9b50, imac 0x914e80, m1 0x7fa3f4, ios 0x4e7fb8;
     static std::unordered_map<int, int> useRank(int) = win 0x3c7590;
     static bool useRankLess(std::unordered_map<int, int> const&, int, int) = win 0x3c7770;
 
@@ -16239,7 +16239,7 @@ class LevelSettingsObject : cocos2d::CCNode {
     void setIDName(int id, std::string const& name, int type) = win 0x40da20;
     void setupColorsFromLegacyMode(cocos2d::CCDictionary* dict) = win 0x412c60, imac 0xddeb0, m1 0xc387c;
     bool shouldUseYSection() = win inline, imac 0xda200, m1 0xc028c;
-    void touchIDUsage(int id, int type) = win 0x40e810;
+    void touchIDUsage(int id, int type) = win 0x40e810, ios 0x40e168;
 
     GJEffectManager* m_effectManager;
     // property kA2
@@ -17786,7 +17786,7 @@ class NewsPopup : FLAlertLayer, FLAlertLayerProtocol, MusicDownloadDelegate {
 class NewThreadPopup : FLAlertLayer, ThreadMessageDelegate, FriendPickerDelegate, LevelPickerDelegate, EmotePickerDelegate {
     virtual ~NewThreadPopup() = win 0xd3a60, imac 0x944030, m1 0x8249f0, ios 0x508ef0;
 
-    static NewThreadPopup* create(int, std::string const&, std::string const&) = win 0xeeda0, imac 0x92c100, m1 0x80e64c;
+    static NewThreadPopup* create(int, std::string const&, std::string const&) = win 0xeeda0, imac 0x92c100, m1 0x80e64c, ios 0x4f6e14;
 
     virtual void keyBackClicked() = win 0xf3e30, imac 0x948dc0, m1 0x829260, ios 0x50c6e8;
     virtual void keyDown(cocos2d::enumKeyCodes key, double timestamp) = win 0xf0510, imac 0x947160, m1 0x827758, ios 0x50b520;
@@ -17808,7 +17808,7 @@ class NewThreadPopup : FLAlertLayer, ThreadMessageDelegate, FriendPickerDelegate
     TodoReturn applyMode() = win 0xf0ac0, imac 0x946c10, m1 0x827270;
     TodoReturn bodyCharLimit();
     TodoReturn bodyEmoteCap();
-    bool init(int, std::string const&, std::string const&) = win 0xeefd0, imac 0x944240, m1 0x824b40;
+    bool init(int, std::string const&, std::string const&) = win 0xeefd0, imac 0x944240, m1 0x824b40, ios 0x508f28;
     TodoReturn insertShareToken(std::string const&) = win 0xf1610;
     void onClose(cocos2d::CCObject* sender) = win 0xf3d90;
     void onEmotes(cocos2d::CCObject* sender) = win 0xf05a0;
@@ -19821,7 +19821,7 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
     void setupCommentsBrowser(cocos2d::CCArray* comments) = win 0x55a240, imac 0x89f0c0, m1 0x7923b0, ios 0x22b0a0;
     void toggleMainPageVisibility(bool visible) = win inline, imac 0x8a60f0, m1 0x798ac0, ios inline;
     TodoReturn unblockUser();
-    TodoReturn updateFollowButton(bool) = win 0x557c50;
+    TodoReturn updateFollowButton(bool) = win 0x557c50, ios 0x22e1f8;
     void updateLevelsLabel() = win inline, imac 0x8a75d0, m1 0x79a03c, ios inline;
     void updatePageArrows() = win 0x55a660, ios inline;
 
