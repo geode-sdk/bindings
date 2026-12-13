@@ -303,9 +303,9 @@ std::string MusicDownloadManager::nameForTagID(int id) {
     return m_musicTags.count(id) ? m_musicTags[id] : "";
 }
 
-std::string MusicDownloadManager::pathForNewsImage(std::string imageKey) {
+/*std::string MusicDownloadManager::pathForNewsImage(std::string imageKey) {
     return pathForNewsFolder().append(imageKey);
-}
+}*/
 
 void MusicDownloadManager::stopDownload(int id) {
     auto key = this->getSongDownloadKey(id);
