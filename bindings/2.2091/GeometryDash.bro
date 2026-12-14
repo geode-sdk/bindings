@@ -12640,8 +12640,8 @@ class GJPathRewardPopup : FLAlertLayer {
     virtual void keyBackClicked() = win inline, imac 0x2ee280, m1 0x2841fc, ios 0x462ab4;
 
     void closePopup() = win 0x393120, imac 0x2ee220, m1 0x284194;
-    bool init(int path) = win 0x397d90, imac 0x2edc60, m1 0x283b9c;
-    void onClaim(cocos2d::CCObject* sender) = win 0x398260, imac 0x2ee0f0, m1 0x284038;
+    bool init(int path) = win 0x397d90, imac 0x2edc60, m1 0x283b9c, ios 0x4624a8;
+    void onClaim(cocos2d::CCObject* sender) = win 0x398260, imac 0x2ee0f0, m1 0x284038, ios 0x46293c;
 
     int m_pathNumber;
 }
