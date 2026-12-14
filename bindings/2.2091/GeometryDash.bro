@@ -10711,8 +10711,10 @@ class GJBaseGameLayer : cocos2d::CCLayer, TriggerEffectDelegate {
     bool m_portalIndicators;
     bool m_orbIndicators;
     cocos2d::CCArray* m_indicatorSprites;
-    float m_unk3380;
-    float m_unk3384;
+    [[renamed_from(m_unk3380)]]
+    float m_speedhack;
+    [[renamed_from(m_unk3384)]]
+    float m_speedhackAudio;
     std::vector<int> m_unk3388;
     std::vector<int> m_unk33a0;
     bool m_hideGround;
@@ -19609,8 +19611,10 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     bool m_isIgnoreDamageEnabled;
     CheckpointObject* m_lastSavedCheckpoint;
     bool m_unk3768n;
-    bool m_unk3769;
-    bool m_unk376a;
+    [[renamed_from(m_unk3769)]]
+    bool m_ignoreDamageInAttempt;
+    [[renamed_from(m_unk376a)]]
+    bool m_speedhackInAttempt;
     [[renamed_from(m_unk376c)]]
     int m_attemptStartPercent;
     bool m_unk3770;

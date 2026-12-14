@@ -1686,7 +1686,7 @@ namespace GameVar {
     constexpr auto LinkControlsQuickToggle = "0180";
     constexpr auto StaticTraceArrows = "0181";
     constexpr auto KeyframeLines = "0182";
-    constexpr auto SpeedhackAudio = "0183";
+    constexpr auto DisableSpeedhackAudio = "0183";
     constexpr auto AutoSaveUnk0 = "0185";
     constexpr auto AutoSaveUnk1 = "0186";
     constexpr auto AutoSaveUnk2 = "0187";
