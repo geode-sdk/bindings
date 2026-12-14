@@ -20312,7 +20312,7 @@ class RewardsPage : FLAlertLayer, FLAlertLayerProtocol, GJRewardDelegate {
 
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x1fe570, m1 0x1af8d0;
     void onFreeStuff(cocos2d::CCObject* sender) = win 0x563550, imac 0x1fe5a0, m1 0x1af90c;
-    void onReward(cocos2d::CCObject* sender) = win 0x562be0, imac 0x1fe5f0, m1 0x1af960;
+    void onReward(cocos2d::CCObject* sender) = win 0x562be0, imac 0x1fe5f0, m1 0x1af960, ios 0x25a130;
     void tryGetRewards() = win 0x563040, imac 0x1fef00, m1 0x1b0260;
     void unlockLayerClosed(RewardUnlockLayer* layer) = win inline, imac 0x1ff1a0, m1 0x1b0500, ios inline;
     callback void updateTimers(float dt) = win 0x563090, imac 0x1fe6e0, m1 0x1afa80;
