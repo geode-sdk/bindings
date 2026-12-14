@@ -4,9 +4,9 @@
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)
 #endif
 
-#if defined(GEODE_IS_WINDOWS)
 EditorCommandsPopup::EditorCommandsPopup() {}
 
+#if defined(GEODE_IS_WINDOWS)
 EditorCommandsPopup* EditorCommandsPopup::create(EditorUI* editorUI) {
     auto ret = new EditorCommandsPopup();
     if (ret->init(editorUI)) {
