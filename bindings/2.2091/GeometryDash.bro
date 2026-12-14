@@ -15706,7 +15706,7 @@ class LevelInfoLayer : cocos2d::CCLayer, LevelDownloadDelegate, LevelUpdateDeleg
     void playStep2() = win 0x422310, imac 0x2b0e60, m1 0x25213c, ios 0x2dda4;
     void playStep3() = win 0x4223f0, imac 0x2b0f20, m1 0x252200, ios 0x2de68;
     void playStep4() = win 0x422590, imac 0x2b1070, m1 0x252364, ios 0x2dfcc;
-    void setupLevelInfo() = win 0x41fd50, imac 0x2ad030, m1 0x24e424;
+    void setupLevelInfo() = win 0x41fd50, imac 0x2ad030, m1 0x24e424, ios 0x2a788;
     void setupPlatformerStats() = win 0x41f3a0, imac 0x2adc20, m1 0x24ef24, ios 0x2b21c;
     void setupProgressBars() = win 0x41f820, imac 0x2ae000, m1 0x24f350, ios 0x2b604;
     bool shouldDownloadLevel() = win 0x41ef20, imac 0x2af660, m1 0x250a14, ios 0x2c950;
