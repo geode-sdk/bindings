@@ -16241,7 +16241,7 @@ class LevelSettingsObject : cocos2d::CCNode {
     void setIDName(int id, std::string const& name, int type) = win 0x40da20;
     void setupColorsFromLegacyMode(cocos2d::CCDictionary* dict) = win 0x412c60, imac 0xddeb0, m1 0xc387c;
     bool shouldUseYSection() = win inline, imac 0xda200, m1 0xc028c;
-    void touchIDUsage(int id, int type) = win 0x40e810, ios 0x40e168;
+    void touchIDUsage(int id, int type) = win 0x40e810, imac 0xd9bc0, m1 0xbfc68, ios 0x40e168;
 
     GJEffectManager* m_effectManager;
     // property kA2
@@ -19825,7 +19825,7 @@ class ProfilePage : FLAlertLayer, FLAlertLayerProtocol, LevelCommentDelegate, Co
     void setupCommentsBrowser(cocos2d::CCArray* comments) = win 0x55a240, imac 0x89f0c0, m1 0x7923b0, ios 0x22b0a0;
     void toggleMainPageVisibility(bool visible) = win inline, imac 0x8a60f0, m1 0x798ac0, ios inline;
     TodoReturn unblockUser();
-    TodoReturn updateFollowButton(bool) = win 0x557c50, ios 0x22e1f8;
+    void updateFollowButton(bool on) = win 0x557c50, imac 0x8a2d50, m1 0x7959e4, ios 0x22e1f8;
     void updateLevelsLabel() = win inline, imac 0x8a75d0, m1 0x79a03c, ios inline;
     void updatePageArrows() = win 0x55a660, ios inline;
 
