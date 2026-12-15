@@ -17273,10 +17273,10 @@ class MusicArtistObject : cocos2d::CCObject {
 
 [[link(android)]]
 class MusicBrowser : FLAlertLayer, MusicDownloadDelegate, TableViewCellDelegate, FLAlertLayerProtocol, SliderDelegate, SelectSFXSortDelegate {
-    MusicBrowser() = imac 0x6ec440, m1 0x5ffcac;
+    MusicBrowser() = imac 0x6ec440, m1 0x5ffcac, ios 0x46bcbc;
     virtual ~MusicBrowser() = win 0x479ee0, imac 0x6e7050, m1 0x5fae38, ios 0x467a78;
 
-    static MusicBrowser* create(int songID, GJSongType songType) = win 0x47a140, imac 0x6e7390, m1 0x5fb038;
+    static MusicBrowser* create(int songID, GJSongType songType) = win 0x47a140, imac 0x6e7390, m1 0x5fb038, ios 0x467b58;
 
     virtual void update(float dt) = win 0x47baf0, imac 0x6e91e0, m1 0x5fcdcc, ios 0x469760;
     virtual void registerWithTouchDispatcher() = win 0x46290, imac 0x6eafe0, m1 0x5fe7f4, ios 0x46acf8;
@@ -17294,20 +17294,20 @@ class MusicBrowser : FLAlertLayer, MusicDownloadDelegate, TableViewCellDelegate,
     void onArtistFilters(cocos2d::CCObject* sender) = win 0x47db80, imac 0x6e8d90, m1 0x5fc980;
     void onChangelog(cocos2d::CCObject* sender) = win 0x47dc60, imac 0x6e8e80, m1 0x5fca7c;
     void onClearSearchText(cocos2d::CCObject* sender) = win 0x47d740, imac 0x6e8c90, m1 0x5fc878;
-    void onClose(cocos2d::CCObject* sender) = win 0x47dff0, imac 0x6e8790, m1 0x5fc2c8;
+    void onClose(cocos2d::CCObject* sender) = win 0x47dff0, imac 0x6e8790, m1 0x5fc2c8, ios 0x468d88;
     void onPage(cocos2d::CCObject* sender) = win 0x47d480, imac 0x6e8930, m1 0x5fc518;
     void onPlaybackControl(cocos2d::CCObject* sender) = win 0x47c100, imac 0x6e9330, m1 0x5fcf14;
     void onSorting(cocos2d::CCObject* sender) = win 0x47dee0, imac 0x6e8fa0, m1 0x5fcba0;
     void onTagFilters(cocos2d::CCObject* sender) = win 0x47d940, imac 0x6e8cf0, m1 0x5fc8ec;
     void onToggleSearch(cocos2d::CCObject* sender) = win 0x47d530, imac 0x6e8a30, m1 0x5fc618;
     void onToggleView(cocos2d::CCObject* sender) = win 0x47d190, imac 0x6e8e10, m1 0x5fca08;
-    void onUpdateLibrary(cocos2d::CCObject* sender) = win 0x47c280, imac 0x6e89c0, m1 0x5fc5b8;
+    void onUpdateLibrary(cocos2d::CCObject* sender) = win 0x47c280, imac 0x6e89c0, m1 0x5fc5b8, ios 0x468fb8;
     TodoReturn refreshLevelIDList();
     void setupList(MusicSearchResult* result) = win 0x47ca30, imac 0x6e9bc0, m1 0x5fd720, ios 0x469f94;
     void setupMusicBrowser() = win 0x47c380, imac 0x6e96d0, m1 0x5fd280;
     void setupSongControls() = win 0x47be00;
     void sliderChanged(cocos2d::CCObject* sender) = win 0x1a3c80, imac 0x6e9320, m1 0x5fcf0c;
-    void trySetupMusicBrowser() = win 0x47c300, imac 0x6e9170, m1 0x5fcd68;
+    void trySetupMusicBrowser() = win 0x47c300, imac 0x6e9170, m1 0x5fcd68, ios 0x469704;
     void updatePageLabel() = win inline, imac 0x6ea580, m1 0x5fdfbc;
     TodoReturn updateSongControlLayout();
     TodoReturn updateViewItems();
