@@ -2786,11 +2786,11 @@ class ColorSelectPopup : SetupTriggerPopup, cocos2d::extension::ColorPickerDeleg
     void closeColorSelect(cocos2d::CCObject* sender) = win 0x12a480, imac 0x806370, m1 0x706564, ios 0x4a0628;
     cocos2d::ccColor3B getColorValue() = win inline, imac 0x807eb0, m1 0x707db4, ios inline;
     bool init(EffectGameObject* object, cocos2d::CCArray* objects, ColorAction* action) = win 0x126b40, imac 0x803c80, m1 0x70418c, ios 0x49e474;
-    void onCopy(cocos2d::CCObject* sender) = win 0x129d50, imac 0x806980, m1 0x706acc;
+    void onCopy(cocos2d::CCObject* sender) = win 0x129d50, imac 0x806980, m1 0x706acc, ios 0x4a099c;
     void onCopyOpacity(cocos2d::CCObject* sender) = win 0x129af0, imac 0x8070c0, m1 0x70712c;
-    void onDefault(cocos2d::CCObject* sender) = win 0x129e50, imac 0x806a00, m1 0x706b4c;
+    void onDefault(cocos2d::CCObject* sender) = win 0x129e50, imac 0x806a00, m1 0x706b4c, ios 0x4a0a1c;
     void onHSVLegacyMode(cocos2d::CCObject* sender) = win 0x129a60, imac 0x807160, m1 0x7071bc;
-    void onPaste(cocos2d::CCObject* sender) = win 0x129dd0, imac 0x8069c0, m1 0x706b00;
+    void onPaste(cocos2d::CCObject* sender) = win 0x129dd0, imac 0x8069c0, m1 0x706b00, ios 0x4a09d0;
     void onPlayerColor1(cocos2d::CCObject* sender) = win 0x129b90, imac 0x806dc0, m1 0x706e64;
     void onPlayerColor2(cocos2d::CCObject* sender) = win 0x129c70, imac 0x806e80, m1 0x706f18;
     void onSelectSpecialColor(cocos2d::CCObject* sender) = win 0x12c470, imac 0x8071f0, m1 0x707234;
@@ -3030,8 +3030,8 @@ class ConfigureHSVWidget : cocos2d::CCNode, TextInputDelegate {
     void setBaseColor(cocos2d::ccColor3B) = win 0x131600, ios 0x123ac0;
     void sliderChanged(cocos2d::CCObject* sender) = win 0x130bc0, imac 0x41dd10, m1 0x395cb8;
     void updateColorPreview() = win 0x131830;
-    void updateLabels() = win 0x130e70, imac 0x41e040, m1 0x395fdc;
-    void updateSliders() = win 0x130ae0, imac 0x41e600, m1 0x396518;
+    void updateLabels() = win 0x130e70, imac 0x41e040, m1 0x395fdc, ios 0x1249d4;
+    void updateSliders() = win 0x130ae0, imac 0x41e600, m1 0x396518, ios 0x124d6c;
 
     cocos2d::CCLabelBMFont* m_hueLabel;
     cocos2d::CCLabelBMFont* m_saturationLabel;
@@ -10900,18 +10900,18 @@ class GJChestSprite : cocos2d::CCSprite {
 class GJColorSetupLayer : FLAlertLayer, ColorSelectDelegate, FLAlertLayerProtocol {
     virtual ~GJColorSetupLayer() = win 0x35e900, ios 0x220dbc, imac 0x1ee570, m1 0x1a077c;
 
-    static GJColorSetupLayer* create(LevelSettingsObject* object) = win 0x35ea10, imac 0x1ee850, m1 0x1a095c;
+    static GJColorSetupLayer* create(LevelSettingsObject* object) = win 0x35ea10, imac 0x1ee850, m1 0x1a095c, ios 0x220df4;
 
     virtual void keyBackClicked() = win 0x35f850, imac 0x1ef440, m1 0x1a1508, ios 0x221830;
     virtual void colorSelectClosed(cocos2d::CCNode* popup) = win 0x35f790, imac 0x1ef410, m1 0x1a14fc, ios 0x221824;
 
-    bool init(LevelSettingsObject* object) = win 0x35eb60, imac 0x1ee8b0, m1 0x1a09dc;
-    void onClose(cocos2d::CCObject* sender) = win 0x35f800, imac 0x1ef2b0, m1 0x1a1390;
-    void onColor(cocos2d::CCObject* sender) = win 0x35f6c0, imac 0x1eefc0, m1 0x1a1098;
-    void onPage(cocos2d::CCObject* sender) = win 0x35f670, imac 0x1ef210, m1 0x1a12f8;
-    void showPage(int page) = win 0x35f7a0, imac 0x1ef300, m1 0x1a13f0;
-    void updateSpriteColor(ColorChannelSprite* sprite, cocos2d::CCLabelBMFont* label, int id) = win 0x35f500, imac 0x1ef370, m1 0x1a1454;
-    void updateSpriteColors() = win 0x35f3e0, imac 0x1ef080, m1 0x1a1160;
+    bool init(LevelSettingsObject* object) = win 0x35eb60, imac 0x1ee8b0, m1 0x1a09dc, ios 0x220e68;
+    void onClose(cocos2d::CCObject* sender) = win 0x35f800, imac 0x1ef2b0, m1 0x1a1390, ios 0x2216cc;
+    void onColor(cocos2d::CCObject* sender) = win 0x35f6c0, imac 0x1eefc0, m1 0x1a1098, ios 0x2214c8;
+    void onPage(cocos2d::CCObject* sender) = win 0x35f670, imac 0x1ef210, m1 0x1a12f8, ios 0x221674;
+    void showPage(int page) = win 0x35f7a0, imac 0x1ef300, m1 0x1a13f0, ios 0x22172c;
+    void updateSpriteColor(ColorChannelSprite* sprite, cocos2d::CCLabelBMFont* label, int id) = win 0x35f500, imac 0x1ef370, m1 0x1a1454, ios 0x221790;
+    void updateSpriteColors() = win 0x35f3e0, imac 0x1ef080, m1 0x1a1160, ios 0x221554;
 
     LevelSettingsObject* m_settingsObject;
     cocos2d::CCDictionary* m_unk290;
