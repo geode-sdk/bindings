@@ -53,6 +53,12 @@ void ScrollableContentLayer::setViewSize(cocos2d::CCSize size) {
     this->ensureScrollThumb();
     this->applyContentPosition();
 }
+
+void ScrollableContentLayer::setThumbOpacity(unsigned char opacity) {
+    m_thumbColor.a = opacity;
+    if (m_thumb)
+        m_thumb->setOpacity(opacity);
+}
 #endif
 
 #if defined(GEODE_IS_IOS)
