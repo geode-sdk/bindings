@@ -20493,7 +20493,7 @@ class ScrollableContentLayer : cocos2d::CCLayer, cocos2d::CCTouchClipper {
     void setSectionHeight(float) = win 0x82290;
     void setThumbColor(cocos2d::ccColor3B);
     void setThumbOffset(cocos2d::CCPoint);
-    void setThumbOpacity(unsigned char);
+    void setThumbOpacity(unsigned char) = win inline, imac 0x96b7f0, m1 0x8484b8, ios 0x524cf8;
     void setViewSize(cocos2d::CCSize size) = win inline, imac 0x96b4d0, m1 0x848180, ios 0x524b34;
     void setVirtualRows(VirtualRowSource* source, float buffer, float topPadding, float bottomPadding);
     void unmountAllRows() = win 0x831b0;
