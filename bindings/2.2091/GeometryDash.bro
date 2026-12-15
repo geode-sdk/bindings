@@ -3752,7 +3752,7 @@ class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProt
     void startDownload() = win inline, imac 0x6b8490, m1 0x5d1a30;
     void startMonitorDownload() = win 0x161fb0, imac 0x6b8080, m1 0x5d164c;
     void updateDownloadProgress(float dt) = win 0x162480, imac 0x6b8550, m1 0x5d1ae8;
-    void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4;
+    void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4, ios 0x122a24;
     void updateLengthMod(float mod) = win inline, imac 0x6b8700, m1 0x5d1c6c;
     void updatePlaybackBtn() = win inline, imac 0x6b8120, m1 0x5d16f4, ios inline;
     void updateProgressBar(int progress) = win 0x162550, imac 0x6b7400, m1 0x5d0a54;
