@@ -4690,8 +4690,8 @@ class EditLevelLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol
     virtual void onClosePopup(UploadActionPopup* popup) = win 0x17d2c0, imac 0x1e1280, m1 0x194e98, ios 0x112620;
 
     void closeTextInputs() = win 0x17a630, imac 0x1dfc40, m1 0x193944, ios 0x111734;
-    void confirmClone(cocos2d::CCObject* sender) = win 0x17c780, imac 0x1df790, m1 0x193470;
-    void confirmDelete(cocos2d::CCObject* sender) = win 0x17c070, imac 0x1df410, m1 0x1930f4;
+    void confirmClone(cocos2d::CCObject* sender) = win 0x17c780, imac 0x1df790, m1 0x193470, ios 0x11133c;
+    void confirmDelete(cocos2d::CCObject* sender) = win 0x17c070, imac 0x1df410, m1 0x1930f4, ios 0x111060;
     void confirmMoveToBottom(cocos2d::CCObject* sender) = win 0x17c9d0, imac 0x1df5e0, m1 0x1932bc;
     void confirmMoveToTop(cocos2d::CCObject* sender) = win 0x17c8a0, imac 0x1df500, m1 0x1931dc;
     bool init(GJGameLevel* level) = win 0x1784a0, imac 0x1dccd0, m1 0x190af8, ios 0x10ec88;
@@ -15126,7 +15126,7 @@ class LevelBrowserLayer : cocos2d::CCLayerColor, LevelManagerDelegate, FLAlertLa
     bool isSafeType() = win inline, imac 0x482770, m1 0x3ec51c, ios inline;
     bool isVaultType() = win inline, imac 0x483ec0, m1 0x3edca0, ios inline;
     void loadPage(GJSearchObject* object) = win 0x3e4290, imac 0x4844b0, m1 0x3ee2a8, ios 0x4983bc;
-    void onBackups(cocos2d::CCObject* sender) = win 0x3e9ab0, ios 0x497604;
+    void onBackups(cocos2d::CCObject* sender) = win 0x3e9ab0, imac 0x4832f0, m1 0x3ed068, ios 0x497604;
     void onClearSearch(cocos2d::CCObject* sender) = win 0x3e8db0, imac 0x484430, m1 0x3ee22c, ios 0x498338;
     void onDeleteAll(cocos2d::CCObject* sender) = win 0x3e87b0, imac 0x483540, m1 0x3ed2cc, ios 0x497804;
     void onExportSelected(cocos2d::CCObject* sender) = win 0x3e9700, imac 0x482bc0, m1 0x3ec948, ios 0x4971a4;
@@ -15135,7 +15135,7 @@ class LevelBrowserLayer : cocos2d::CCLayerColor, LevelManagerDelegate, FLAlertLa
     void onGoToLastPage(cocos2d::CCObject* sender) = win 0x3e6450, ios 0x498114;
     void onGoToPage(cocos2d::CCObject* sender) = win 0x3e64d0, imac 0x482970, m1 0x3ec6ec, ios 0x496fc4;
     void onHelp(cocos2d::CCObject* sender) = win inline, imac 0x4873e0, m1 0x3f0ca8, ios inline;
-    void onImportLevels(cocos2d::CCObject* sender) = win 0x3e9ae0, ios 0x4975d0;
+    void onImportLevels(cocos2d::CCObject* sender) = win 0x3e9ae0, imac 0x4832b0, m1 0x3ed034, ios 0x4975d0;
     void onInfo(cocos2d::CCObject* sender) = win 0x3e6da0, imac 0x483a40, m1 0x3ed800, ios 0x497bd8;
     void onLevelsImported(cocos2d::CCObject* sender) = win 0x3e9e20, imac 0x483320, m1 0x3ed08c, ios 0x497628;
     void onLocalMode(cocos2d::CCObject* sender) = win 0x3e8220, imac 0x483330, m1 0x3ed094, ios 0x497630;
@@ -15151,8 +15151,8 @@ class LevelBrowserLayer : cocos2d::CCLayerColor, LevelManagerDelegate, FLAlertLa
     void onSavedMode(cocos2d::CCObject* sender) = win 0x3e8140, imac 0x483610, m1 0x3ed3c4, ios 0x4978b8;
     void onSearch(cocos2d::CCObject* sender) = win 0x3e8e50, imac 0x484150, m1 0x3edf64, ios 0x498154;
     void onSelectionChanged(cocos2d::CCObject* sender) = win 0x3ea210, ios 0x497408;
-    void onToggleAllObjects(cocos2d::CCObject* sender) = win 0x3ea130, ios 0x4970c8;
-    TodoReturn recallCell(int) = ios 0x49b268;
+    void onToggleAllObjects(cocos2d::CCObject* sender) = win 0x3ea130, imac 0x482a80, m1 0x3ec81c, ios 0x4970c8;
+    LevelCell* recallCell(int) = ios 0x49b268;
     void reloadAllObjects() = win inline, ios inline;
     void reloadPageRows() = win 0x3eb550, ios 0x49b2cc;
     static GJSearchObject* safeSearchObject(GJTimedLevelType) = win 0x3eaf40, ios 0x49b7cc;
@@ -15160,7 +15160,7 @@ class LevelBrowserLayer : cocos2d::CCLayerColor, LevelManagerDelegate, FLAlertLa
     void setSearchObject(GJSearchObject* object) = win inline, imac 0x4826a0, m1 0x3ec438, ios 0x496d64;
     void setupLevelBrowser(cocos2d::CCArray* items) = win 0x3e5440, imac 0x485cc0, m1 0x3ef800, ios 0x499528;
     void show() = win 0x3eb640, imac 0x488c10, m1 0x3f24d8, ios 0x49b890;
-    TodoReturn showExportResult(int) = win 0x3e97c0, imac 0x4877e0, m1 0x3f10bc, ios 0x49a83c;
+    void showExportResult(int) = win 0x3e97c0, imac 0x4877e0, m1 0x3f10bc, ios 0x49a83c;
     void showImportResult(int) = win 0x3e9b20, imac 0x4879d0, m1 0x3f12e0, ios 0x49a9f8;
     void updateBackgroundColor() = win 0x3eb1e0, ios 0x496dac;
     void updateLevelsLabel() = win inline, imac 0x486fe0, m1 0x3f0930, ios 0x49a210;
@@ -15671,10 +15671,10 @@ class LevelInfoLayer : cocos2d::CCLayer, LevelDownloadDelegate, LevelUpdateDeleg
 
     cocos2d::CCSprite* addProgressBar(cocos2d::CCPoint, int, cocos2d::ccColor3B, char const*, char const*) = win 0x41fc00, imac 0x2af700, m1 0x250ab8, ios 0x2ca14;
     void confirmClone(cocos2d::CCObject* sender) = win 0x422bd0, imac 0x2aec90, m1 0x24ffec, ios 0x2c104;
-    void confirmDelete(cocos2d::CCObject* sender) = win 0x422d50, imac 0x2ae340, m1 0x24f690;
+    void confirmDelete(cocos2d::CCObject* sender) = win 0x422d50, imac 0x2ae340, m1 0x24f690, ios 0x2b8d4;
     void confirmMoveToBottom(cocos2d::CCObject* sender) = win 0x424810, imac 0x2af140, m1 0x2504ac, ios 0x2c52c;
     void confirmMoveToTop(cocos2d::CCObject* sender) = win 0x4246d0, imac 0x2af060, m1 0x2503cc, ios 0x2c470;
-    void confirmOwnerDelete(cocos2d::CCObject* sender) = win 0x422e90, imac 0x2aea40, m1 0x24fd5c;
+    void confirmOwnerDelete(cocos2d::CCObject* sender) = win 0x422e90, imac 0x2aea40, m1 0x24fd5c, ios 0x2bec8;
     void downloadLevel() = win 0x41f070, imac 0x2acf30, m1 0x24e340, ios 0x2a6a4;
     void incrementDislikes() = win inline, imac 0x2b19d0, m1 0x252c8c, ios inline;
     void incrementLikes() = win inline, imac 0x2b19b0, m1 0x252c78, ios inline;
@@ -15685,12 +15685,12 @@ class LevelInfoLayer : cocos2d::CCLayer, LevelDownloadDelegate, LevelUpdateDeleg
     void onBack(cocos2d::CCObject* sender) = win 0x4264d0, imac 0x2aeee0, m1 0x250258, ios 0x2c2fc;
     void onClone(cocos2d::CCObject* sender) = win inline, imac 0x2b13d0, m1 0x2526d4, ios 0x2e1b8;
     void onCreatorSettings(cocos2d::CCObject* sender) = win 0x423320, imac 0x2aec60, m1 0x24ffbc, ios 0x2c0d4;
-    void onDeathTracker(cocos2d::CCObject* sender) = win 0x41edc0;
+    void onDeathTracker(cocos2d::CCObject* sender) = win 0x41edc0, imac 0x2af600, m1 0x2509b4, ios 0x2c908;
     void onDelete(cocos2d::CCObject* sender) = win inline, imac 0x2b1540, m1 0x252818, ios 0x2e294;
     void onEdit(cocos2d::CCObject*) = win 0x422a10, imac 0x2acd90, m1 0x24e1a8, ios 0x2a588;
     void onFavorite(cocos2d::CCObject* sender) = win 0x41eab0, imac 0x2aefe0, m1 0x250354, ios 0x2c3f8;
     void onGarage(cocos2d::CCObject* sender) = win 0x41ee90, imac 0x2aef90, m1 0x250308, ios 0x2c3ac;
-    void onInfo(cocos2d::CCObject* sender) = win 0x422640, imac 0x2ae540, m1 0x24f8a0;
+    void onInfo(cocos2d::CCObject* sender) = win 0x422640, imac 0x2ae540, m1 0x24f8a0, ios 0x2ba40;
     void onLevelInfo(cocos2d::CCObject* sender) = win 0x424690, imac 0x2aef60, m1 0x2502dc, ios 0x2c380;
     void onLevelLeaderboard(cocos2d::CCObject* sender) = win 0x41eb50, imac 0x2ae570, m1 0x24f8d8;
     void onLevelOptions(cocos2d::CCObject* sender) = win 0x424530, imac 0x2af220, m1 0x250590, ios 0x2c5e8;
@@ -15699,7 +15699,7 @@ class LevelInfoLayer : cocos2d::CCLayer, LevelDownloadDelegate, LevelUpdateDeleg
     void onPlay(cocos2d::CCObject* sender) = win 0x421450, imac 0x2ac4a0, m1 0x24d880, ios 0x29cd4;
     void onPlayReplay(cocos2d::CCObject* sender) = win inline, ios inline;
     void onRate(cocos2d::CCObject* sender) = win 0x423360, imac 0x2b17f0, m1 0x252ab8, ios 0x2e418;
-    void onRateDemon(cocos2d::CCObject* sender) = win 0x423e00, imac 0x2ae7c0, m1 0x24fafc;
+    void onRateDemon(cocos2d::CCObject* sender) = win 0x423e00, imac 0x2ae7c0, m1 0x24fafc, ios 0x2bc7c;
     void onRateStars(cocos2d::CCObject* sender) = win 0x423650, imac 0x2ae660, m1 0x24f9ac, ios 0x2bb4c;
     void onRateStarsMod(cocos2d::CCObject* sender) = win 0x423a60, imac 0x2ae9d0, m1 0x24fce4;
     void onSetFolder(cocos2d::CCObject* sender) = win 0x41e990, imac 0x2af2e0, m1 0x250650, ios 0x2c684;
@@ -15855,16 +15855,16 @@ class LevelListLayer : LevelBrowserLayer, TextInputDelegate, SelectListIconDeleg
     virtual void textChanged(CCTextInputNode* node) = win 0x430eb0, imac 0x34c600, m1 0x2dcb98, ios 0x2e469c;
 
     void cloneList() = win 0x4300b0, imac 0x34b670, m1 0x2dbda4, ios 0x2e3cf0;
-    void confirmClone(cocos2d::CCObject* sender) = win 0x42ffb0, imac 0x349050, m1 0x2d988c;
-    void confirmDelete(cocos2d::CCObject* sender) = win 0x430340, imac 0x3493b0, m1 0x2d9be8;
-    void confirmOwnerDelete(cocos2d::CCObject* sender) = win 0x430470, imac 0x3491d0, m1 0x2d9a1c;
+    void confirmClone(cocos2d::CCObject* sender) = win 0x42ffb0, imac 0x349050, m1 0x2d988c, ios 0x2e1d6c;
+    void confirmDelete(cocos2d::CCObject* sender) = win 0x430340, imac 0x3493b0, m1 0x2d9be8, ios 0x2e2060;
+    void confirmOwnerDelete(cocos2d::CCObject* sender) = win 0x430470, imac 0x3491d0, m1 0x2d9a1c, ios 0x2e1ed8;
     bool init(GJLevelList* list) = win 0x42b2b0, imac 0x347270, m1 0x2d7c80, ios 0x2e023c;
     void onClaimReward(cocos2d::CCObject* sender) = win 0x42df10, imac 0x34a620, m1 0x2dae64, ios 0x2e31e8;
     void onDelete() = win inline, imac 0x34b620, m1 0x2dbd4c;
     void onDescription(cocos2d::CCObject* sender) = win 0x42f6b0, imac 0x349490, m1 0x2d9cd0;
     void onFavorite(cocos2d::CCObject* sender) = win 0x42f580, imac 0x349130, m1 0x2d996c, ios 0x2e1e28;
-    void onInfo(cocos2d::CCObject* sender) = win 0x42f8d0, imac 0x348fa0, m1 0x2d97ec;
-    void onLike(cocos2d::CCObject* sender) = win 0x42f910, imac 0x348fd0, m1 0x2d9824;
+    void onInfo(cocos2d::CCObject* sender) = win 0x42f8d0, imac 0x348fa0, m1 0x2d97ec, ios 0x2e1ccc;
+    void onLike(cocos2d::CCObject* sender) = win 0x42f910, imac 0x348fd0, m1 0x2d9824, ios 0x2e1d04;
     void onListInfo(cocos2d::CCObject* sender) = win 0x42ced0, imac 0x3496b0, m1 0x2d9f00;
     void onRateListAdmin(cocos2d::CCObject* sender);
     void onRefreshLevelList(cocos2d::CCObject* sender) = win 0x42e4e0, imac 0x348e80, m1 0x2d96e4;
