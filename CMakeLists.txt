@@ -233,6 +233,7 @@ elseif (APPLE)
 elseif (ANDROID)
 	target_compile_options(${PROJECT_NAME} PUBLIC -ffunction-sections -fdata-sections)
 	target_link_options(${PROJECT_NAME} PUBLIC -Wl,--gc-sections)
+	target_link_libraries(${PROJECT_NAME} PUBLIC log)
 endif()
 
 if (NOT WIN32 AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
