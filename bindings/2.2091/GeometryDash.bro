@@ -3752,7 +3752,7 @@ class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProt
     void startDownload() = win inline, imac 0x6b8490, m1 0x5d1a30;
     void startMonitorDownload() = win 0x161fb0, imac 0x6b8080, m1 0x5d164c;
     void updateDownloadProgress(float dt) = win 0x162480, imac 0x6b8550, m1 0x5d1ae8;
-    void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4, ios 0x122a24;
+    void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4;
     void updateLengthMod(float mod) = win inline, imac 0x6b8700, m1 0x5d1c6c;
     void updatePlaybackBtn() = win inline, imac 0x6b8120, m1 0x5d16f4, ios inline;
     void updateProgressBar(int progress) = win 0x162550, imac 0x6b7400, m1 0x5d0a54;
@@ -3901,7 +3901,7 @@ class CustomSongWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerPro
     void startMultiAssetDownload() = win 0x16e310, imac 0x6fb370, m1 0x60d074;
     void toggleUpdateButton(bool enabled) = win inline, imac 0x6fb320, m1 0x60d01c, ios inline;
     void updateDownloadProgress(float dt) = win 0x16c280, imac 0x6fb7a0, m1 0x60d3d0;
-    void updateError(GJSongError errorType) = win 0x16ea00, imac 0x6fce80, m1 0x60e9a8;
+    void updateError(GJSongError errorType) = win 0x16ea00, imac 0x6fce80, m1 0x60e9a8, ios 0x122a24;
     void updateLengthMod(float lengthMod) = win inline, imac 0x6fb910, m1 0x60d52c;
     void updateMultiAssetInfo(bool update) = win 0x16d690, imac 0x6fc100, m1 0x60dd44, ios 0x12225c;
     void updatePlaybackBtn() = win 0x16c160, imac 0x6faba0, m1 0x60c8a8;
