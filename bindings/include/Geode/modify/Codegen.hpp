@@ -41,3 +41,29 @@
 #error Geode requires -fdeclspec for member aliases
 #endif
 #endif
+
+
+// dlopen helper for android
+#ifdef __ANDROID__
+#include <dlfcn.h>
+#include <android/log.h>
+#include <cstdlib>
+
+namespace geode::codegen {
+    inline void* safeDlsym(const char* binary, const char* symbol, int flags) {        
+        auto handle = dlopen(binary, flags);
+        if (!handle) {
+            __android_log_print(ANDROID_LOG_ERROR, "Geode", "safeDlsym: failed to dlopen %s", binary);
+            abort();
+        }
+
+        auto sym = dlsym(handle, symbol);
+        if (!sym) {
+            __android_log_print(ANDROID_LOG_ERROR, "Geode", "safeDlsym: symbol %s not found in %s", symbol, binary);
+            abort();
+        }
+
+        return sym;
+    }
+}
+#endif

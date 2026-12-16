@@ -435,7 +435,7 @@ namespace codegen {
                 if ((int)codegen::platform & (int)Platform::Android) {
                     auto const mangled = generateAndroidSymbol(c, fn);
                     return fmt::format( // thumb
-                        "reinterpret_cast<uintptr_t>(dlsym(dlopen(\"libcocos2dcpp.so\", RTLD_NOW), \"{}\"))",
+                        "reinterpret_cast<uintptr_t>(::geode::codegen::safeDlsym(\"libcocos2dcpp.so\", \"{}\", RTLD_NOW))",
                         mangled
                     );
                 }
