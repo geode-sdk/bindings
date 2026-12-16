@@ -266,6 +266,10 @@ namespace codegen {
         return (f.prototype.attributes.unhookable & p) != Platform::None;
     }
 
+    inline bool isNoRefWithPlatform(Platform p, FunctionProto const& f) {
+        return (f.attributes.no_ref & p) != Platform::None;
+    }
+
     inline BindStatus getStatusWithPlatform(Platform p, Function const& f) {
         if (
             codegen::sdkVersion < f.prototype.attributes.since ||
@@ -295,6 +299,10 @@ namespace codegen {
 
     inline bool isUnhookable(FunctionBindField const& f) {
         return isUnhookableWithPlatform(codegen::platform, f);
+    }
+
+    inline bool isNoRef(FunctionProto const& f) {
+        return isNoRefWithPlatform(codegen::platform, f);
     }
 
     inline std::string getParameters(FunctionProto const& f) { // int p0, float p1

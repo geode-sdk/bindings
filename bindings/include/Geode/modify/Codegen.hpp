@@ -16,6 +16,32 @@
     } while (0);
 #endif
 
+// Warns the user of a no-ref function if it is hooked. Can
+// be silenced by defining GEODE_DISABLE_NO_REF_WARNINGS before
+// Geode includes.
+// Uses diagnose_if instead of [[deprecated]] which is suppressed
+// in system headers
+#ifndef GEODE_MODIFY_WARN_NO_REF
+#if defined(__clang__) && !defined(GEODE_DISABLE_NO_REF_WARNINGS)
+#define GEODE_MODIFY_WARN_NO_REF(ClassName_, FunctionName_, ...)                                              \
+    do {                                                                                                      \
+        static auto constexpr different = Unique::different<                                                  \
+            Resolve<__VA_ARGS__>::func(&Base::FunctionName_),                                                 \
+            Resolve<__VA_ARGS__>::func(&Derived::FunctionName_)                                               \
+        >();                                                                                                  \
+        struct NoRef {                                                                                        \
+            __attribute__((diagnose_if(true, "Function " #ClassName_ "::" #FunctionName_                      \
+                " is not referenced on this platform, so your hook may not be called", "warning")))           \
+            static void warn(std::true_type) {}                                                               \
+            static void warn(std::false_type) {}                                                              \
+        };                                                                                                    \
+        NoRef::warn(std::bool_constant<different>{});                                                         \
+    } while (0);
+#else
+#define GEODE_MODIFY_WARN_NO_REF(ClassName_, FunctionName_, ...)
+#endif
+#endif
+
 #ifndef GEODE_BINDINGS_CONCAT
 #define GEODE_BINDINGS_CONCAT_IMPL(x, y) x##y
 #define GEODE_BINDINGS_CONCAT(x, y) GEODE_BINDINGS_CONCAT_IMPL(x, y)
