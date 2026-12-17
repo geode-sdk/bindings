@@ -61,7 +61,7 @@ void GJGameLevel::setPassword(int password) {
 }
 
 void GJGameLevel::setStars(int stars) {
-    m_stars = stars;
+    m_starsOrMoons = stars;
 }
 #endif
 
@@ -79,7 +79,7 @@ void GJGameLevel::setNormalPercent(int percent) {
 }
 
 bool GJGameLevel::shouldCheatReset() {
-    return m_stars.value() > 7 && m_jumps.value() < 50 && m_clicks.value() < 50;
+    return m_starsOrMoons.value() > 7 && m_jumps.value() < 50 && m_clicks.value() < 50;
 }
 #endif
 
@@ -255,7 +255,7 @@ GJGameLevel::GJGameLevel() {
     m_dailyID = { 0, 0 };
     m_demon = { 0, 0 };
     m_demonDifficulty = 4;
-    m_stars = { 0, 0 };
+    m_starsOrMoons = { 0, 0 };
     m_autoLevel = false;
     m_coins = 0;
     m_coinsVerified = { 0, 0 };

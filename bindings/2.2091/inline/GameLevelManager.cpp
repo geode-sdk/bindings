@@ -332,7 +332,7 @@ int GameLevelManager::getCompletedGauntletDemons() {
     cocos2d::CCDictElement* temp;
     HASH_ITER(hh, m_gauntletLevels->m_pElements, element, temp) {
         if (auto level = geode::cast::typeinfo_cast<GJGameLevel*>(element->getObject())) {
-            if (level->m_stars.value() == 10 && level->m_normalPercent.value() == 100 && gsm->hasCompletedLevel(level)) {
+            if (level->m_starsOrMoons.value() == 10 && level->m_normalPercent.value() == 100 && gsm->hasCompletedLevel(level)) {
                 completed++;
             }
         }
@@ -347,7 +347,7 @@ int GameLevelManager::getCompletedGauntletLevels() {
     cocos2d::CCDictElement* temp;
     HASH_ITER(hh, m_gauntletLevels->m_pElements, element, temp) {
         if (auto level = geode::cast::typeinfo_cast<GJGameLevel*>(element->getObject())) {
-            if (level->m_stars.value() < 10 && level->m_normalPercent.value() == 100 && gsm->hasCompletedLevel(level)) {
+            if (level->m_starsOrMoons.value() < 10 && level->m_normalPercent.value() == 100 && gsm->hasCompletedLevel(level)) {
                 completed++;
             }
         }

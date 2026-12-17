@@ -11490,7 +11490,8 @@ class GJGameLevel : cocos2d::CCNode {
     geode::SeedValueRSV m_dailyID;
     geode::SeedValueRSV m_demon;
     int m_demonDifficulty;
-    geode::SeedValueRSV m_stars;
+    [[renamed_from(m_stars)]]
+    geode::SeedValueRSV m_starsOrMoons;
     bool m_autoLevel;
     int m_coins;
     geode::SeedValueRSV m_coinsVerified;
