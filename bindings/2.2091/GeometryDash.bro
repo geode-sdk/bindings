@@ -11247,7 +11247,9 @@ class GJEffectManager : cocos2d::CCNode {
     std::vector<ToggleTriggerAction> m_deathTriggerActions;
     [[renamed_from(m_colorActionDict)]]
     cocos2d::CCDictionary* m_inheritedColorActionDict; // only colour actions with m_copyID > 0
+    [[renamed_from(m_unkDict268)]]
     cocos2d::CCDictionary* m_inheritanceColorDict;
+    [[renamed_from(m_unkVector270)]]
     std::vector<InheritanceNode*> m_colorInheritanceNodes;
     std::unordered_map<int, bool> m_unkMap288;
     std::vector<ColorAction*> m_colorActionVector;
@@ -11269,12 +11271,14 @@ class GJEffectManager : cocos2d::CCNode {
     std::set<std::pair<int, int>> m_unkMap498;
     std::unordered_set<int> m_unkMap4c8;
     std::vector<SpawnTriggerAction> m_spawnTriggerActions;
+    [[renamed_from(m_unkVector518)]]
     std::vector<GroupCommandObject2*> m_tempGroupCommands;
     std::vector<GroupCommandObject2*> m_unkVector530;
     std::vector<cocos2d::CCObject*> m_unkVector548;
     [[renamed_from(m_unkVector560)]]
     std::vector<GroupCommandObject2> m_groupCommandVector;
     std::unordered_map<int, std::pair<double, double>> m_unkMap578;
+    [[renamed_from(m_unkVector5b0)]]
     std::vector<GroupCommandObject2*> m_rotationActionVector;
     [[renamed_from(m_unkMap5c8)]]
     std::unordered_map<int, std::vector<GroupCommandObject2*>> m_rotationActionMap;
@@ -11288,10 +11292,12 @@ class GJEffectManager : cocos2d::CCNode {
     std::vector<CCMoveCNode*> m_moveActionVector;
     [[renamed_from(m_unkVector6d8)]]
     std::vector<CCMoveCNode*> m_followActionVector;
+    [[renamed_from(m_unkVector6f0)]]
     std::vector<CCMoveCNode*> m_followPlayerActionVector;
     [[renamed_from(m_unkVector708)]]
     std::vector<DynamicMoveCalculation> m_dynamicMoveCalculations;
-    std::map<std::pair<int, int>, std::vector<GroupCommandObject2*>> m_rotationActionCenterMap; // key is { centerGroupID, targetGroupID }
+    [[renamed_from(m_unkMap770)]]
+    std::map<std::pair<int, int>, std::vector<GroupCommandObject2*>> m_rotationActionCenterMap; // key is { targetGroupID, centerGroupID }
     float m_unk780;
     float m_unk784;
     [[renamed_from(m_unk788)]]
