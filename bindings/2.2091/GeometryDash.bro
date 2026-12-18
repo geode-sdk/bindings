@@ -4232,7 +4232,7 @@ class DeathTrackerPopup : FLAlertLayer, VirtualRowSource, SetIDPopupDelegate {
     void countsForScope(std::vector<int>&) = win 0x106720;
     std::string dtScrollKey() = win 0x106660;
     bool init(GJGameLevel*) = win 0x1045d0, imac 0x8ca950, m1 0x7b9004, ios 0x4b9a28;
-    void onClose(cocos2d::CCObject* sender) = win 0x10e660;
+    void onClose(cocos2d::CCObject* sender) = win 0x10e660, imac 0x8cd070, m1 0x7bb078, ios 0x4bb1cc;
     void onJumpCurrent(cocos2d::CCObject* sender) = win 0x10d890;
     void onJumpSession(cocos2d::CCObject* sender) = win 0x10e4c0;
     void onJumpSummary(cocos2d::CCObject* sender) = win 0x10e4a0;
