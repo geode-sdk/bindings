@@ -11380,7 +11380,7 @@ class GJGameLevel : cocos2d::CCNode {
     void copyLevelInfo(GJGameLevel* level) = win 0x267010, imac 0x588200, m1 0x4d91a8, ios 0xd15b0;
     void dataLoaded(DS_Dictionary* dict) = win 0x267a10, imac 0x588fb0, m1 0x4d9cec, ios 0xd1e54;
     // if compress is true, clamps all deaths at the same spot as "{percent}x{count}" in the order string
-    void dtAppendOrder(std::string& order, int percent, bool compress) = win 0x265680;
+    void dtAppendOrder(std::string& order, int percent, bool compress) = win 0x265680, imac 0x5863e0, m1 0x4d76b8, ios 0xd070c;
     void dtBumpBucket(std::string& buckets, int percent) = win 0x265150;
     void dtBumpRun(std::string& runs, int startPercent, int deathPercent) = win 0x2653f0, imac 0x585850, m1 0x4d6db0;
     bool dtParseGlobalBlob(std::string const& blob, std::vector<int>& outMarkers) = win 0x265950;
