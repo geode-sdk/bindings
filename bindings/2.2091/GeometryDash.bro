@@ -5479,7 +5479,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void onToggleTraceIn(GameObject* object) = win inline;
     void onToggleTraceOut(EffectGameObject* object) = win inline;
     void onUngroupSticky(cocos2d::CCObject* sender) = win 0x1b4fd0, imac 0x8c10, m1 0x7c98, ios 0x4716ec;
-    void onUpdateDeleteFilter(cocos2d::CCObject* sender) = win 0x1b1c30, imac 0x107d0, m1 0xed98;
+    void onUpdateDeleteFilter(cocos2d::CCObject* sender) = win 0x1b1c30, imac 0x107d0, m1 0xed98, ios 0x476be8;
     void onViewButton(cocos2d::CCObject* sender) = win 0x1f8410, ios 0x189260;
     void orderDownCustomItem(cocos2d::CCObject* sender) = win 0x1f6180, imac 0x63cad0, m1 0x579038;
     void orderUpCustomItem(cocos2d::CCObject* sender) = win 0x1f60f0, imac 0x63ca10, m1 0x578f78;
@@ -26077,7 +26077,7 @@ class UIOptionsLayer : SetupTriggerPopup {
     GJUINode* getNode(int type) = win inline, imac 0x2a2b90, m1 0x245760, ios inline;
     bool init(bool dual) = imac 0x2a0280, m1 0x243468;
     void onReset(cocos2d::CCObject* sender) = imac 0x2a1ed0, m1 0x244ce4;
-    void onSaveLoad(cocos2d::CCObject* sender);
+    void onSaveLoad(cocos2d::CCObject* sender) = imac 0x2a2040, m1 0x244df4;
     void toggleUIGroup(int group) = imac 0x2a2150, m1 0x244ebc;
 
     bool m_dual;
@@ -26120,7 +26120,7 @@ class UISaveLoadLayer : SetupTriggerPopup {
     // virtual ~UISaveLoadLayer();
     UISaveLoadLayer() = inline;
 
-    static UISaveLoadLayer* create(UIOptionsLayer* layer);
+    static UISaveLoadLayer* create(UIOptionsLayer* layer) = imac 0x2a2280, m1 0x24502c;
 
     bool init(UIOptionsLayer* layer) = imac 0x2a2fc0, m1 0x245cbc;
     void onLoad(cocos2d::CCObject* sender) = imac 0x2a39c0, m1 0x2466a0;
@@ -26160,7 +26160,7 @@ class UndoObject : cocos2d::CCObject {
     static UndoObject* createWithTransformObjects(cocos2d::CCArray* objects, UndoCommand command) = win inline, imac 0xd67b0, m1 0xbd2f8, ios 0x40c094;
 
     bool init(GameObject* object, UndoCommand command) = win inline, imac 0xd6780, m1 0xbd2bc, ios inline;
-    bool init(cocos2d::CCArray* array, UndoCommand command) = win inline, imac 0xd6920, m1 0xbd454;
+    bool init(cocos2d::CCArray* array, UndoCommand command) = win inline, imac 0xd6920, m1 0xbd454, ios 0x40c180;
     bool initWithTransformObjects(cocos2d::CCArray* objects, UndoCommand command) = win inline, imac 0xd68a0, m1 0xbd3d0, ios 0x40c0fc;
     void setObjects(cocos2d::CCArray* objects) = win inline;
 
@@ -26261,7 +26261,7 @@ class UploadPopup : FLAlertLayer, LevelUploadDelegate {
     UploadPopup() = inline;
     ~UploadPopup() = win 0x630340, imac 0x26e5d0, m1 0x215658, ios 0x314490;
 
-    static UploadPopup* create(GJGameLevel* level) = win inline, ios 0x3142a8;
+    static UploadPopup* create(GJGameLevel* level) = win inline, imac 0x26e270, m1 0x2153b0, ios 0x3142a8;
 
     virtual void keyBackClicked() = win inline, imac 0x26f0b0, m1 0x216048, ios 0x314e1c;
     virtual void show() = win 0x433f60, imac 0x26f040, m1 0x215fe8, ios 0x314dbc;
