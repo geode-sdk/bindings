@@ -14346,7 +14346,7 @@ class IDNameInput : cocos2d::CCNode, TextInputDelegate, IDNameBrowserDelegate, D
 
     void collectMatches(std::string const&, std::vector<DropdownListRow>&) = win 0x3c9f00, ios 0x4e81d8;
     void commitID(int) = win 0x3c96d0, ios 0x4e7e8c;
-    bool commitTypedName() = win 0x3ca930, ios 0xdef774;
+    bool commitTypedName() = win 0x3ca930, ios 0x4e8810;
     TodoReturn dismissAutocomplete();
     TodoReturn idNameTypeForItemValueType(int);
     bool initCore(FLAlertLayer* parent, TextInputDelegate* delegate, int idType, int property, std::string const& label, cocos2d::CCPoint position, float scale, int maxDigits, int group, int page, bool horizontal) = win 0x3c7ab0, imac 0x913570, m1 0x7f8cac, ios 0x4e6d68;
