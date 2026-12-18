@@ -11232,14 +11232,18 @@ class GJEffectManager : cocos2d::CCNode {
     void loadPersistentState(std::unordered_map<int, int> const&, std::unordered_set<int> const&, std::unordered_map<int, TimerItem> const&);
 
     TriggerEffectDelegate* m_triggerEffectDelegate;
+    [[renamed_from(m_unkObject148)]]
     cocos2d::CCDictionary* m_allColorActionDict;
+    [[renamed_from(m_unkDict150)]]
     cocos2d::CCDictionary* m_colorSpriteDict;
     std::vector<PulseEffectAction> m_pulseEffectVector;
     std::unordered_map<int, std::vector<PulseEffectAction>> m_pulseEffectMap;
     std::unordered_map<int, OpacityEffectAction> m_opacityEffectMap;
+    [[renamed_from(m_unkVector1e0)]]
     std::vector<TouchToggleAction> m_touchTriggerActions;
     std::unordered_map<int, std::vector<CountTriggerAction>> m_countTriggerActions;
     std::vector<CollisionTriggerAction> m_unkVector230;
+    [[renamed_from(m_unkVector248)]]
     std::vector<ToggleTriggerAction> m_deathTriggerActions;
     [[renamed_from(m_colorActionDict)]]
     cocos2d::CCDictionary* m_inheritedColorActionDict; // only colour actions with m_copyID > 0
@@ -11283,6 +11287,7 @@ class GJEffectManager : cocos2d::CCNode {
     [[renamed_from(m_unkVector6d8)]]
     std::vector<CCMoveCNode*> m_followActionVector;
     std::vector<CCMoveCNode*> m_followPlayerActionVector;
+    [[renamed_from(m_unkVector708)]]
     std::vector<DynamicMoveCalculation> m_dynamicMoveCalculations;
     std::map<std::pair<int, int>, std::vector<GroupCommandObject2*>> m_rotationActionCenterMap; // key is { centerGroupID, targetGroupID }
     float m_unk780;
