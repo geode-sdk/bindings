@@ -11262,7 +11262,9 @@ class GJEffectManager : cocos2d::CCNode {
     std::unordered_map<int, TimerItem> m_timerItemMap;
     std::unordered_map<int, std::vector<TimerTriggerAction>> m_unkMap3f8;
     cocos2d::CCArray* m_unkArray430;
+    [[renamed_from(m_unkVector438)]]
     std::vector<bool> m_toggledGroupsVector;
+    [[renamed_from(m_unkMap460)]]
     std::unordered_set<int> m_toggledGroupsMap;
     std::set<std::pair<int, int>> m_unkMap498;
     std::unordered_set<int> m_unkMap4c8;
