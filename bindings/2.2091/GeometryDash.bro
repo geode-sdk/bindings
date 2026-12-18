@@ -11232,18 +11232,19 @@ class GJEffectManager : cocos2d::CCNode {
     void loadPersistentState(std::unordered_map<int, int> const&, std::unordered_set<int> const&, std::unordered_map<int, TimerItem> const&);
 
     TriggerEffectDelegate* m_triggerEffectDelegate;
-    cocos2d::CCDictionary* m_unkObject148;
-    cocos2d::CCDictionary* m_unkDict150;
+    cocos2d::CCDictionary* m_allColorActionDict;
+    cocos2d::CCDictionary* m_colorSpriteDict;
     std::vector<PulseEffectAction> m_pulseEffectVector;
     std::unordered_map<int, std::vector<PulseEffectAction>> m_pulseEffectMap;
     std::unordered_map<int, OpacityEffectAction> m_opacityEffectMap;
-    std::vector<TouchToggleAction> m_unkVector1e0;
+    std::vector<TouchToggleAction> m_touchTriggerActions;
     std::unordered_map<int, std::vector<CountTriggerAction>> m_countTriggerActions;
     std::vector<CollisionTriggerAction> m_unkVector230;
-    std::vector<ToggleTriggerAction> m_unkVector248;
-    cocos2d::CCDictionary* m_colorActionDict;
-    cocos2d::CCDictionary* m_unkDict268;
-    std::vector<InheritanceNode*> m_unkVector270;
+    std::vector<ToggleTriggerAction> m_deathTriggerActions;
+    [[renamed_from(m_colorActionDict)]]
+    cocos2d::CCDictionary* m_inheritedColorActionDict; // only colour actions with m_copyID > 0
+    cocos2d::CCDictionary* m_inheritanceColorDict;
+    std::vector<InheritanceNode*> m_colorInheritanceNodes;
     std::unordered_map<int, bool> m_unkMap288;
     std::vector<ColorAction*> m_colorActionVector;
     std::vector<ColorActionSprite*> m_colorActionSpriteVector;
@@ -11257,27 +11258,33 @@ class GJEffectManager : cocos2d::CCNode {
     std::unordered_map<int, TimerItem> m_timerItemMap;
     std::unordered_map<int, std::vector<TimerTriggerAction>> m_unkMap3f8;
     cocos2d::CCArray* m_unkArray430;
-    std::vector<bool> m_unkVector438;
-    std::unordered_set<int> m_unkMap460;
+    std::vector<bool> m_toggledGroupsVector;
+    std::unordered_set<int> m_toggledGroupsMap;
     std::set<std::pair<int, int>> m_unkMap498;
     std::unordered_set<int> m_unkMap4c8;
     std::vector<SpawnTriggerAction> m_spawnTriggerActions;
-    std::vector<GroupCommandObject2*> m_unkVector518;
+    std::vector<GroupCommandObject2*> m_tempGroupCommands;
     std::vector<GroupCommandObject2*> m_unkVector530;
     std::vector<cocos2d::CCObject*> m_unkVector548;
-    std::vector<GroupCommandObject2> m_unkVector560;
+    [[renamed_from(m_unkVector560)]]
+    std::vector<GroupCommandObject2> m_groupCommandVector;
     std::unordered_map<int, std::pair<double, double>> m_unkMap578;
-    std::vector<GroupCommandObject2*> m_unkVector5b0;
-    std::unordered_map<int, std::vector<GroupCommandObject2*>> m_unkMap5c8;
-    std::vector<GroupCommandObject2*> m_unkVector600;
-    std::unordered_map<int, CCMoveCNode*> m_unkMap618;
+    std::vector<GroupCommandObject2*> m_rotationActionVector;
+    [[renamed_from(m_unkMap5c8)]]
+    std::unordered_map<int, std::vector<GroupCommandObject2*>> m_rotationActionMap;
+    [[renamed_from(m_unkVector600)]]
+    std::vector<GroupCommandObject2*> m_transformActionVector;
+    [[renamed_from(m_unkMap618)]]
+    std::unordered_map<int, CCMoveCNode*> m_moveActionMap;
     std::unordered_map<int, CCMoveCNode*> m_unkMap650;
     std::unordered_map<int, CCMoveCNode*> m_unkMap688;
-    std::vector<CCMoveCNode*> m_unkVector6c0;
-    std::vector<CCMoveCNode*> m_unkVector6d8;
-    std::vector<CCMoveCNode*> m_unkVector6f0;
-    std::vector<DynamicMoveCalculation> m_unkVector708;
-    std::map<std::pair<int, int>, std::vector<GroupCommandObject2*>> m_unkMap770;
+    [[renamed_from(m_unkVector6c0)]]
+    std::vector<CCMoveCNode*> m_moveActionVector;
+    [[renamed_from(m_unkVector6d8)]]
+    std::vector<CCMoveCNode*> m_followActionVector;
+    std::vector<CCMoveCNode*> m_followPlayerActionVector;
+    std::vector<DynamicMoveCalculation> m_dynamicMoveCalculations;
+    std::map<std::pair<int, int>, std::vector<GroupCommandObject2*>> m_rotationActionCenterMap; // key is { centerGroupID, targetGroupID }
     float m_unk780;
     float m_unk784;
     [[renamed_from(m_unk788)]]
