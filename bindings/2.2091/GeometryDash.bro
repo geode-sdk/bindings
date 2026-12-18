@@ -11143,13 +11143,13 @@ class GJEffectManager : cocos2d::CCNode {
     ColorAction* getColorAction(int index) = win 0x365ef0, imac 0x2c8d60, m1 0x267f48, ios 0xf52c;
     ColorActionSprite* getColorSprite(int index) = win 0x365fb0, imac 0x2c8f10, m1 0x2680e8, ios 0xf5fc;
     void getLoadedMoveOffset(std::unordered_map<int, std::pair<double, double>>& offsets) = win 0x36b090, imac 0x2d2740, m1 0x26fbc8;
-    CCMoveCNode* getMoveCommandNode(GroupCommandObject2* command) = win 0x3697c0, imac 0x2ccf00, m1 0x26b620;
+    CCMoveCNode* getMoveCommandNode(GroupCommandObject2* command) = win 0x3697c0, imac 0x2cf330, m1 0x26d3d4;
     CCMoveCNode* getMoveCommandObject() = win 0x3696c0, imac 0x2cf180, m1 0x26d26c;
     OpacityEffectAction* getOpacityActionForGroup(int id) = win inline, imac 0x2d28b0, m1 0x26fd2c;
     void getPersistentState(std::unordered_map<int, int>& counts, std::unordered_set<int>&, std::unordered_map<int, TimerItem>& items);
     std::string getPersistentStateString() = win 0x36d060, imac 0x2d5550, m1 0x2721ac, ios 0x163a0;
     std::string getSaveString() = win inline, imac 0x2d8c00, m1 0x274a24;
-    GroupCommandObject2* getTempGroupCommand() = imac 0x2cf330, m1 0x26d3d4;
+    GroupCommandObject2* getTempGroupCommand() = imac 0x2ccf00, m1 0x26b620;
     void handleObjectCollision(bool triggerOnExit, int blockAID, int blockBID) = win 0x366820, imac 0x2cade0, m1 0x269c08;
     bool hasActiveDualTouch() = win inline, imac 0x2d43a0, m1 0x271378;
     bool hasBeenTriggered(int objectUniqueID, int playerUniqueID) = win inline, imac 0x2d4200, m1 0x27120c, ios 0x15084;
