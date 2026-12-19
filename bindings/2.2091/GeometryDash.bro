@@ -7195,17 +7195,17 @@ class FRequestProfilePage : FLAlertLayer, FLAlertLayerProtocol, UploadActionDele
     bool init(bool sent) = win 0x20f420, imac 0x86ef70, m1 0x765698, ios 0x24ad3c;
     bool isCorrect(char const* key) = win 0x2121b0;
     void loadPage(int page) = win 0x2122f0, imac 0x870c20, m1 0x76724c, ios 0x24c388;
-    void onClearSearch(cocos2d::CCObject* sender) = win 0x210ba0;
+    void onClearSearch(cocos2d::CCObject* sender) = win 0x210ba0, imac 0x8701d0, m1 0x7668a4, ios 0x24bc7c;
     void onClose(cocos2d::CCObject* sender) = win 0x211db0, imac 0x86fca0, m1 0x7662ec, ios 0x24b91c;
     void onDeleteSelected(cocos2d::CCObject* sender) = win 0x210fe0;
-    void onGlobalSearch(cocos2d::CCObject* sender) = win 0x210470;
+    void onGlobalSearch(cocos2d::CCObject* sender) = win 0x210470, imac 0x8700d0, m1 0x766708, ios 0x24bb7c;
     void onMarkRead(cocos2d::CCObject* sender) = win 0x2116b0;
     void onNextPage(cocos2d::CCObject* sender) = win 0x212f70;
     void onPrevPage(cocos2d::CCObject* sender) = win 0x212f80;
     void onSelectionChanged(cocos2d::CCObject* sender) = win 0x210460;
     void onSelectMode(cocos2d::CCObject* sender) = win 0x211a20;
     void onToggleAllObjects(cocos2d::CCObject* sender) = win 0x2101e0;
-    void onUpdate(cocos2d::CCObject* sender) = win 0x210e90;
+    void onUpdate(cocos2d::CCObject* sender) = win 0x210e90, imac 0x870b70, m1 0x7671b4, ios 0x24c320;
     void removeFromNewCount(int) = win 0x211610;
     int selectedCount() = win 0x2102f0;
     void setupCommentsBrowser(cocos2d::CCArray* scores) = win 0x212a40, imac 0x871280, m1 0x767808, ios 0x24c794;
@@ -7446,7 +7446,7 @@ class GameLevelManager : cocos2d::CCNode {
 
     virtual bool init() = win 0x21b9a0, imac 0x53d9b0, m1 0x494bc0, ios 0xa5ef8;
 
-    bool acceptFriendRequest(int accountID, int requestID) = win 0x255710, imac 0x56f560, m1 0x4c2128;
+    bool acceptFriendRequest(int accountID, int requestID) = win 0x255710, imac 0x56f560, m1 0x4c2128, ios 0xca338;
     int accountIDForUserID(int userID) = win inline, imac 0x540740, m1 0x4975d8, ios 0xa78ec;
     void addDLToActive(char const* key) = win 0x221aa0, imac 0x54a780, m1 0x4a06c4;
     bool addThreadMembers(int, cocos2d::CCArray*);
