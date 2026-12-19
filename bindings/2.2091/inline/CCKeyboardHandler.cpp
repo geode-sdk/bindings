@@ -8,5 +8,8 @@
 #endif
 
 #if defined(GEODE_IS_IOS)
+void CCKeyboardHandler::setDelegate(CCKeyboardDelegate* pDelegate) {
+    m_pDelegate = pDelegate;
+}
 #endif
 
