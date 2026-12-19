@@ -7586,9 +7586,9 @@ class GameLevelManager : cocos2d::CCNode {
     void getLevelSaveData() = win 0x22bfa0, imac 0x559470, m1 0x4ad9e4, ios 0xb6690;
     const char* getLikeAccountItemKey(LikeItemType type, int id, bool liked, int parentID) = win inline, imac 0x57f850, m1 0x4d1608, ios inline;
     const char* getLikeItemKey(LikeItemType type, int id, bool liked, int parentID) = win inline, imac 0x57f210, m1 0x4d0f28, ios inline;
-    GJGameLevel* getLocalLevel(int uniqueID) = win 0x21bf80, imac inline, m1 inline, ios 0xa6324;
+    GJGameLevel* getLocalLevel(int uniqueID) = win 0x21bf80, imac 0x53e190, m1 0x495200, ios 0xa6324;
     GJGameLevel* getLocalLevelByName(std::string name) = win inline, imac 0x53e050, m1 0x4950fc, ios inline;
-    GJLevelList* getLocalLevelList(int uniqueID) = win 0x21cac0, imac 0x53e190, m1 0x495200;
+    GJLevelList* getLocalLevelList(int uniqueID) = win 0x21cac0;
     int getLowestLevelOrder() = win inline, imac 0x5469f0, m1 0x49cef0;
     GJGameLevel* getMainLevel(int levelID, bool dontGetLevelString) = win 0x21bba0, imac 0x53db90, m1 0x494d00, ios 0xa6038;
     const char* getMapPackKey(int pack) = win inline, imac 0x559a40, m1 0x4adfb0, ios inline;
