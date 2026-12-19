@@ -4232,7 +4232,7 @@ class DeathTrackerPopup : FLAlertLayer, VirtualRowSource, SetIDPopupDelegate {
     void countsForScope(std::vector<int>&) = win 0x106720;
     std::string dtScrollKey() = win 0x106660;
     bool init(GJGameLevel*) = win 0x1045d0, imac 0x8ca950, m1 0x7b9004, ios 0x4b9a28;
-    void onClose(cocos2d::CCObject* sender) = win 0x10e660;
+    void onClose(cocos2d::CCObject* sender) = win 0x10e660, imac 0x8cd070, m1 0x7bb078, ios 0x4bb1cc;
     void onJumpCurrent(cocos2d::CCObject* sender) = win 0x10d890;
     void onJumpSession(cocos2d::CCObject* sender) = win 0x10e4c0;
     void onJumpSummary(cocos2d::CCObject* sender) = win 0x10e4a0;
@@ -7586,9 +7586,9 @@ class GameLevelManager : cocos2d::CCNode {
     void getLevelSaveData() = win 0x22bfa0, imac 0x559470, m1 0x4ad9e4, ios 0xb6690;
     const char* getLikeAccountItemKey(LikeItemType type, int id, bool liked, int parentID) = win inline, imac 0x57f850, m1 0x4d1608, ios inline;
     const char* getLikeItemKey(LikeItemType type, int id, bool liked, int parentID) = win inline, imac 0x57f210, m1 0x4d0f28, ios inline;
-    GJGameLevel* getLocalLevel(int uniqueID) = win 0x21bf80;
+    GJGameLevel* getLocalLevel(int uniqueID) = win 0x21bf80, imac 0x53e190, m1 0x495200, ios 0xa6324;
     GJGameLevel* getLocalLevelByName(std::string name) = win inline, imac 0x53e050, m1 0x4950fc, ios inline;
-    GJLevelList* getLocalLevelList(int uniqueID) = win 0x21cac0, imac 0x53e190, m1 0x495200;
+    GJLevelList* getLocalLevelList(int uniqueID) = win 0x21cac0;
     int getLowestLevelOrder() = win inline, imac 0x5469f0, m1 0x49cef0;
     GJGameLevel* getMainLevel(int levelID, bool dontGetLevelString) = win 0x21bba0, imac 0x53db90, m1 0x494d00, ios 0xa6038;
     const char* getMapPackKey(int pack) = win inline, imac 0x559a40, m1 0x4adfb0, ios inline;
@@ -7606,7 +7606,7 @@ class GameLevelManager : cocos2d::CCNode {
     const char* getRateStarsKey(int levelID) = win inline, imac 0x561fc0, m1 0x4b5a84, ios inline;
     const char* getReportKey(int levelID) = win inline, imac 0x581840, m1 0x4d34d8, ios inline;
     GJGameLevel* getSavedDailyLevel(int dailyID) = win 0x2207e0, imac 0x548fb0, m1 0x49f0a4, ios 0xace1c;
-    GJGameLevel* getSavedDailyLevelFromLevelID(int id) = win inline, imac 0x5492b0, m1 0x49f3e0;
+    GJGameLevel* getSavedDailyLevelFromLevelID(int id) = win inline, imac 0x5492b0, m1 0x49f3e0, ios 0xacfa8;
     GJMapPack* getSavedGauntlet(int id) = win inline, imac 0x55e420, m1 0x4b2664, ios 0xb9308;
     GJGameLevel* getSavedGauntletLevel(int id) = win 0x2208c0, imac 0x5490b0, m1 0x49f1b8, ios 0xacea0;
     GJGameLevel* getSavedLevel(GJGameLevel* level) = win inline, imac 0x542e90, m1 0x4997ec, ios 0xa92cc;
@@ -11380,7 +11380,7 @@ class GJGameLevel : cocos2d::CCNode {
     void copyLevelInfo(GJGameLevel* level) = win 0x267010, imac 0x588200, m1 0x4d91a8, ios 0xd15b0;
     void dataLoaded(DS_Dictionary* dict) = win 0x267a10, imac 0x588fb0, m1 0x4d9cec, ios 0xd1e54;
     // if compress is true, clamps all deaths at the same spot as "{percent}x{count}" in the order string
-    void dtAppendOrder(std::string& order, int percent, bool compress) = win 0x265680;
+    void dtAppendOrder(std::string& order, int percent, bool compress) = win 0x265680, imac 0x5863e0, m1 0x4d76b8, ios 0xd070c;
     void dtBumpBucket(std::string& buckets, int percent) = win 0x265150;
     void dtBumpRun(std::string& runs, int startPercent, int deathPercent) = win 0x2653f0, imac 0x585850, m1 0x4d6db0;
     bool dtParseGlobalBlob(std::string const& blob, std::vector<int>& outMarkers) = win 0x265950;
@@ -14346,7 +14346,7 @@ class IDNameInput : cocos2d::CCNode, TextInputDelegate, IDNameBrowserDelegate, D
 
     void collectMatches(std::string const&, std::vector<DropdownListRow>&) = win 0x3c9f00, ios 0x4e81d8;
     void commitID(int) = win 0x3c96d0, ios 0x4e7e8c;
-    bool commitTypedName() = win 0x3ca930, ios 0xdef774;
+    bool commitTypedName() = win 0x3ca930, ios 0x4e8810;
     TodoReturn dismissAutocomplete();
     TodoReturn idNameTypeForItemValueType(int);
     bool initCore(FLAlertLayer* parent, TextInputDelegate* delegate, int idType, int property, std::string const& label, cocos2d::CCPoint position, float scale, int maxDigits, int group, int page, bool horizontal) = win 0x3c7ab0, imac 0x913570, m1 0x7f8cac, ios 0x4e6d68;
