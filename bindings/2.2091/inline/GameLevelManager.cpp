@@ -204,15 +204,6 @@ void GameLevelManager::storeUserInfo(GJUserScore* score) {
 void GameLevelManager::storeUserMessage(GJUserMessage* message) {
     if (message) m_userMessages->setObject(message, message->m_messageID);
 }
-#else // imac/m1
-GJGameLevel* getLocalLevel(int uniqueID) {
-    auto localLevels = LocalLevelManager::sharedState()->m_localLevels;
-    for (int i = 0; i < localLevels->count(); ++i) {
-        auto level = static_cast<GJGameLevel*>(localLevels->objectAtIndex(i));
-        if (level->m_M_ID == uniqueID) return level;
-    }
-    return nullptr;
-}
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
