@@ -1685,14 +1685,14 @@ class CCLightFlash : cocos2d::CCNode {
 
     void cleanupFlash() = win 0x47970, imac 0x5030b0, m1 0x45ed2c;
     void fadeAndRemove() = win inline, imac 0x502ed0, m1 0x45eb68;
-    // param names from https://github.com/gd-hyperdash/Cocos2Dx/blob/master/cocos2dx/extensions/RobTop/CCLightFlash.h and confirmed to be correct
-    void playEffect(cocos2d::CCPoint pos, cocos2d::ccColor3B col, float startWidth, float startWidthVariation, float endWidth, float endWidthVariation, float endHeight, float stripDuration, float stripDurationVariance, float stripInterval, float stripStartDelay, float stripStartDelayVariation, float stripRotation, float stripRotationVariation, float stripOpacity, float stripOpacityVariation, int stripCount, bool circleRotation, bool fadeIn, float delay) = win 0x470c0, imac 0x502850, m1 0x45e610, ios 0x348b8;
+    void playEffect(cocos2d::CCPoint position, cocos2d::ccColor3B color, float startWidth, float startWidthVariation, float endWidth, float endWidthVariation, float endHeight, float stripDuration, float stripDurationVariance, float stripInterval, float stripStartDelay, float stripStartDelayVariation, float stripRotation, float stripRotationVariation, float stripOpacity, float stripOpacityVariation, int stripCount, bool circleRotation, bool showScreenFlash, float delay) = win 0x470c0, imac 0x502850, m1 0x45e610, ios 0x348b8;
     void removeLights() = win 0x47910, imac 0x503050, m1 0x45ecd0;
     void showFlash() = win 0x475e0, imac 0x502da0, m1 0x45ea54;
 
     cocos2d::CCArray* m_lightStripArray;
     cocos2d::CCLayerColor* m_layerColor;
-    bool m_dontFadeOut;
+    [[renamed_from(m_dontFadeOut)]]
+    bool m_showScreenFlash;
     cocos2d::CCNode* m_mainLayer;
     int m_layerColorZOrder;
 }
