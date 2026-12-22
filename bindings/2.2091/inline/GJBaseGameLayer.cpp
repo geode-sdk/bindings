@@ -29,6 +29,7 @@
 #include <Geode/binding/EnhancedTriggerObject.hpp>
 #include <Geode/binding/FMODAudioEngine.hpp>
 #include <Geode/binding/LevelSettingsObject.hpp>
+#include <Geode/ObjectIDs.hpp>
 
 GJBaseGameLayer* GJBaseGameLayer::get() {
     return GameManager::get()->m_gameLayer;
@@ -110,9 +111,9 @@ void GJBaseGameLayer::animateInGroundNew(bool unk1, float unk2, bool unk3) {}
 void GJBaseGameLayer::animatePortalY(float fromY, float toY, float duration, float easingRate) {
     m_gameState.m_portalY = fromY;
     if (fromY != toY) {
-        m_gameState.tweenValue(fromY, toY, 9, duration, 1, easingRate, -1, -1);
+        m_gameState.tweenValue(fromY, toY, std::to_underlying(TweenAction::PortalY), duration, 1, easingRate, -1, -1);
         if (m_gameState.m_cameraZoom != m_gameState.m_targetCameraZoom) {
-            m_gameState.m_unkBool6 = true;
+            m_gameState.m_portalYDuringZoom = true;
         }
     }
 }
@@ -135,16 +136,16 @@ int GJBaseGameLayer::buttonIDToButton(int id) {
 
 void GJBaseGameLayer::cameraMoveX(float value, float duration, float rate, bool unused) {
     float x = m_gameState.m_cameraPosition.x;
-    m_gameState.m_unkBool4 = true;
-    m_gameState.tweenValue(x, value, 1, duration, 1, rate, -1, -1);
+    m_gameState.m_cameraMoveXActive = true;
+    m_gameState.tweenValue(x, value, std::to_underlying(TweenAction::CameraPosX), duration, 1, rate, -1, -1);
 }
 
 void GJBaseGameLayer::cameraMoveY(float value, float duration, float rate, bool force) {
-    if (!m_gameState.m_unkBool5 || m_gameState.m_unkInt13 != value || force) {
+    if (!m_gameState.m_cameraMoveYActive || m_gameState.m_cameraMoveYTarget != value || force) {
         float y = m_gameState.m_cameraPosition.y;
-        m_gameState.m_unkBool5 = true;
-        m_gameState.m_unkInt13 = value;
-        m_gameState.tweenValue(y, value, 2, duration, 1, rate, -1, -1);
+        m_gameState.m_cameraMoveYActive = true;
+        m_gameState.m_cameraMoveYTarget = value;
+        m_gameState.tweenValue(y, value, std::to_underlying(TweenAction::CameraPosY), duration, 1, rate, -1, -1);
     }
 }
 
@@ -320,10 +321,10 @@ void GJBaseGameLayer::unlinkAllEvents() {
 void GJBaseGameLayer::updateInternalCamOffsetX(float offsetX, float duration, float easingRate) {
     m_gameState.m_internalCameraOffsetTarget.x = offsetX;
     if (duration > 0.f) {
-        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.x, offsetX, 18, duration, 1, easingRate, -1, -1);
+        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.x, offsetX, std::to_underlying(TweenAction::InternalCameraOffsetX), duration, 1, easingRate, -1, -1);
     }
     else {
-        m_gameState.stopTweenAction(18);
+        m_gameState.stopTweenAction(std::to_underlying(TweenAction::InternalCameraOffsetX));
         m_gameState.m_internalCameraOffset.x = m_gameState.m_internalCameraOffsetTarget.x;
     }
 }
@@ -331,10 +332,10 @@ void GJBaseGameLayer::updateInternalCamOffsetX(float offsetX, float duration, fl
 void GJBaseGameLayer::updateInternalCamOffsetY(float offsetY, float duration, float easingRate) {
     m_gameState.m_internalCameraOffsetTarget.y = offsetY;
     if (duration > 0.f) {
-        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.y, offsetY, 19, duration, 1, easingRate, -1, -1);
+        m_gameState.tweenValue(m_gameState.m_internalCameraOffset.y, offsetY, std::to_underlying(TweenAction::InternalCameraOffsetY), duration, 1, easingRate, -1, -1);
     }
     else {
-        m_gameState.stopTweenAction(19);
+        m_gameState.stopTweenAction(std::to_underlying(TweenAction::InternalCameraOffsetY));
         m_gameState.m_internalCameraOffset.y = m_gameState.m_internalCameraOffsetTarget.y;
     }
 }
@@ -362,7 +363,7 @@ void GJBaseGameLayer::activateResetTrigger(EffectGameObject* object) {
     auto group = this->getGroup(object->m_targetGroupID);
     if (group && group->count() != 0) {
         for (auto gameObject : geode::cocos::CCArrayExt<GameObject, false>(group)) {
-            if (gameObject->m_objectID == 2063) {
+            if (gameObject->m_objectID == ObjectID::PlatformerCheckpoint) {
                 m_effectManager->removeTriggeredID(gameObject->m_uniqueID, m_player1->m_uniqueID);
                 m_effectManager->removeTriggeredID(gameObject->m_uniqueID, m_player2->m_uniqueID);
                 gameObject->restoreObject();
@@ -402,16 +403,16 @@ void GJBaseGameLayer::addPickupTrigger(CountTriggerGameObject* object) {
 }
 
 void GJBaseGameLayer::addPoints(int points) {
-    m_gameState.m_unkBool32 = true;
+    m_gameState.m_hasObtainedPoints = true;
     m_gameState.m_points += points;
 }
 
 void GJBaseGameLayer::animateOutGroundNew(bool instant) {
-    m_gameState.m_unkBool7 = false;
-    if (m_gameState.m_unkBool1) {
+    m_gameState.m_flyGroundActive = false;
+    if (m_gameState.m_dualStaticCamera) {
         this->resetStaticCamera(false, true);
     }
-    m_gameState.tweenValue(m_gameState.m_dualAnimationProgress, 0.f, 25, m_gameState.m_isDualMode ? .32f : .4f, 1, 1.5f, -1, -1);
+    m_gameState.tweenValue(m_gameState.m_dualAnimationProgress, 0.f, std::to_underlying(TweenAction::DualGroundProgress), m_gameState.m_isDualMode ? .32f : .4f, 1, 1.5f, -1, -1);
 }
 
 void GJBaseGameLayer::applyLevelSettings(GameObject* object) {
@@ -421,8 +422,8 @@ void GJBaseGameLayer::applyLevelSettings(GameObject* object) {
 }
 
 void GJBaseGameLayer::applyShake(cocos2d::CCPoint& point) {
-    if (m_gameState.m_unkUint64_1 < 0.0 || m_gameState.m_unkUint16 <= 0.f && m_gameState.m_unkUint16 < m_gameState.m_totalTime - m_gameState.m_unkUint64_1) {
-        m_gameState.m_unkUint64_1 = m_gameState.m_totalTime;
+    if (m_gameState.m_lastShakeTime < 0.0 || m_gameState.m_cameraShakeInterval <= 0.f && m_gameState.m_cameraShakeInterval < m_gameState.m_totalTime - m_gameState.m_lastShakeTime) {
+        m_gameState.m_lastShakeTime = m_gameState.m_totalTime;
         auto xFactor = 0.f;
         auto yFactor = 0.f;
         if (m_staticCameraShake) {
@@ -433,8 +434,8 @@ void GJBaseGameLayer::applyShake(cocos2d::CCPoint& point) {
             xFactor = ((float)rand() / (float)RAND_MAX) * 2.f - 1.f;
             yFactor = ((float)rand() / (float)RAND_MAX) * 2.f - 1.f;
         }
-        m_gameState.m_cameraShakeOffset.x = xFactor * m_gameState.m_unkUint15;
-        m_gameState.m_cameraShakeOffset.y = yFactor * m_gameState.m_unkUint15;
+        m_gameState.m_cameraShakeOffset.x = xFactor * m_gameState.m_cameraShakeStrength;
+        m_gameState.m_cameraShakeOffset.y = yFactor * m_gameState.m_cameraShakeStrength;
     }
 
     point.x += m_gameState.m_cameraShakeOffset.x;
@@ -491,18 +492,18 @@ void GJBaseGameLayer::controlAdvancedFollowCommand(AdvancedFollowTriggerObject* 
 
 void GJBaseGameLayer::controlDynamicCommand(EffectGameObject* object, int controlID, std::vector<DynamicObjectAction>& actions, GJActionCommand command) {
     for (auto& action : actions) {
-        if ((controlID == -1 && action.m_gameObject1 == object) || action.m_controlID == controlID) {
+        if ((controlID == -1 && action.m_trigger == object) || action.m_controlID == controlID) {
             switch (command) {
                 case GJActionCommand::Stop:
-                    action.m_unkBool2 = true;
+                    action.m_stopped = true;
                     break;
                 case GJActionCommand::Pause:
-                    action.m_unkBool3 = true;
-                    action.m_unkBool4 = true;
+                    action.m_paused = true;
+                    action.m_pausePending = true;
                     break;
                 case GJActionCommand::Resume:
-                    action.m_unkBool3 = false;
-                    action.m_unkBool4 = false;
+                    action.m_paused = false;
+                    action.m_pausePending = false;
                     break;
             }
         }
@@ -600,8 +601,8 @@ void GJBaseGameLayer::enterDualMode(GameObject* object, bool unused) {
 void GJBaseGameLayer::flipFinished() {
     m_player1->levelFlipFinished();
     if (m_gameState.m_isDualMode) m_player2->levelFlipFinished();
-    m_gameState.m_unkBool11 = false;
-    m_gameState.m_unkBool12 = false;
+    m_gameState.m_inSecondHalfOfFlipAnimation = false;
+    m_gameState.m_isFlipping = false;
 }
 
 void GJBaseGameLayer::generateEnterEasingBuffers(EnterEffectObject* object) {
@@ -771,7 +772,7 @@ TeleportPortalObject* GJBaseGameLayer::getPortalTarget(TeleportPortalObject* obj
 }
 
 cocos2d::CCPoint GJBaseGameLayer::getPortalTargetPos(TeleportPortalObject* object, GameObject* target, PlayerObject* player) {
-    if (target && object->m_objectID != 747) return target->getRealPosition();
+    if (target && object->m_objectID != ObjectID::LinkedTeleportPortals) return target->getRealPosition();
     else return { player->getPosition().x, object->getRealPosition().y + object->m_teleportYOffset };
 }
 
@@ -836,7 +837,7 @@ void GJBaseGameLayer::gravBumpPlayer(PlayerObject* player, EffectGameObject* obj
         player->m_lastActivatedPortal = object;
         player->propellPlayer(.8f, object->m_hasNoEffects, 10);
         this->flipGravity(player, flip, true);
-        player->m_padRingRelated = true;
+        player->m_ringJumpedSincePress = true;
         this->gameEventTriggered(GJGameEvent::GravityPad, 0, 0);
     }
 }
@@ -857,14 +858,14 @@ void GJBaseGameLayer::lightningFlash(cocos2d::CCPoint to, cocos2d::ccColor3B col
 }
 
 void GJBaseGameLayer::modifyObjectPhysics(AdvancedFollowEditObject* object, GameObjectPhysics& physics) {
-    physics.m_unkPoint1.x = GameToolbox::fast_rand_0_1() * object->m_modXVariance + object->m_modX;
-    physics.m_unkPoint1.y = GameToolbox::fast_rand_0_1() * object->m_modYVariance + object->m_modY;
+    physics.m_velocity.x = GameToolbox::fast_rand_0_1() * object->m_modXVariance + object->m_modX;
+    physics.m_velocity.y = GameToolbox::fast_rand_0_1() * object->m_modYVariance + object->m_modY;
     auto speed = GameToolbox::fast_rand_0_1() * object->m_startSpeedVariance + object->m_startSpeed;
     if (speed != 0.f) {
         auto speedVal = this->getFollowSpeedVal(physics.m_gameObject, object->m_startSpeedReference, object->m_startDirectionReference,
             GameToolbox::fast_rand_0_1() * object->m_startDirectionVariance + object->m_startDirection, speed);
-        if (!object->m_xOnly) physics.m_unkPoint1.y += speedVal.y;
-        if (!object->m_yOnly) physics.m_unkPoint1.x += speedVal.x;
+        if (!object->m_xOnly) physics.m_velocity.y += speedVal.y;
+        if (!object->m_yOnly) physics.m_velocity.x += speedVal.x;
     }
 }
 
@@ -1039,7 +1040,7 @@ void GJBaseGameLayer::recordAction(int button, bool down, bool player2) {
         command.m_isPush = down;
         command.m_isPlayer2 = player2;
         command.m_step = 0;
-        command.m_unk00c = 0;
+        command.m_checkpointID = 0;
         m_queuedRecordedButtons.push_back(command);
     }
 }
@@ -1063,7 +1064,7 @@ void GJBaseGameLayer::regenerateEnterEasingBuffers() {
     m_enterEasingIndices.clear();
     m_enterEasingValuesIndex = 0;
     for (auto object : geode::cocos::CCArrayExt<EnterEffectObject, false>(m_objects)) {
-        if (object->m_objectID >= 3006 && object->m_objectID <= 3021 && object->m_objectID != 3016) {
+        if (ObjectID::AreaMoveTrigger <= object->m_objectID && object->m_objectID <= ObjectID::EnterTintTrigger && object->m_objectID != ObjectID::AdvancedFollowTrigger) {
             this->generateEnterEasingBuffers(object);
         }
     }
@@ -1262,12 +1263,12 @@ void GJBaseGameLayer::spawnPlayer2() {
         m_player1->getParent()->addChild(m_player2, 59);
         if (!m_isEditor) m_player2->addAllParticles();
     }
-    m_player2->spawnFromPlayer(m_player1, m_gameState.m_unkBool31);
+    m_player2->spawnFromPlayer(m_player1, m_gameState.m_unlinkDualGravity);
 }
 
 void GJBaseGameLayer::stopCameraShake() {
     m_gameState.m_cameraShakeEnabled = false;
-    m_gameState.m_cameraShakeFactor = 0.f;
+    m_gameState.m_cameraShakeDuration = 0.f;
 }
 
 void GJBaseGameLayer::stopCustomEnterEffect(EnterEffectObject* object) {
@@ -1277,7 +1278,7 @@ void GJBaseGameLayer::stopCustomEnterEffect(EnterEffectObject* object) {
 }
 
 void GJBaseGameLayer::stopSFXTrigger(SFXTriggerGameObject* object) {
-    if (object->m_objectID != 3602) return;
+    if (object->m_objectID != ObjectID::SFXTrigger) return;
     auto engine = FMODAudioEngine::sharedEngine();
     for (auto& channel : m_gameState.m_sfxTriggerChannels[object->m_uniqueID]) {
         engine->stopChannel(channel);
@@ -1409,11 +1410,11 @@ void GJBaseGameLayer::triggerAreaEffectAnimation(EnterEffectObject* object) {
             if (groupObject->m_unk390 != 45) continue;
             std::vector<EnterEffectInstance>* instances;
             switch (groupObject->m_objectID) {
-                case 3006: instances = &m_gameState.m_moveEffectInstances; break;
-                case 3007: instances = &m_gameState.m_rotateEffectInstances; break;
-                case 3008: instances = &m_gameState.m_scaleEffectInstances; break;
-                case 3009: instances = &m_gameState.m_fadeEffectInstances; break;
-                case 3010: instances = &m_gameState.m_tintEffectInstances; break;
+                case ObjectID::AreaMoveTrigger: instances = &m_gameState.m_moveEffectInstances; break;
+                case ObjectID::AreaRotateTrigger: instances = &m_gameState.m_rotateEffectInstances; break;
+                case ObjectID::AreaScaleTrigger: instances = &m_gameState.m_scaleEffectInstances; break;
+                case ObjectID::AreaFadeTrigger: instances = &m_gameState.m_fadeEffectInstances; break;
+                case ObjectID::AreaTintTrigger: instances = &m_gameState.m_tintEffectInstances; break;
                 default: continue;
             }
             for (auto& inst : *instances) {
@@ -1462,19 +1463,24 @@ void GJBaseGameLayer::tryResumeAudio() {
 void GJBaseGameLayer::updateActiveEnterEffect(EnterEffectObject* object) {
     auto id = -2;
     switch (object->m_objectID) {
-        case 23: id = -6; break;
-        case 24: id = -5; break;
-        case 25: id = -7; break;
-        case 26: id = -8; break;
-        case 27: id = -3; break;
-        case 28: id = -4; break;
-        case 55: id = -11; break;
-        case 56: id = -10; break;
-        case 57: id = -9; break;
-        case 58: id = -12; break;
-        case 59: id = -13; break;
-        case 1915: id = -14; break;
-        case 3017: case 3018: case 3019: case 3020: case 3021: id = -15; break;
+        case ObjectID::FadeBottomEnterEffect: id = -6; break;
+        case ObjectID::FadeTopEnterEffect: id = -5; break;
+        case ObjectID::FadeLeftEnterEffect: id = -7; break;
+        case ObjectID::FadeRightEnterEffect: id = -8; break;
+        case ObjectID::SmallToBigEnterEffect: id = -3; break;
+        case ObjectID::BigToSmallEnterEffect: id = -4; break;
+        case ObjectID::ChaoticEnterEffect: id = -11; break;
+        case ObjectID::HalveLeftEnterEffect: id = -10; break;
+        case ObjectID::HalveRightEnterEffect: id = -9; break;
+        case ObjectID::HalveEnterEffect: id = -12; break;
+        case ObjectID::InverseHalveEnterEffect: id = -13; break;
+        case ObjectID::NoEnterEffectTrigger: id = -14; break;
+        case ObjectID::EnterMoveTrigger:
+        case ObjectID::EnterRotateTrigger:
+        case ObjectID::EnterScaleTrigger:
+        case ObjectID::EnterFadeTrigger:
+        case ObjectID::EnterTintTrigger: id = -15; break;
+        default: break;
     }
     auto enterType = object->m_enterType;
     if (enterType == 0 || enterType == 1) {
@@ -1521,10 +1527,10 @@ void GJBaseGameLayer::updateCameraMode(EffectGameObject* obj, bool updateDual) {
     auto cameraFree = obj->m_cameraIsFreeMode;
     auto freeMode = m_gameState.m_isFreeMode;
     m_gameState.m_isFreeMode = cameraFree;
-    m_gameState.m_unkBool9 = obj->m_cameraDisableGridSnap;
+    m_gameState.m_disableCameraGridSnap = obj->m_cameraDisableGridSnap;
     if (obj->m_cameraEditCameraSettings) {
-        m_gameState.m_unkFloat3 = std::clamp(obj->m_cameraEasingValue, 1.f, 40.f);
-        m_gameState.m_unkFloat2 = std::clamp(obj->m_cameraPaddingValue, 0.f, 1.f);
+        m_gameState.m_cameraEasing = std::clamp(obj->m_cameraEasingValue, 1.f, 40.f);
+        m_gameState.m_cameraPadding = std::clamp(obj->m_cameraPaddingValue, 0.f, 1.f);
     }
     if (cameraFree != freeMode && updateDual) this->updateDualGround(m_player1, m_gameState.m_dualRelated, false, 0.f);
 }
@@ -1538,13 +1544,13 @@ void GJBaseGameLayer::updateExtendedCollision(GameObject* object, bool extendedC
 }
 
 void GJBaseGameLayer::updateGameplayOffsetX(int offsetX, bool staticOffset) {
-    m_gameState.m_unkInt1 = offsetX;
-    m_gameState.m_unkBool2 = staticOffset;
+    m_gameState.m_gameplayOffsetX = offsetX;
+    m_gameState.m_gameplayOffsetXDontZoom = staticOffset;
 }
 
 void GJBaseGameLayer::updateGameplayOffsetY(int offsetY, bool staticOffset) {
-    m_gameState.m_unkInt2 = offsetY;
-    m_gameState.m_unkBool3 = staticOffset;
+    m_gameState.m_gameplayOffsetY = offsetY;
+    m_gameState.m_gameplayOffsetYDontZoom = staticOffset;
 }
 
 void GJBaseGameLayer::updateLegacyLayerCapacity(int front, int frontBlend, int back, int backBlend) {
@@ -1589,9 +1595,9 @@ void GJBaseGameLayer::updateQueuedLabels() {
 }
 
 void GJBaseGameLayer::updateSavePositionObjects() {
-    if (m_gameState.m_unkUint4 != 0 && m_gameState.m_unkUint4 + 1000 > m_gameState.m_unkUint5) return;
-    m_gameState.m_unkUint4 = m_gameState.m_unkUint5;
-    m_gameState.m_unkUint11++;
+    if (m_gameState.m_stepCommandIndex != 0 && m_gameState.m_stepCommandIndex + 1000 > m_gameState.m_positionHistoryTime) return;
+    m_gameState.m_stepCommandIndex = m_gameState.m_positionHistoryTime;
+    m_gameState.m_positionHistoryIndex++;
     for (auto& pair : m_savePositionValues) {
         cocos2d::CCPoint position;
         auto type = pair.first;
@@ -1608,7 +1614,7 @@ void GJBaseGameLayer::updateSavePositionObjects() {
                     position = m_player2->m_lastPosition;
                     break;
                 case -3:
-                    offset = m_gameState.m_unkUint12;
+                    offset = m_gameState.m_cameraHistorySlot;
                     position = m_gameState.m_cameraLastPosition;
                     break;
             }
@@ -1618,7 +1624,7 @@ void GJBaseGameLayer::updateSavePositionObjects() {
             offset = object->m_unk52C;
             position = object->m_lastPosition;
         }
-        auto index = (m_gameState.m_unkUint11 % value + offset) * 2;
+        auto index = (m_gameState.m_positionHistoryIndex % value + offset) * 2;
         m_gameState.m_positionHistory[index] = position.x;
         m_gameState.m_positionHistory[index + 1] = position.y;
     }
@@ -1688,7 +1694,7 @@ void GJBaseGameLayer::remapGroupParent(GameObject* object, int oldGroupID, int n
 }
 #endif
 
-#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_INTEL_MAC)
+#if defined(GEODE_IS_WINDOWS)
 void GJBaseGameLayer::switchToRobotMode(PlayerObject* player, GameObject* portal, bool noPortal) {
     player->switchedToMode(GameObjectType::RobotPortal);
     auto lastPortal = this->processCameraObject(portal, player);

@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import docking.DockingWindowManager;
@@ -23,6 +24,7 @@ import ghidra.program.model.data.AbstractFloatDataType;
 import ghidra.program.model.data.Category;
 import ghidra.program.model.data.CategoryPath;
 import ghidra.program.model.data.Composite;
+import ghidra.program.model.data.DataType;
 import ghidra.program.model.data.DataTypeConflictHandler;
 import ghidra.program.model.data.DataTypePath;
 import ghidra.program.model.data.DefaultDataType;
@@ -40,6 +42,7 @@ import ghidra.program.model.data.StructureDataType;
 import ghidra.program.model.data.TypeDef;
 import ghidra.program.model.data.Undefined;
 import ghidra.program.model.data.VoidDataType;
+import ghidra.program.model.listing.Function;
 import ghidra.program.model.listing.Function.FunctionUpdateType;
 import ghidra.program.model.listing.Parameter;
 import ghidra.program.model.listing.ParameterImpl;
@@ -62,6 +65,7 @@ public class SyncBromaScript extends GhidraScript {
         boolean syncVirtuals;
         boolean syncEnums;
         boolean fillStandardTypes;
+        boolean skipManualOverloads;
 
         public Args(ScriptWrapper wrapper, Path bindingsDir) throws Exception {
             this.run(wrapper, bindingsDir);
@@ -117,6 +121,7 @@ public class SyncBromaScript extends GhidraScript {
             this.bool("Sync virtuals", b -> this.syncVirtuals = b);
             this.bool("Sync enums", b -> this.syncEnums = b);
             this.bool("Fill standard types", b -> this.fillStandardTypes = b);
+            this.bool("Skip manual overloads", b-> this.skipManualOverloads = b);
 
             this.waitForAnswers();
 
@@ -157,6 +162,7 @@ public class SyncBromaScript extends GhidraScript {
         }
 
         wrapper.fillStandardTypes = this.args.fillStandardTypes;
+        wrapper.gameVersion = Double.parseDouble(this.args.gameVersion);
 
         // Read classes
         wrapper.classes.addAll(this.bromas.stream()
@@ -196,6 +202,7 @@ public class SyncBromaScript extends GhidraScript {
         }
         if (this.args.syncMembers) {
             this.handleImportMembers();
+            this.replaceDemanglerTypesWithClassDataTypes();
         }
         if (this.args.syncVirtuals) {
             this.handleImportVirtuals();
@@ -489,26 +496,28 @@ public class SyncBromaScript extends GhidraScript {
         // Fix the this parameter for member functions
         if (bromaSig.memberFunction && wrapper.offsets.get(addr.getOffset()) == null) {
             var firstParam = data.getParameter(0);
-            var firstType = firstParam.getDataType();
-            if (firstParam.getName().equals("this") && firstType instanceof Pointer && ((Pointer)firstType).getDataType() instanceof VoidDataType) {
-                var newConvention = "__cdecl";
-                if (args.platform == Platform.WINDOWS32 || args.platform == Platform.WINDOWS64) {
-                    newConvention = "__fastcall";
-                }
-                else if (args.platform == Platform.MAC_INTEL) {
-                    newConvention = "__stdcall";
-                }
-                try {
-                    data.updateFunction(
-                        newConvention,
-                        returnType,
-                        updateType,
-                        true,
-                        SourceType.USER_DEFINED,
-                        bromaSig.parameters.toArray(Variable[]::new)
-                    );
-                } catch (Exception e) {
-                    throw new Error("Died on: " + fullName + " with " + e.getMessage());
+            if (firstParam != null) {
+                var firstType = firstParam.getDataType();
+                if (firstParam.getName().equals("this") && firstType instanceof Pointer && ((Pointer)firstType).getDataType() instanceof VoidDataType) {
+                    var newConvention = "__cdecl";
+                    if (args.platform == Platform.WINDOWS32 || args.platform == Platform.WINDOWS64) {
+                        newConvention = "__fastcall";
+                    }
+                    else if (args.platform == Platform.MAC_INTEL) {
+                        newConvention = "__stdcall";
+                    }
+                    try {
+                        data.updateFunction(
+                            newConvention,
+                            returnType,
+                            updateType,
+                            true,
+                            SourceType.USER_DEFINED,
+                            bromaSig.parameters.toArray(Variable[]::new)
+                        );
+                    } catch (Exception e) {
+                        throw new Error("Died on: " + fullName + " with " + e.getMessage());
+                    }
                 }
             }
         }
@@ -576,6 +585,58 @@ public class SyncBromaScript extends GhidraScript {
         }
 
         return status;
+    }
+
+    // i am not ashamed of this its 1 am and i completely vibed this
+    private void replaceDemanglerTypesWithClassDataTypes() {
+        var dtm = currentProgram.getDataTypeManager();
+        var classCat = dtm.getCategory(new CategoryPath("/ClassDataTypes"));
+        var demanglerCat = dtm.getCategory(new CategoryPath("/Demangler"));
+        if (classCat == null || demanglerCat == null) return;
+
+        wrapper.printfmt("Updating /Demangler types from /ClassDataTypes...");
+
+        var classTypeMap = new HashMap<String, DataType>();
+        collectNamedTypes(classCat, classTypeMap);
+
+        var pairs = new ArrayList<DataType[]>();
+        collectDemanglerPairs(demanglerCat, classTypeMap, pairs);
+
+        int updated = 0;
+        for (var pair : pairs) {
+            var demanglerType = pair[0];
+            var classType = pair[1];
+            if (demanglerType instanceof Structure destStruct && classType instanceof Structure srcStruct) {
+                try {
+                    destStruct.replaceWith(srcStruct);
+                    updated++;
+                } catch (Exception e) {
+                    wrapper.printfmt("  Failed to update {0}: {1}", demanglerType.getName(), e.getMessage());
+                }
+            }
+        }
+        wrapper.printfmt("Updated {0}/{1} /Demangler types from /ClassDataTypes", updated, pairs.size());
+    }
+
+    private void collectNamedTypes(Category category, Map<String, DataType> map) {
+        for (var type : category.getDataTypes()) {
+            map.putIfAbsent(type.getName(), type);
+        }
+        for (var sub : category.getCategories()) {
+            collectNamedTypes(sub, map);
+        }
+    }
+
+    private void collectDemanglerPairs(Category category, Map<String, DataType> classTypeMap, ArrayList<DataType[]> pairs) {
+        for (var type : category.getDataTypes()) {
+            var match = classTypeMap.get(type.getName());
+            if (match != null) {
+                pairs.add(new DataType[]{type, match});
+            }
+        }
+        for (var sub : category.getCategories()) {
+            collectDemanglerPairs(sub, classTypeMap, pairs);
+        }
     }
 
     private void handleImport() throws Exception {
@@ -777,6 +838,10 @@ public class SyncBromaScript extends GhidraScript {
                     }
                     // If no match found, ask for manual resolution
                     if (bromaFun == null) {
+                        if (args.skipManualOverloads) {
+                            wrapper.printfmt("Warning: function {0} overload not detected, skipping", fullName);
+                            continue;
+                        }
                         goTo(fun.getEntryPoint());
                         bromaFun = bromaFuns.get(askChoiceBetter(
                             "Select overload",
@@ -1062,14 +1127,21 @@ public class SyncBromaScript extends GhidraScript {
                         }
                     }
                     for (int i = length; i > 0; i -= 1) {
-                        classDataMembers.clearAtOffset(offset + i - 1);
+                        int target = offset + i - 1;
+                        if (target >= 0) {
+                            classDataMembers.clearAtOffset(offset + i - 1);
+                        }
                     }
-                    classDataMembers.replaceAtOffset(
-                        offset,
-                        memType instanceof FunctionDefinition ? new PointerDataType(memType) : memType, length,
-                        memName,
-                        mem.getComment().orElse(null)
-                    );
+                    if (offset >= 0) {
+                        classDataMembers.replaceAtOffset(
+                            offset,
+                            memType instanceof FunctionDefinition ? new PointerDataType(memType) : memType, length,
+                            memName,
+                            mem.getComment().orElse(null)
+                        );
+                    } else {
+                        wrapper.printfmt("skipped member {0} due to negative offset {1}", memName, offset);
+                    }
                     offset += length;
                 }
                 else {
@@ -1125,9 +1197,7 @@ public class SyncBromaScript extends GhidraScript {
         var currentList = basesMap.get(currentClass);
         baseList.add(currentList);
         while (
-            currentList != null && !currentList.isEmpty() &&
-            !currentList.get(0).equals("cocos2d::CCCopying") &&
-            !currentList.get(0).equals("cocos2d::CCApplicationProtocol")
+            currentList != null && !currentList.isEmpty()
         ) {
             currentClass = currentList.get(0);
             currentList = basesMap.get(currentClass);
@@ -1168,7 +1238,8 @@ public class SyncBromaScript extends GhidraScript {
             var bases = baseList.get(i);
             if (bases != null && !bases.isEmpty()) {
                 var baseName = bases.get(0);
-                var j = baseName.equals("cocos2d::CCCopying") || baseName.equals("cocos2d::CCApplicationProtocol") ? 0 : 1;
+
+                var j = 1;
                 if (j == 1) {
                     var subcategory = new CategoryPath("/ClassDataTypes");
                     String subname = null;

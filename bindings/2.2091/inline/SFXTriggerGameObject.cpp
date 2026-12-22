@@ -73,4 +73,3 @@ SFXTriggerGameObject::SFXTriggerGameObject() {
     m_volumeFar = 0.f;
 }
 #endif
-

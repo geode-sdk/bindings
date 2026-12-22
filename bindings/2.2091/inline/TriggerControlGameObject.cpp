@@ -5,9 +5,6 @@ TriggerControlGameObject::TriggerControlGameObject() {
 }
 
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)
-#endif
-
-#if defined(GEODE_IS_WINDOWS)
 TriggerControlGameObject* TriggerControlGameObject::create(char const* frame) {
     auto ret = new TriggerControlGameObject();
     if (ret->init(frame)) {
@@ -17,7 +14,9 @@ TriggerControlGameObject* TriggerControlGameObject::create(char const* frame) {
     delete ret;
     return nullptr;
 }
+#endif
 
+#if defined(GEODE_IS_WINDOWS)
 bool TriggerControlGameObject::init(char const* frame) {
     m_triggerControlFrame = frame;
     return EffectGameObject::init(frame);

@@ -89,4 +89,3 @@ void UndoObject::setObjects(cocos2d::CCArray* objects) {
 
 #if defined(GEODE_IS_IOS)
 #endif
-

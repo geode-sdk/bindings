@@ -24,8 +24,8 @@ bool EditButtonBar::init(cocos2d::CCArray* objects, cocos2d::CCPoint position, i
     return true;
 }
 
-void EditButtonBar::reloadItems(int rowCount, int columnCount) {
-    if (m_buttonArray) this->loadFromItems(m_buttonArray, rowCount, columnCount, false);
+void EditButtonBar::reloadItems(int columnCount, int rowCount) {
+    if (m_buttonArray) this->loadFromItems(m_buttonArray, columnCount, rowCount, false);
 }
 #endif
 

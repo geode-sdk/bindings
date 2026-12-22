@@ -207,6 +207,7 @@ enum class TableViewCellEditingStyle {
 enum class UserListType {
     Friends = 0,
     Blocked = 1,
+    Search = 2,
 };
 enum class GJErrorCode {
     NotFound = -2,
@@ -264,7 +265,9 @@ enum class CellAction {
     Up = 3,
     Down = 4,
     Swap = 5,
-    Edit = 6
+    Edit = 6,
+    UnlockRecall = 9,
+    ClaimRecall = 10,
 };
 enum class GJActionCommand {
     Stop = 0,
@@ -336,7 +339,9 @@ enum class GauntletType {
     Future = 0x39,
     Utopia = 0x3A,
     Cinema = 0x3B,
-    Love = 0x3C
+    Love = 0x3C,
+    Duality = 0x3D,
+    Paradox = 0x3E
 };
 enum class GJMPErrorCode {
     Failed = 0
@@ -1165,6 +1170,18 @@ enum class LeaderboardStat {
     UserCoins = 3
 };
 
+// Geode addition
+enum class GJGamemode {
+    Cube = 0,
+    Ship = 1,
+    Ball = 2,
+    UFO = 3,
+    Wave = 4,
+    Robot = 5,
+    Spider = 6,
+    Swing = 7,
+};
+
 // Wylie Addition (https://github.com/Wyliemaster/GD-Decompiled/blob/main/GD/code/headers/Layers/LevelSettingsLayer.h)
 enum class Speed {
     Normal = 0,
@@ -1210,9 +1227,51 @@ enum class GameObjectClassType {
     Smart = 5,
 };
 
+// Geode addition
+enum class TweenAction {
+    CameraPosX = 1,
+    CameraPosY = 2,
+    LevelFlipProgress = 7,
+    PortalY = 9,
+    StaticCameraPosX = 10,
+    StaticCameraPosY = 11,
+    StaticExitOffsetX = 12,
+    StaticExitOffsetY = 13,
+    CameraZoom = 14,
+    CameraOffsetX = 15,
+    CameraOffsetY = 16,
+    CameraAngle = 17,
+    InternalCameraOffsetX = 18,
+    InternalCameraOffsetY = 19,
+    MiddleGroundOffsetY = 20,
+    StaticTransitionProgressX = 21,
+    StaticTransitionProgressY = 22,
+    DualGroundProgress = 25,
+};
+
 // 2.209 Additions
 
-enum class EditorCommand {};
+enum class EditorCommand {
+    Regroup = 1,
+    BuildHelper = 2,
+    CreateLoop = 3,
+    AlignX = 4,
+    AlignY = 5,
+    DistributeX = 6,
+    DistributeY = 7,
+    SelectAll = 8,
+    SelectAllLeft = 9,
+    SelectAllRight = 10,
+    NewGroupX = 11,
+    NewGroupY = 12,
+    CopyWithColor = 13,
+    PasteWithColor = 14,
+    CreateExtras = 15,
+    UnlockLayers = 16,
+    ResetUnused = 17,
+    UncheckPortals = 18,
+    CreateGradient = 19,
+};
 enum class EditorSoundBrowseMode {};
 enum class EditorSoundInfoKind {};
 enum class AdminDeleteScope {};
@@ -1627,7 +1686,9 @@ namespace GameVar {
     constexpr auto LinkControlsQuickToggle = "0180";
     constexpr auto StaticTraceArrows = "0181";
     constexpr auto KeyframeLines = "0182";
+    [[deprecated("Use DisableSpeedhackAudio instead")]]
     constexpr auto SpeedhackAudio = "0183";
+    constexpr auto DisableSpeedhackAudio = "0183";
     constexpr auto AutoSaveUnk0 = "0185";
     constexpr auto AutoSaveUnk1 = "0186";
     constexpr auto AutoSaveUnk2 = "0187";

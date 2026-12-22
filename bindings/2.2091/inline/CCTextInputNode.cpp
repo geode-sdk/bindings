@@ -76,10 +76,6 @@ void CCTextInputNode::setLabelNormalColor(cocos2d::ccColor3B color) {
     m_textColor = color;
     this->refreshLabel();
 }
-
-void CCTextInputNode::updateBlinkLabel() {
-    this->updateBlinkLabelToChar(this->m_textField->m_uCursorPos);
-}
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
@@ -104,6 +100,10 @@ void CCTextInputNode::copyText() {
         std::string str = this->getString();
         geode::utils::clipboard::write(str);
     }
+}
+
+void CCTextInputNode::updateBlinkLabel() {
+    this->updateBlinkLabelToChar(this->m_textField->m_uCursorPos);
 }
 #endif
 
@@ -155,4 +155,3 @@ void CCTextInputNode::setMaxLabelWidth(float v) {
 
 #if defined(GEODE_IS_IOS)
 #endif
-

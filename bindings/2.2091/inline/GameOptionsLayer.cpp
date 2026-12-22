@@ -1,8 +1,9 @@
-#ifndef GEODE_IS_WINDOWS // not used in 2.209
+#if !defined(GEODE_IS_WINDOWS) && !defined(GEODE_IS_IOS) // no longer used in 2.209
 
 #include <Geode/binding/GameOptionsLayer.hpp>
 
 GameOptionsLayer::GameOptionsLayer() {
+    m_baseGameLayer = nullptr;
     m_practiceDialogIndex = 0;
 }
 
@@ -10,7 +11,7 @@ GameOptionsLayer::GameOptionsLayer() {
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
-GameOptionsLayer* GameOptionsLayer::create(GJBaseGameLayer* baseGameLayer) {
+/*GameOptionsLayer* GameOptionsLayer::create(GJBaseGameLayer* baseGameLayer) {
     auto ret = new GameOptionsLayer();
     if (ret->init(baseGameLayer)) {
         ret->autorelease();
@@ -28,7 +29,7 @@ bool GameOptionsLayer::init(GJBaseGameLayer* baseGameLayer) {
     this->preSetup();
     this->postSetup();
     return true;
-}
+}*/
 #endif
 
 #if defined(GEODE_IS_IOS)

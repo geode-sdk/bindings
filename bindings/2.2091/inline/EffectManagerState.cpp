@@ -8,5 +8,7 @@
 #endif
 
 #if defined(GEODE_IS_IOS)
+EffectManagerState::EffectManagerState() {
+    m_platformerProgress = 0;
+}
 #endif
-

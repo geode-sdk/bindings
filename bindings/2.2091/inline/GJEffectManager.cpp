@@ -13,7 +13,7 @@
 void GJEffectManager::addAllInheritedColorActions(cocos2d::CCArray* actions) {
     cocos2d::CCDictElement* element;
     cocos2d::CCDictElement* temp;
-    HASH_ITER(hh, m_unkObject148->m_pElements, element, temp) {
+    HASH_ITER(hh, m_allColorActionDict->m_pElements, element, temp) {
         auto action = static_cast<ColorAction*>(element->getObject());
         if (action->m_copyID > 0) {
             if (!actions) actions = cocos2d::CCArray::create();
@@ -31,7 +31,7 @@ cocos2d::CCArray* GJEffectManager::getAllColorSprites() {
     auto arr = cocos2d::CCArray::create();
     cocos2d::CCDictElement* element;
     cocos2d::CCDictElement* temp;
-    HASH_ITER(hh, m_unkDict150->m_pElements, element, temp) {
+    HASH_ITER(hh, m_colorSpriteDict->m_pElements, element, temp) {
         arr->addObject(element->getObject());
     }
     return arr;
@@ -91,8 +91,8 @@ cocos2d::ccColor3B GJEffectManager::activeColorForIndex(int index) {
 }
 
 float GJEffectManager::activeOpacityForIndex(int index) {
-    if (auto sprite = this->getColorSprite(index)) return sprite->m_opacity;
-    else return 1.f;
+    ColorActionSprite* sprite = getColorSprite(index);
+    return sprite ? sprite->m_opacity / 255.f : 1.f;
 }
 
 void GJEffectManager::addCountToItem(int itemId, int value) {
@@ -102,7 +102,7 @@ void GJEffectManager::addCountToItem(int itemId, int value) {
 
 void GJEffectManager::addMoveCalculation(CCMoveCNode* node, cocos2d::CCPoint offset, GameObject* object) {
     node->m_unk0d1 = true;
-    m_unkVector708.push_back({
+    m_dynamicMoveCalculations.push_back({
         .m_moveNode = node,
         .m_offset = offset,
         .m_gameObject = object
@@ -116,8 +116,8 @@ bool GJEffectManager::checkCollision(int const& blockAID, int const& blockBID) {
 }
 
 void GJEffectManager::colorActionChanged(ColorAction* action) {
-    if (action->m_copyID > 0) m_colorActionDict->setObject(action, action->m_colorID);
-    else m_colorActionDict->removeObjectForKey(action->m_colorID);
+    if (action->m_copyID > 0) m_inheritedColorActionDict->setObject(action, action->m_colorID);
+    else m_inheritedColorActionDict->removeObjectForKey(action->m_colorID);
 }
 
 bool GJEffectManager::colorExists(int col) {
@@ -129,7 +129,7 @@ cocos2d::ccColor3B GJEffectManager::colorForEffect(cocos2d::ccColor3B color, coc
 }
 
 void GJEffectManager::createTransformCommand(double scaleX, double scaleY, double property450, double property451, bool onlyMove, float duration, int targetID, int centerID, int easingType, float easingRate, bool p10, bool relativeRotation, int uniqueID, int controlID) {
-    auto& command = m_unkVector560.emplace_back();
+    auto& command = m_groupCommandVector.emplace_back();
     command.m_targetScaleX = scaleX;
     command.m_targetScaleY = scaleY;
     command.m_transformTriggerProperty450 = property450;
@@ -155,7 +155,7 @@ std::string GJEffectManager::getSaveString() {
     cocos2d::CCDictElement* element;
     cocos2d::CCDictElement* temp;
     fmt::memory_buffer out;
-    HASH_ITER(hh, m_unkDict150->m_pElements, element, temp) {
+    HASH_ITER(hh, m_colorSpriteDict->m_pElements, element, temp) {
         auto action = static_cast<ColorAction*>(element->getObject());
         if (
             action->m_colorID < 1000 && action->m_fromColor.r == 255 && action->m_fromColor.g == 255 && action->m_fromColor.b == 255 &&
@@ -203,7 +203,7 @@ std::string GJEffectManager::getSaveString() {
 }
 
 bool GJEffectManager::hasActiveDualTouch() {
-    for (auto& action : m_unkVector1e0) {
+    for (auto& action : m_touchTriggerActions) {
         if (action.m_dualMode && !action.m_disabled) return true;
     }
     return false;
@@ -219,7 +219,7 @@ void GJEffectManager::storeTriggeredID(int objectUniqueID, int playerUniqueID) {
 }
 
 bool GJEffectManager::isGroupEnabled(int id) {
-    return m_unkVector438[std::clamp(id, 0, 9999)];
+    return m_toggledGroupsVector[std::clamp(id, 0, 9999)];
 }
 
 void GJEffectManager::objectsCollided(int blockAID, int blockBID) {
@@ -241,8 +241,8 @@ void GJEffectManager::pauseTimer(int id) {
 
 void GJEffectManager::playerDied() {
     if (m_triggerEffectDelegate) {
-        for (int i = 0; i < m_unkVector248.size(); i++) {
-            auto& action = m_unkVector248[i];
+        for (int i = 0; i < m_deathTriggerActions.size(); i++) {
+            auto& action = m_deathTriggerActions[i];
             if (action.m_disabled) continue;
             m_triggerEffectDelegate->toggleGroupTriggered(action.m_targetGroupID, action.m_activateGroup, action.m_remapKeys, action.m_triggerUniqueID, action.m_controlID);
         }
@@ -256,19 +256,19 @@ void GJEffectManager::preCollisionCheck() {
 }
 
 void GJEffectManager::processMoveCalculations() {
-    for (auto& calc : m_unkVector708) {
+    for (auto& calc : m_dynamicMoveCalculations) {
         auto angle = -calc.m_gameObject->m_rotationXOffset * M_PI / 180.f;
         cocos2d::CCPoint position;
         position.x = calc.m_offset.x * cosf(angle) - calc.m_offset.y * sinf(angle);
         position.y = calc.m_offset.x * sinf(angle) + calc.m_offset.y * cosf(angle);
         auto diff = position - calc.m_offset;
-        calc.m_moveNode->m_unk038 += diff.x;
-        calc.m_moveNode->m_unk040 += diff.y;
-        calc.m_moveNode->m_unk090 += diff.x;
-        calc.m_moveNode->m_unk098 += diff.y;
+        calc.m_moveNode->m_moveX += diff.x;
+        calc.m_moveNode->m_moveY += diff.y;
+        calc.m_moveNode->m_optimizedMoveX += diff.x;
+        calc.m_moveNode->m_optimizedMoveY += diff.y;
         calc.m_moveNode->m_unk0d1 = false;
     }
-    m_unkVector708.clear();
+    m_dynamicMoveCalculations.clear();
 }
 
 void GJEffectManager::processPulseActions() {
@@ -289,9 +289,9 @@ void GJEffectManager::removeAllPulseActions() {
 
 void GJEffectManager::removeColorAction(int id) {
     id = std::clamp(id, 0, 1101);
-    m_unkObject148->removeObjectForKey(id);
+    m_allColorActionDict->removeObjectForKey(id);
     m_colorActionVector[id] = nullptr;
-    m_colorActionDict->removeObjectForKey(id);
+    m_inheritedColorActionDict->removeObjectForKey(id);
 }
 
 void GJEffectManager::removePersistentFromAllItems() {
@@ -303,15 +303,15 @@ void GJEffectManager::removePersistentFromAllTimers() {
 }
 
 void GJEffectManager::resetMoveActions() {
-    m_unkVector560.clear();
+    m_groupCommandVector.clear();
     m_unkMap578.clear();
-    m_unkMap618.clear();
-    m_unkVector6c0.clear();
+    m_moveActionMap.clear();
+    m_moveActionVector.clear();
 }
 
 void GJEffectManager::resetToggledGroups() {
-    m_unkVector438.assign(m_unkVector438.size(), true);
-    m_unkMap460.clear();
+    m_toggledGroupsVector.assign(m_toggledGroupsVector.size(), true);
+    m_toggledGroupsMap.clear();
 }
 
 void GJEffectManager::resetUsedItemState() {
@@ -328,7 +328,7 @@ void GJEffectManager::runCountTrigger(int id, int targetCount, bool multiActivat
 }
 
 void GJEffectManager::runDeathTrigger(int targetID, bool activateGroup, std::vector<int> const& remapKeys, int uniqueID, int controlID) {
-    m_unkVector248.emplace_back(targetID, activateGroup, remapKeys, uniqueID, controlID);
+    m_deathTriggerActions.emplace_back(targetID, activateGroup, remapKeys, uniqueID, controlID);
 }
 
 void GJEffectManager::runTimerTrigger(int id, double targetTime, bool multiActivate, int targetID, std::vector<int> const& remapKeys, int uniqueID, int controlID) {
@@ -336,7 +336,7 @@ void GJEffectManager::runTimerTrigger(int id, double targetTime, bool multiActiv
 }
 
 void GJEffectManager::runTouchTriggerCommand(int targetID, bool holdMode, TouchTriggerType touchType, TouchTriggerControl touchControl, bool dualMode, std::vector<int> const& remapKeys, int uniqueID, int controlID) {
-    m_unkVector1e0.emplace_back(targetID, holdMode, touchType, touchControl, dualMode, remapKeys, uniqueID, controlID);
+    m_touchTriggerActions.emplace_back(targetID, holdMode, touchType, touchControl, dualMode, remapKeys, uniqueID, controlID);
 }
 
 void GJEffectManager::saveCompletedMove(int groupId, double dx, double dy) {
@@ -363,12 +363,12 @@ void GJEffectManager::spawnObject(GameObject* object, float delay, std::vector<i
 void GJEffectManager::toggleGroup(int id, bool activate) {
     id = std::clamp(id, 0, 9999);
     if (activate) {
-        m_unkVector438[id] = true;
-        m_unkMap460.erase(id);
+        m_toggledGroupsVector[id] = true;
+        m_toggledGroupsMap.erase(id);
     }
     else {
-        m_unkVector438[id] = false;
-        m_unkMap460.insert(id);
+        m_toggledGroupsVector[id] = false;
+        m_toggledGroupsMap.insert(id);
     }
 }
 
@@ -394,8 +394,8 @@ void GJEffectManager::traverseInheritanceChain(InheritanceNode* node) {
 }
 
 CCMoveCNode* GJEffectManager::tryGetMoveCommandNode(int id) {
-    auto it = m_unkMap618.find(id);
-    return it != m_unkMap618.end() ? it->second : nullptr;
+    auto it = m_moveActionMap.find(id);
+    return it != m_moveActionMap.end() ? it->second : nullptr;
 }
 
 void GJEffectManager::updateColorAction(ColorAction* action) {
@@ -408,7 +408,7 @@ void GJEffectManager::updateColorAction(ColorAction* action) {
 void GJEffectManager::updateColorEffects(float dt) {
     cocos2d::CCDictElement* element;
     cocos2d::CCDictElement* temp;
-    HASH_ITER(hh, m_unkObject148->m_pElements, element, temp) {
+    HASH_ITER(hh, m_allColorActionDict->m_pElements, element, temp) {
         auto action = static_cast<ColorAction*>(element->getObject());
         action->step(dt);
         if (action->m_copyID == 0) {
@@ -421,7 +421,7 @@ void GJEffectManager::updateColorEffects(float dt) {
 void GJEffectManager::updateColors(cocos2d::ccColor3B color1, cocos2d::ccColor3B color2) {
     cocos2d::CCDictElement* element;
     cocos2d::CCDictElement* temp;
-    HASH_ITER(hh, m_unkObject148->m_pElements, element, temp) {
+    HASH_ITER(hh, m_allColorActionDict->m_pElements, element, temp) {
         auto action = static_cast<ColorAction*>(element->getObject());
         if (action->m_playerColor == 1) action->m_fromColor = color1;
         else if (action->m_playerColor == 2) action->m_fromColor = color2;

@@ -19,6 +19,7 @@
 #include <Geode/binding/StartPosObject.hpp>
 #include <Geode/binding/UILayer.hpp>
 #include <Geode/binding/UndoObject.hpp>
+#include <Geode/ObjectIDs.hpp>
 
 LevelEditorLayer* LevelEditorLayer::get() {
     return GameManager::sharedState()->m_levelEditorLayer;
@@ -191,8 +192,8 @@ cocos2d::CCScene* LevelEditorLayer::scene(GJGameLevel* level, bool noUI) {
 GameObject* LevelEditorLayer::addObjectFromVector(std::vector<std::string>& values, std::vector<void*>& exists) {
     auto object = GameObject::objectFromVector(values, exists, this, false);
     if (!object) return nullptr;
-    if (object->m_objectID == 1329 && m_coinCount.value() > 2) return nullptr;
-    if (object->m_objectID == 142) return nullptr;
+    if (object->m_objectID == ObjectID::UserCoin && m_coinCount.value() > 2) return nullptr;
+    if (object->m_objectID == ObjectID::GoldCoin) return nullptr;
     object->setVisible(false);
     this->addToSection(object);
     this->addSpecial(object);
@@ -259,7 +260,7 @@ StartPosObject* LevelEditorLayer::findStartPosObject() {
     auto xPos = 0.0f;
     auto order = -1;
     for (auto object : geode::cocos::CCArrayExt<StartPosObject, false>(m_objects)) {
-        if (object->m_objectID == 31 && !object->m_startSettings->m_disableStartPos) {
+        if (object->m_objectID == ObjectID::StartPos && !object->m_startSettings->m_disableStartPos) {
             auto currentXPos = object->getPosition().x;
             auto currentOrder = object->m_startSettings->m_targetOrder;
             auto reverseGameplay = object->m_startSettings->m_reverseGameplay;
@@ -295,6 +296,29 @@ void LevelEditorLayer::forceShowSelectedObjects(bool show) {
         else {
             object->m_isGroupDisabled = object->m_isGroupDisabledTemp;
         }
+    }
+}
+
+void LevelEditorLayer::updateToggledGroups() {
+    for (int i = 0; i < 10000; i++) {
+        if (m_toggledGroupStates[i] == 0) continue;
+
+        cocos2d::CCArray* group = m_groups[i];
+        if (group && m_toggledGroups[i] == m_effectManager->isGroupEnabled(i)) {
+
+            bool wasToggled = m_toggledGroups[i];
+            m_toggledGroups[i] = !wasToggled;
+
+            for (auto* obj : geode::cocos::CCArrayExt<GameObject, false>(group)) {
+                if (!obj->m_isSpawnOrderTrigger) {
+                    if (wasToggled)
+                        obj->groupWasEnabled();
+                    else
+                        obj->groupWasDisabled();
+                }
+            }
+        }
+        m_toggledGroupStates[i]--;
     }
 }
 
@@ -349,19 +373,19 @@ int LevelEditorLayer::getSectionCount() {
 
 int LevelEditorLayer::getSelectedEditorOrder() {
     if (!m_playbackObject) return 0;
-    if (m_playbackObject->m_objectID != 31) return m_playbackObject->m_ordValue;
+    if (m_playbackObject->m_objectID != ObjectID::StartPos) return m_playbackObject->m_ordValue;
     return static_cast<StartPosObject*>(m_playbackObject)->m_startSettings->m_targetOrder;
 }
 
 cocos2d::CCPoint LevelEditorLayer::getSelectedEffectPos() {
     if (!m_playbackObject) return cocos2d::CCPoint { 0.f, 0.f };
-    if (m_playbackObject->m_objectID != 31) return m_playbackObject->m_speedStart;
+    if (m_playbackObject->m_objectID != ObjectID::StartPos) return m_playbackObject->m_speedStart;
     return m_playbackObject->getRealPosition();
 }
 
 int LevelEditorLayer::getSelectedOrderChannel() {
     if (!m_playbackObject) return 0;
-    if (m_playbackObject->m_objectID != 31) return m_playbackObject->m_channelValue;
+    if (m_playbackObject->m_objectID != ObjectID::StartPos) return m_playbackObject->m_channelValue;
     return static_cast<StartPosObject*>(m_playbackObject)->m_startSettings->m_targetChannel;
 }
 
@@ -552,17 +576,15 @@ void LevelEditorLayer::updateGridLayer() {
         m_drawGridLayer->release();
     }
 }
-
 #endif
 
 #if defined(GEODE_IS_IOS)
-void LevelEditorLayer::addDelayedSpawn(EffectGameObject* object, float delay) {
+/*void LevelEditorLayer::addDelayedSpawn(EffectGameObject* object, float delay) {
     if (!m_hasHighDetail || !object->m_isHighDetail) {
         auto node = this->getDelayedSpawnNode();
         node->m_gameObject = object;
         node->m_spawnDelay = delay;
         if (m_delayedSpawnNodes.size() > 1) m_sortSpawnNodes = true;
     }
-}
+}*/
 #endif
-

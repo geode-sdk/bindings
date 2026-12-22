@@ -44,6 +44,8 @@ bool GraphicsReloadLayer::init(cocos2d::TextureQuality quality, cocos2d::CCSize 
 #endif
 
 #if defined(GEODE_IS_IOS)
+GraphicsReloadLayer::~GraphicsReloadLayer() {}
+
 void GraphicsReloadLayer::performReload() {
     auto director = cocos2d::CCDirector::sharedDirector();
     director->replaceScene(cocos2d::CCScene::create());
@@ -68,4 +70,3 @@ void GraphicsReloadLayer::performReload() {
     if (gameManager->getGameVariable(GameVar::ShowFPS)) director->toggleShowFPS(1, "chatFont.fnt", { 0.f, 0.f });
 }
 #endif
-

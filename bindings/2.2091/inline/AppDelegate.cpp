@@ -7,10 +7,12 @@
 #if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_IOS)
 void AppDelegate::setIdleTimerDisabled(bool disabled) {}
 
+void AppDelegate::resumeSound() {
+    FMODAudioEngine::sharedEngine()->resumeSuspendedAudio();
+}
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
-
 AppDelegate* AppDelegate::get() {
     return static_cast<AppDelegate*>(cocos2d::CCApplication::sharedApplication());
 }

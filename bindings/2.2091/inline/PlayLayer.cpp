@@ -12,6 +12,7 @@
 #include <Geode/binding/LabelGameObject.hpp>
 #include <Geode/binding/PlayerObject.hpp>
 #include <Geode/binding/GameStatsManager.hpp>
+#include <Geode/ObjectIDs.hpp>
 
 PlayLayer* PlayLayer::get() {
     return GameManager::get()->m_playLayer;
@@ -189,7 +190,7 @@ void PlayLayer::loadActiveSaveObjects(std::vector<SavedActiveObjectState>& activ
         if (object->m_classType == GameObjectClassType::Animated) {
             static_cast<AnimatedGameObject*>(object)->playAnimation(state.m_animationID);
         }
-        else if (object->m_objectID == 1615) {
+        else if (object->m_objectID == ObjectID::CounterLabel) {
             static_cast<LabelGameObject*>(object)->m_updateLabel = true;
         }
     }
@@ -328,7 +329,7 @@ void PlayLayer::screenFlipObject(GameObject* object) {
     auto flip = m_cameraFlip;
     auto flipping = m_gameState.m_levelFlipProgress;
     if ((flip != 1.f && flipping > .5f) || (flip == 1.f && flipping < .5f)) {
-        if (!m_gameState.m_unkBool11) return;
+        if (!m_gameState.m_inSecondHalfOfFlipAnimation) return;
         auto sign = flip == 1.f ? 1 : -1;
         if (rotated) object->setFlipY(object->m_startFlipY * sign != 0);
         else object->setFlipX(object->m_startFlipX * sign != 0);

@@ -1,5 +1,6 @@
 #include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/binding/LevelTools.hpp>
+#include <Geode/mapping/ZipUtils.hpp>
 
 void GJGameLevel::setAttempts(int attempts) {
     m_attempts = attempts;
@@ -83,6 +84,12 @@ bool GJGameLevel::shouldCheatReset() {
 #endif
 
 #if defined(GEODE_IS_WINDOWS)
+void GJGameLevel::ensureSessionLog() {
+    if (!m_compressedSessionLog.empty() && m_sessionLog.empty()) {
+        m_sessionLog = cocos2d::ZipUtils::decompressString(m_compressedSessionLog, false, 0);
+    }
+}
+
 GJGameLevel* GJGameLevel::create() {
 	auto ret = new GJGameLevel();
     if (ret->init()) {
@@ -214,7 +221,7 @@ GJGameLevel::GJGameLevel() {
     m_downloads = 0;
     m_isEditable = false;
     m_gauntletLevel = false;
-    m_gauntletLevel2 = false;
+    m_gauntletLevelUnlocked = false;
     m_workingTime = 0;
     m_workingTime2 = 0;
     m_lowDetailMode = false;

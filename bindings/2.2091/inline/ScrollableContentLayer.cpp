@@ -18,6 +18,20 @@ void ScrollableContentLayer::handleTouchCancelled(cocos2d::CCTouch* touch) {
     this->unscheduleUpdate();
 }
 
+bool ScrollableContentLayer::init(cocos2d::CCSize size) {
+    if (!cocos2d::CCLayer::init()) {
+        return false;
+    }
+    m_viewSize = size;
+    this->setContentSize(size);
+    this->setAnchorPoint({0.5f, 0.5f});
+    m_content = cocos2d::CCNode::create();
+    this->addChild(m_content);
+    this->applyContentPosition();
+    this->setMouseEnabled(true);
+    return true;
+}
+
 void ScrollableContentLayer::scrollTo(float offset) {
     m_offset = offset;
     m_wheelVelocity = 0.f;
@@ -38,6 +52,12 @@ void ScrollableContentLayer::setViewSize(cocos2d::CCSize size) {
     this->clampOffset();
     this->ensureScrollThumb();
     this->applyContentPosition();
+}
+
+void ScrollableContentLayer::setThumbOpacity(unsigned char opacity) {
+    m_thumbColor.a = opacity;
+    if (m_thumb)
+        m_thumb->setOpacity(opacity);
 }
 #endif
 

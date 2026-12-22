@@ -15,6 +15,11 @@ bool LevelBrowserLayer::isSafeType() {
     return m_searchObject && (this->isVaultType() || m_searchObject->m_searchType == SearchType::DailySafe || m_searchObject->m_searchType == SearchType::WeeklySafe || m_searchObject->m_searchType == SearchType::EventSafe);
 }
 
+bool LevelBrowserLayer::isVaultType() {
+    GJTimedLevelType unused;
+    return m_searchObject && GameLevelManager::vaultTimedType(m_searchObject->m_searchType, unused);
+}
+
 void LevelBrowserLayer::onHelp(cocos2d::CCObject* sender) {}
 
 void LevelBrowserLayer::reloadAllObjects() {
@@ -87,17 +92,11 @@ void LevelBrowserLayer::updateLevelsLabel() {
     m_countText->limitLabelWidth(100.f, .6f, .0f);
     this->updatePageLabel();
 }
-
-bool LevelBrowserLayer::isVaultType() {
-    GJTimedLevelType unused;
-    return m_searchObject && GameLevelManager::vaultTimedType(m_searchObject->m_searchType, unused);
-}
 #endif
 
 #if defined(GEODE_IS_MACOS) || defined(GEODE_IS_ANDROID)
 LevelBrowserLayer::LevelBrowserLayer() {
     m_unk = false;
-    m_allSelected = false;
     m_noInternet = nullptr;
     m_list = nullptr;
     m_rightArrow = nullptr;
@@ -127,6 +126,11 @@ LevelBrowserLayer::LevelBrowserLayer() {
     m_initialListViewY = .0f;
     m_delegate = nullptr;
     m_cached = false;
+    m_background = nullptr;
+    m_safeModeNode = nullptr;
+    m_unk330 = nullptr;
+    m_unk338 = nullptr;
+    m_recalledLevel = nullptr;
 }
 #endif
 
