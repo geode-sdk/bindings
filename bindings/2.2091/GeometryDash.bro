@@ -7556,7 +7556,7 @@ class GameLevelManager : cocos2d::CCNode {
     std::string getFolderName(int id, bool local) = win 0x224660, imac 0x54ec70, m1 0x4a483c, ios 0xb08cc;
     void getFollowing() = win 0x251210, imac 0x5765f0, m1 0x4c8c0c;
     const char* getFriendRequestKey(bool, int, std::string const&, bool) = win inline;
-    void getFriendRequests(bool, int, int, std::string const&, bool) = win 0x254070, imac 0x579ba0, m1 0x4cbe10;
+    void getFriendRequests(bool, int, int, std::string const&, bool) = win 0x254070, imac 0x579ba0, m1 0x4cbe10, ios 0xc97b0;
     const char* getGauntletKey(int id) = win inline, imac 0x55e400, m1 0x4b263c, ios inline;
     void getGauntletLevels(int id) = win 0x2318f0, imac 0x55df00, m1 0x4b21e0, ios 0xb9080;
     void getGauntlets() = win 0x230cd0, imac 0x55d7c0, m1 0x4b1ab0, ios 0xb8c0c;
@@ -9561,7 +9561,7 @@ class GameToolbox {
     static std::string stringFromHSV(cocos2d::ccHSVValue value, char const* separator) = win 0x6f940, imac 0x4ece30, m1 0x44b088;
     static cocos2d::CCDictionary* stringSetupToDict(std::string const& str, char const* separator) = win 0x6fd10, imac 0x4ed7a0, m1 0x44b914, ios 0x4abf4;
     static void stringSetupToMap(std::string const& str, char const* separator, std::map<std::string, std::string>& setup) = win 0x6fac0, imac 0x4ed450, m1 0x44b574, ios 0x4a9c0;
-    static void stripNonBreakingSpaces(std::string&) = win 0x70150;
+    static void stripNonBreakingSpaces(std::string&) = win 0x70150, imac 0x4ee050, m1 0x44c288, ios 0x4b0bc;
     static cocos2d::ccColor3B strongColor(cocos2d::ccColor3B color) = win inline, imac 0x4edd70, m1 0x44bf44;
     static std::string timestampToDateString(time_t timestamp) = win 0x744c0;
     static std::string timestampToDayString(time_t timestamp) = win 0xac260, ios 0x4f0cc;
