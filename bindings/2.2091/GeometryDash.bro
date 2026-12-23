@@ -14650,7 +14650,7 @@ class KeybindCapturePopup : SetupTriggerPopup, InputCaptureDelegate {
 
     void fadeButtonSprite(ButtonSprite* sprite, bool enabled) = win 0x44eb30, ios 0x1a5778;
     bool init(KeybindSource* source, int action, int chord, KeybindingsLayer* layer, KeybindCaptureMode mode) = win 0x44d2c0, imac 0x5b3c50, m1 0x5013dc, ios 0x1a44c0;
-    void onRemove(cocos2d::CCObject* sender) = win 0x44ecf0;
+    void onRemove(cocos2d::CCObject* sender) = win 0x44ecf0, imac 0x5b4860, m1 0x501f3c, ios 0x1a4e30;
     void onSet(cocos2d::CCObject* sender) = win 0x44ec20, ios 0x1a4d84;
     void onToggleController(cocos2d::CCObject* sender) = win 0x44ed50;
     void updateButtonStates() = win inline, imac 0x5b5750, m1 0x502be0, ios 0x1a56f0;
