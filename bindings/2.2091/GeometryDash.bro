@@ -16857,7 +16857,7 @@ class MenuLayer : cocos2d::CCLayer, FLAlertLayerProtocol, GooglePlayDelegate, Mu
     void showTOS() = win 0x474190, imac 0x37c930, m1 0x3082cc;
     void syncPlatformAchievements(float dt) = win inline, imac 0x37ce20, m1 0x308748, ios 0x30559c;
     void tryShowAd(float dt) = win inline, imac 0x37caa0, m1 0x308414, ios inline;
-    void updateNewsBadge() = win 0x474840, imac 0x37c990, m1 0x308328;
+    void updateNewsBadge() = win 0x474840, imac 0x37c990, m1 0x308328, ios 0x3052C0;
     void updateUserProfileButton() = win 0x473e20, imac 0x37c790, m1 0x30814c;
     void videoOptionsClosed() = win inline, imac 0x37cf10, m1 0x308810;
     void videoOptionsOpened() = win inline, imac 0x37cef0, m1 0x308800;
