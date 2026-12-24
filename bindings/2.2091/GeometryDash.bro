@@ -19450,7 +19450,7 @@ class PlayerObject : GameObject, AnimatedSpriteDelegate {
 
 [[link(android), depends(DynamicBitset, SavedActiveObjectState, SavedObjectStateRef, SavedSpecialObjectState)]]
 class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate, DialogDelegate {
-    PlayLayer() = win 0x502f50, ios 0x14ca9c;
+    PlayLayer() = win 0x502f50, imac 0x8e130, m1 0x83594, ios 0x14ca9c;
     ~PlayLayer() = win 0x503640, imac 0x79130, m1 0x70bec, ios 0x13e1fc;
 
     static PlayLayer* create(GJGameLevel* level, bool dontCreateObjects) = win inline, imac 0x795d0, m1 0x70f44, ios 0x13e298;
