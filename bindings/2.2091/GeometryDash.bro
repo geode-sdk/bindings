@@ -464,7 +464,7 @@ class AchievementNotifier : cocos2d::CCNode {
 
     virtual bool init() = win 0x3d610, imac 0x8aa480, m1 0x79cc3c, ios 0x2b30d8;
 
-    void achievementDisplayFinished() = win 0x3d880, imac 0x8aa610, m1 0x79cdd4;
+    void achievementDisplayFinished() = win 0x3d880, imac 0x8aa610, m1 0x79cdd4, ios 0x2b3258;
     void notifyAchievement(char const* title, char const* desc, char const* icon, bool quest) = win 0x3d640, imac 0x8aa4b0, m1 0x79cc68, ios 0x2b3104;
     void showNextAchievement() = win 0x3d720, imac 0x8aa500, m1 0x79ccbc, ios 0x2b3158;
     void willSwitchToScene(cocos2d::CCScene* scene) = win inline, imac 0x8aa660, m1 0x79ce18, ios 0x2b329c;
@@ -2378,7 +2378,7 @@ class ChallengesPage : FLAlertLayer, FLAlertLayerProtocol, GJChallengeDelegate, 
     ChallengeNode* createChallengeNode(int number, bool skipAnimation, float animLength, bool isNew) = win 0x9e790, imac 0x3877a0, m1 0x31243c, ios 0x35fbc;
     void exitNodeAtSlot(int position, float delay) = win 0x9eac0, imac 0x387cd0, m1 0x31291c, ios 0x36370;
     void onClose(cocos2d::CCObject* sender) = win 0x9f060, imac 0x387510, m1 0x3121b4;
-    void tryGetChallenges() = win 0x9e710, imac 0x387e60, m1 0x312a9c;
+    void tryGetChallenges() = win 0x9e710, imac 0x387e60, m1 0x312a9c, ios 0x364ec;
     void updateDots() = win 0x9e400, imac 0x387a00, m1 0x312698, ios 0x361e8;
     callback void updateTimers(float dt) = win 0x9ebb0, imac 0x387550, m1 0x312200, ios 0x35dcc;
 
@@ -7561,7 +7561,7 @@ class GameLevelManager : cocos2d::CCNode {
     void getGauntletLevels(int id) = win 0x2318f0, imac 0x55df00, m1 0x4b21e0, ios 0xb9080;
     void getGauntlets() = win 0x230cd0, imac 0x55d7c0, m1 0x4b1ab0, ios 0xb8c0c;
     std::string getGauntletSearchKey(int id) = win inline, imac 0x55d700, m1 0x4b19f0, ios 0xb8bcc;
-    bool getGJChallenges() = win 0x25e270, imac 0x580570, m1 0x4d2254;
+    bool getGJChallenges() = win 0x25e270, imac 0x580570, m1 0x4d2254, ios 0xcd000;
     void getGJContentStatus() = win 0x2313d0, ios 0xb8e3c;
     bool getGJDailyLevelState(GJTimedLevelType type) = win 0x25f690, imac 0x580a20, m1 0x4d26b4, ios 0xcd2e8;
     bool getGJRewards(int type) = win 0x25ce00, imac 0x57fe80, m1 0x4d1c68, ios 0xccc00;
@@ -9251,7 +9251,7 @@ class GameStatsManager : cocos2d::CCNode {
     void addSimpleSpecialChestReward(std::string key, UnlockType type, int id, bool unused) = win 0x2ee330, imac 0x3de50, m1 0x37a34;
     void addSpecialRewardDescription(std::string key, std::string description) = win 0x2ee540, imac 0x3de10, m1 0x379e8, ios inline;
     void addStoreItem(int index, int id, int unlockType, int price, ShopType shopType) = win 0x2d9f30, imac 0x2bde0, m1 0x260f0;
-    bool areChallengesLoaded() = win inline, imac 0x388a0, m1 0x32658;
+    bool areChallengesLoaded() = win inline, imac 0x388a0, m1 0x32658, ios 0x3d1a70;
     bool areRewardsLoaded() = win inline, imac 0x37dd0, m1 0x31b08;
     int awardCurrencyForLevel(GJGameLevel* level) = win 0x2e4380, imac 0x36a10, m1 0x30738, ios 0x3d0824;
     int awardDiamondsForLevel(GJGameLevel* level) = win 0x2e4b40, imac 0x372f0, m1 0x31020;
@@ -9264,7 +9264,7 @@ class GameStatsManager : cocos2d::CCNode {
     bool claimListReward(GJLevelList* list) = win inline, imac 0x39760, m1 0x335fc, ios 0x3d2260;
     void collectReward(GJRewardType type, GJRewardItem* item) = win inline, imac 0x380f0, m1 0x31dd8;
     void collectVideoReward(int orbs) = imac 0x530d0, m1 0x4d0e0;
-    void completedChallenge(GJChallengeItem* item) = win inline, imac 0x393c0, m1 0x33248;
+    void completedChallenge(GJChallengeItem* item) = win inline, imac 0x393c0, m1 0x33248, ios 0x3d204c;
     GJRewardItem* completedDailyLevel(GJGameLevel* level) = win 0x2e69d0, imac 0x39c00, m1 0x33a80, ios 0x3d24dc;
     void completedDemonLevel(GJGameLevel* level) = win 0x2e1d50, imac 0x334a0, m1 0x2d1ec, ios 0x3cedf4;
     void completedLevel(GJGameLevel* level) = win 0x2e1c00, imac 0x33360, m1 0x2d090, ios 0x3cece8;
@@ -9289,7 +9289,7 @@ class GameStatsManager : cocos2d::CCNode {
     int getBaseDiamonds(int stars) = win inline, imac 0x370d0, m1 0x30dd4, ios 0x3d0c10;
     int getBonusDiamonds(int stars) = win inline, imac 0x370f0, m1 0x30de8, ios 0x3d0c24;
     GJChallengeItem* getChallenge(int id) = win 0x2e5830, imac 0x38ea0, m1 0x32cc4, ios 0x3d1d94;
-    std::string getChallengeKey(GJChallengeItem* chal) = win inline, imac 0x39200, m1 0x33074;
+    std::string getChallengeKey(GJChallengeItem* chal) = win inline, imac 0x39200, m1 0x33074, ios 0x3d1f94;
     int getCollectedCoinsForLevel(GJGameLevel* level) = win 0x2e1470, imac 0x328b0, m1 0x2c524, ios 0x3ce6b4;
     TodoReturn getCompletedDailyIDs(int, int) = imac 0x3a680, m1 0x34500;
     cocos2d::CCArray* getCompletedMapPacks() = win 0x2e2a70, imac 0x34360, m1 0x2e0e4, ios 0x3cf4b4;
@@ -9330,7 +9330,7 @@ class GameStatsManager : cocos2d::CCNode {
     int getTotalCollectedCurrency() = win 0x2e7280, imac 0x3a7a0, m1 0x34614, ios 0x3d2d68;
     int getTotalCollectedDiamonds() = win 0x2e7be0, imac 0x3b560, m1 0x3525c;
     bool hasClaimedListReward(GJLevelList* list) = win 0x2e66c0, imac 0x39660, m1 0x334f4, ios 0x3d21f0;
-    bool hasCompletedChallenge(GJChallengeItem* item) = win 0x2e62a0, imac 0x392c0, m1 0x3313c;
+    bool hasCompletedChallenge(GJChallengeItem* item) = win 0x2e62a0, imac 0x392c0, m1 0x3313c, ios 0x3d1fdc;
     bool hasCompletedDailyLevel(int dailyID) = win 0x2e68b0, imac 0x39ad0, m1 0x33950, ios 0x3d2428;
     bool hasCompletedDailyStars(int) = win 0x2e7190, imac 0x3a0a0, m1 0x33ecc, ios 0x3d2890;
     bool hasCompletedDemonLevel(GJGameLevel* level) = win inline, imac 0x330f0, m1 0x2cde8;
@@ -9379,7 +9379,7 @@ class GameStatsManager : cocos2d::CCNode {
     void removeErrorFromSpecialChests() = win 0x2f8450, imac 0x3cd80, m1 0x368bc;
     void removeQueuedChallenge(int position) = win inline, imac 0x38bb0, m1 0x32998;
     void removeQueuedSecondaryChallenge(int position) = win inline, imac 0x38db0, m1 0x32bb8;
-    void resetChallengeTimer() = win inline, imac 0x38880, m1 0x32650;
+    void resetChallengeTimer() = win inline, imac 0x38880, m1 0x32650, ios 0x3d1a68;
     void resetPreSync() = win inline, imac 0x55750, m1 0x4f350, ios inline;
     void resetSpecialChest(std::string key) = win inline, imac 0x321d0, m1 0x2bdf8, ios inline;
     void resetSpecialStatAchievements() = win 0x2e8ed0, imac 0x3cfe0, m1 0x36b00;
