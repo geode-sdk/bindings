@@ -3879,7 +3879,7 @@ class CustomSongWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerPro
     void deleteSong() = win 0x16b270, imac 0x6faea0, m1 0x60cbcc, ios 0x121690;
     void downloadAssetFailed(int id, GJAssetType type, GJSongError errorType) = win 0x16e8a0, imac 0x6fd5a0, m1 0x60f094;
     void downloadAssetFinished(int id, GJAssetType type) = win 0x16e7e0, imac 0x6fd1c0, m1 0x60ece4, ios 0x122bf4;
-    void downloadFailed() = win inline, imac 0x6fb870, m1 0x60d494;
+    void downloadFailed() = win inline, imac 0x6fb870, m1 0x60d494, ios 0x121d84;
     void getSongInfoIfUnloaded() = win 0x16b590, imac 0x6fb220, m1 0x60cf10, ios 0x1219bc;
     bool init(SongInfoObject*, CustomSongDelegate*, bool, bool, bool, bool, bool, bool, int, bool, bool) = win 0x1692e0, imac 0x6f7380, m1 0x609350, ios 0x11e488;
     void onCancelDownload(cocos2d::CCObject* sender) = win 0x16b650, imac 0x6f88d0, m1 0x60a7a4, ios 0x11f72c;
@@ -3898,9 +3898,9 @@ class CustomSongWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerPro
     void showError(bool fast) = win 0x16ead0, imac 0x6fafe0, m1 0x60cd10, ios 0x1217c8;
     void startDownload() = win 0x16bb10, imac 0x6fb6d0, m1 0x60d30c, ios 0x121cec;
     void startMonitorDownload() = win 0x16bb80, imac 0x6faaf0, m1 0x60c7f4, ios 0x121328;
-    void startMultiAssetDownload() = win 0x16e310, imac 0x6fb370, m1 0x60d074;
+    void startMultiAssetDownload() = win 0x16e310, imac 0x6fb370, m1 0x60d074, ios 0x121a4c;
     void toggleUpdateButton(bool enabled) = win inline, imac 0x6fb320, m1 0x60d01c, ios inline;
-    void updateDownloadProgress(float dt) = win 0x16c280, imac 0x6fb7a0, m1 0x60d3d0;
+    void updateDownloadProgress(float dt) = win 0x16c280, imac 0x6fb7a0, m1 0x60d3d0, ios 0x121d1c;
     void updateError(GJSongError errorType) = win 0x16ea00, imac 0x6fce80, m1 0x60e9a8, ios 0x122a24;
     void updateLengthMod(float lengthMod) = win inline, imac 0x6fb910, m1 0x60d52c;
     void updateMultiAssetInfo(bool update) = win 0x16d690, imac 0x6fc100, m1 0x60dd44, ios 0x12225c;
@@ -3908,7 +3908,7 @@ class CustomSongWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerPro
     void updateProgressBar(int progress) = win 0x162550, imac 0x6f99b0, m1 0x60b7a0, ios 0x1203b8;
     void updateSongInfo() = win 0x16c380, imac 0x6f9ad0, m1 0x60b8bc, ios 0x12049c;
     void updateSongObject(SongInfoObject* songInfo) = win inline, imac 0x6f9a30, m1 0x60b818, ios 0x120430;
-    void updateUsageButton() = win 0x16acc0;
+    void updateUsageButton() = win 0x16acc0, imac 0x6fada0, m1 0x60cac8, ios 0x121594;
     void updateWithMultiAssets(std::string songList, std::string sfxList, int bytes) = win 0x16d380, imac 0x6fb930, m1 0x60d534, ios 0x121e24;
     bool verifySongID(int id) = win inline, imac 0x6fc960, m1 0x60e4d8, ios inline;
 
