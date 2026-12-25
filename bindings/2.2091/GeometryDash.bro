@@ -3902,7 +3902,7 @@ class CustomSongWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerPro
     void toggleUpdateButton(bool enabled) = win inline, imac 0x6fb320, m1 0x60d01c, ios inline;
     void updateDownloadProgress(float dt) = win 0x16c280, imac 0x6fb7a0, m1 0x60d3d0, ios 0x121d1c;
     void updateError(GJSongError errorType) = win 0x16ea00, imac 0x6fce80, m1 0x60e9a8, ios 0x122a24;
-    void updateLengthMod(float lengthMod) = win inline, imac 0x6fb910, m1 0x60d52c;
+    void updateLengthMod(float lengthMod) = win inline, imac 0x6fb910, m1 0x60d52c, ios 0x121e1c;
     void updateMultiAssetInfo(bool update) = win 0x16d690, imac 0x6fc100, m1 0x60dd44, ios 0x12225c;
     void updatePlaybackBtn() = win 0x16c160, imac 0x6faba0, m1 0x60c8a8, ios 0x12138c;
     void updateProgressBar(int progress) = win 0x162550, imac 0x6f99b0, m1 0x60b7a0, ios 0x1203b8;
@@ -6842,7 +6842,7 @@ class FMODAudioEngine : cocos2d::CCNode {
     ~FMODAudioEngine() = win inline, imac 0x3c95c0, m1 0x34d7d8, ios 0x1b4bd0;
 
     static FMODAudioEngine* get() = inline;
-    static float pitchForIdx(int index) = win 0x5f550, imac 0x3d0aa0, m1 0x353438;
+    static float pitchForIdx(int index) = win 0x5f550, imac 0x3d0aa0, m1 0x353438, ios 0x1b8188;
     static std::string reverbToString(FMODReverbPreset preset) = win 0x5da00, imac 0x3caac0, m1 0x34e82c;
     static FMODAudioEngine* sharedEngine() = win inline, imac 0x3c9a70, m1 0x34db20, ios 0x1b4be8;
 
@@ -22978,8 +22978,8 @@ class SetupSongTriggerPopup : SetupAudioTriggerPopup, MusicDownloadDelegate, Son
     bool init(EffectGameObject* object, cocos2d::CCArray* objects) = win 0x5f25c0, imac 0x2bfd20, m1 0x25fcc0, ios 0x258438;
     void onResetSongTime(cocos2d::CCObject* sender) = win inline, imac 0x2c0cf0, m1 0x260b60, ios inline;
     void onSavePlaybackPos(cocos2d::CCObject* sender) = win 0x5f37b0, imac 0x2c08a0, m1 0x260704;
-    void updateApplyPrepare(bool hideAll) = win inline, imac 0x2c0a90, m1 0x260914;
-    void updateLength() = win 0x5f3120, imac 0x2c0850, m1 0x2606ac;
+    void updateApplyPrepare(bool hideAll) = win inline, imac 0x2c0a90, m1 0x260914, ios 0x258f6c;
+    void updateLength() = win 0x5f3120, imac 0x2c0850, m1 0x2606ac, ios 0x258d28;
     void updateSongTimeSlider() = win 0x5f31b0, imac 0x2c09a0, m1 0x260838, ios 0x258e90;
 
     SongSelectNode* m_selectNode;
