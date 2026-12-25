@@ -3894,7 +3894,7 @@ class CustomSongWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerPro
     void onUsage(cocos2d::CCObject* sender) = win 0x16adb0, imac 0x6f9210, m1 0x60b01c, ios 0x11fcc0;
     void positionInfoObjects() = win 0x16a6f0, imac 0x6f9380, m1 0x60b184, ios 0x11fdf4;
     void processNextMultiAsset() = win 0x16e4d0, imac 0x6fd7e0, m1 0x60f24c, ios 0x122e28;
-    void setMultiAssetFilesize(int, int);
+    void setMultiAssetFilesize(int totalBytes, int uploadLimit) = win inline, imac 0x6fc940, m1 0x60e4c8, ios 0x122884;
     void showError(bool fast) = win 0x16ead0, imac 0x6fafe0, m1 0x60cd10, ios 0x1217c8;
     void startDownload() = win 0x16bb10, imac 0x6fb6d0, m1 0x60d30c, ios 0x121cec;
     void startMonitorDownload() = win 0x16bb80, imac 0x6faaf0, m1 0x60c7f4, ios 0x121328;
