@@ -8150,7 +8150,7 @@ class GameManager : GManager {
     void completedAchievement(std::string key) = win 0x278140, imac 0x362470, m1 0x2f0f5c, ios 0x3b03f0;
     int countForType(IconType type) = win 0x27d010, imac 0x36a1d0, m1 0x2f770c, ios 0x3b44d4;
     int defaultFrameForAnimation(int objectID) = win inline, imac 0x247950, m1 0x1f12f4, ios inline;
-    void didExitPlayscene() = win inline, imac 0x376490, m1 0x3026f8;
+    void didExitPlayscene() = win inline, imac 0x376490, m1 0x3026f8, ios 0x3BAF90;
 
     /// Performs a "Quick Save" and saves the progress of the client.
     void doQuickSave() = win inline, imac 0x376460, m1 0x3026c8, ios 0x3baf60;
