@@ -22819,10 +22819,10 @@ class SetupSFXPopup : SetupAudioTriggerPopup, CustomSFXDelegate, SFXBrowserDeleg
     virtual bool overridePlaySFX(SFXInfoObject* object) = win 0x5de460, imac 0x4b36a0, m1 0x4182d4, ios 0x213e04;
     virtual void sfxBrowserClosed(SFXBrowser* browser) = win 0x5dea90, imac 0x4b3aa0, m1 0x418690, ios 0x214058;
 
-    void createSFXWidget() = win 0x5dde10, imac 0x4b2f10, m1 0x417c0c;
+    void createSFXWidget() = win 0x5dde10, imac 0x4b2f10, m1 0x417c0c, ios 0x21378c;
     bool init(SFXTriggerGameObject*, cocos2d::CCArray*, int) = win 0x5dc700, imac 0x4b1ae0, m1 0x416b1c, ios 0x212860;
     void onBrowseSFX(cocos2d::CCObject* sender) = win 0x5dea10, imac 0x4b2ea0, m1 0x417ba4, ios 0x213724;
-    void updateLength() = win 0x5ddd80, imac 0x4b35c0, m1 0x41821c;
+    void updateLength() = win 0x5ddd80, imac 0x4b35c0, m1 0x41821c, ios 0x213d4c;
 
     int m_sfxID;
     CustomSFXWidget* m_sfxWidget;
@@ -23216,7 +23216,7 @@ class SetupTriggerPopup : FLAlertLayer, ConfigureValuePopupDelegate, SliderDeleg
     cocos2d::CCArray* getGroupContainer(int group) = win 0x60b970, imac 0x21a290, m1 0x1c993c, ios 0x1ac85c;
     float getMaxSliderValue(int property) = win inline, imac 0x2236a0, m1 0x1d0c44, ios inline;
     float getMinSliderValue(int property) = win inline, imac 0x223670, m1 0x1d0c14, ios inline;
-    cocos2d::CCArray* getObjects() = win inline, imac 0x21b4b0, m1 0x1ca9d4;
+    cocos2d::CCArray* getObjects() = win inline, imac 0x21b4b0, m1 0x1ca9d4, ios 0x1ad5ec;
     cocos2d::CCArray* getPageContainer(int page) = win 0x60b6f0, imac 0x21a050, m1 0x1c9724, ios 0x1ac6c8;
     float getTriggerValue(int property, GameObject* object) = win 0x611de0, imac 0x2210a0, m1 0x1cf0e8;
     float getTruncatedValue(float value, int decimals) = win 0x60f2d0, imac 0x21ba70, m1 0x1caed8, ios inline;
