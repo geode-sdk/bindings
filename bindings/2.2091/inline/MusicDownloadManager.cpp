@@ -368,7 +368,24 @@ void MusicDownloadManager::tryLoadLibraries() {
 #if defined(GEODE_IS_IOS)
 #endif
 
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
+int MusicDownloadManager::mintCustomSFXID() {
+    int id = m_nextCustomSFXID;
+    while (getCustomSFXObject(id) != nullptr) {
+        id++;
+        m_nextCustomSFXID = id;
+    }
+    m_nextCustomSFXID = id + 1;
+    return id;
+}
+#endif
+
 #ifndef GEODE_IS_ANDROID
+SFXInfoObject* MusicDownloadManager::getCustomSFXObject(int id) {
+    if (!m_customSFXObjects) return nullptr;
+    return m_customSFXObjects->objectForKey(id);
+}
+
 bool MusicDownloadManager::isNewsFeedLoaded() {
     return this->m_newsFeedVersion != this->m_latestNewsID;
 }

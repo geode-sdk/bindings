@@ -17502,7 +17502,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     SFXInfoObject* getCustomSFXFolderForID(int sfxID);
     std::string getCustomSFXFolderPath(int sfxID, bool startAtParent);
     std::string getCustomSFXLocationText(SFXInfoObject*) = win 0x487120, imac 0x6530d0, m1 0x58d91c, ios 0x1d759c;
-    SFXInfoObject* getCustomSFXObject(int sfxID);
+    SFXInfoObject* getCustomSFXObject(int sfxID) = win inline, imac inline, m1 inline, ios inline;
     std::string getCustomSFXRawPath(SFXInfoObject* object) = win 0x486d70, imac 0x652d90, m1 0x58d5a8;
     SFXFolderObject* getCustomSFXRoot() = win 0x485a30, imac 0x6514e0, m1 0x58bcc8, ios 0x1d631c;
     cocos2d::CCObject* getDLObject(char const* id) = win 0x3c560, imac 0x64b770, m1 0x586644, ios 0x1d2e78;
@@ -17546,7 +17546,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void limitDownloadedSongs() = win inline, imac 0x64e880, m1 0x589380, ios 0x1d4a6c;
     void loadSongInfoFailed(int id, GJSongError errorCode) = win 0x493eb0, imac 0x64c010, m1 0x586eb8, ios 0x1d3364;
     void loadSongInfoFinished(SongInfoObject* object) = win 0x493e30, imac 0x64bf70, m1 0x586e1c, ios 0x1d32f8;
-    int mintCustomSFXID();
+    int mintCustomSFXID() = win inline, imac inline, m1 inline, ios 0x1d68f0;
     bool moveCustomSFXObject(int, int) = win 0x489ec0;
     void musicActionFailed(GJMusicAction action) = win 0x4940b0, imac 0x658dc0, m1 0x592ff8, ios 0x1dab94;
     void musicActionFinished(GJMusicAction action) = win 0x494030, imac 0x658e30, m1 0x593064;
