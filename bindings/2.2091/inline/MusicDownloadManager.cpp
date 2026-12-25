@@ -285,6 +285,18 @@ void MusicDownloadManager::incrementPriorityForSong(int id) {
     }
 }
 
+bool MusicDownloadManager::isCustomSFXFavorite(int sfxID) {
+    return m_favoriteCustomSFX.find(sfxID) != m_favoriteCustomSFX.end();
+}
+
+bool MusicDownloadManager::isMusicFavorite(int songID) {
+    return m_favoriteSongs.find(songID) != m_favoriteSongs.end();
+}
+
+bool MusicDownloadManager::isSFXFavorite(int sfxID) {
+    return m_favoriteSFX.find(sfxID) != m_favoriteSFX.end();
+}
+
 void MusicDownloadManager::limitDownloadedSongs() {
     auto gameManager = GameManager::sharedState();
     auto menuSongID = gameManager->m_customMenuSongID;

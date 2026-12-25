@@ -17529,10 +17529,10 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void importCustomSFXMappings(std::map<std::pair<int, int>, std::string> const&, std::string const&, int&, int&) = win 0x488ba0;
     void importCustomSFXSetup(std::string const&, std::string const&, bool, int&, int&) = win 0x488250, imac 0x653bf0, m1 0x58e400, ios 0x1d7cf4;
     void incrementPriorityForSong(int id) = win inline, imac 0x64b990, m1 0x58689c, ios 0x1d2fa4;
-    bool isCustomSFXFavorite(int);
+    bool isCustomSFXFavorite(int sfxID) = win inline, imac 0x6506e0, m1 0x58af7c, ios 0x1d5b9c;
     bool isCustomSFXInScope(SFXInfoObject*, std::set<int> const&) = win 0x486fc0;
     bool isDLActive(char const* tag) = win inline, imac 0x64b6c0, m1 0x58657c, ios inline;
-    bool isMusicFavorite(int);
+    bool isMusicFavorite(int songID) = win inline, imac 0x650870, m1 0x58b0c0, ios 0x1d5c1c;
     bool isMusicLibraryLoaded() = win inline, imac 0x65cb50, m1 0x596454, ios inline;
     bool isNewsFeedLoaded() = win inline, imac inline, m1 inline, ios inline;
     bool isNewsImageDownloaded(std::string imageKey) = win 0x493510, imac 0x663640, m1 0x59c4a0;
@@ -17540,7 +17540,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     bool isResourceSong(int id) = win inline, imac 0x64f9c0, m1 0x58a474, ios inline;
     bool isRunningActionForSongID(int id) = win 0x482870, imac 0x64b650, m1 0x5864f4, ios 0x1d2da0;
     bool isSFXDownloaded(int id) = win 0x4848e0, imac 0x64fd60, m1 0x58a73c, ios 0x1d577c;
-    bool isSFXFavorite(int);
+    bool isSFXFavorite(int sfxID) = win inline, imac 0x650550, m1 0x58ae38, ios 0x1d5b1c;
     bool isSFXLibraryLoaded() = win inline, imac 0x660b80, m1 0x599fdc, ios inline;
     bool isSongDownloaded(int id) = win 0x4845a0, imac 0x64e570, m1 0x5890c4, ios 0x1d492c;
     void limitDownloadedSongs() = win inline, imac 0x64e880, m1 0x589380, ios 0x1d4a6c;
