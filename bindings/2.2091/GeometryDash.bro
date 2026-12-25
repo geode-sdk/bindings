@@ -17592,9 +17592,9 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void storeSFXInfoObject(SFXInfoObject* object) = win inline, imac 0x660ba0, m1 0x59a000;
     int sumLocalAudioSizeBytes(std::string, std::string) = win 0x48ba70;
     void syncCustomSFXPlacements() = win 0x48a280;
-    void toggleCustomSFXFavorite(int sfxID);
-    void toggleMusicFavorite(int songID);
-    void toggleSFXFavorite(int sfxID);
+    void toggleCustomSFXFavorite(int sfxID) = win inline, imac 0x650690, m1 0x58b060, ios 0x1d5b4c;
+    void toggleMusicFavorite(int songID) = win inline, imac 0x6509b0, m1 0x58b1a4, ios 0x1d5c4c;
+    void toggleSFXFavorite(int sfxID) = win inline, imac 0x650820, m1 0x58af1c, ios 0x1d5bcc;
     void tryLoadLibraries() = win inline, imac 0x660c80, m1 0x59a0e4, ios 0x1dfc6c;
     void tryLoadNewsFeed() = win inline, imac 0x6611b0, m1 0x59a5d0, ios 0x1e0638;
     void tryUpdateMusicLibrary() = win 0x48c6b0, imac 0x659e90, m1 0x593ed8, ios 0x1db6b8;

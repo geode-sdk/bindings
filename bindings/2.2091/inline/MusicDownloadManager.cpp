@@ -324,6 +324,27 @@ void MusicDownloadManager::storeSFXInfoObject(SFXInfoObject* object) {
     }
 }
 
+void MusicDownloadManager::toggleCustomSFXFavorite(int sfxID) {
+    if (sfxID < 2 || m_favoriteCustomSFX.erase(sfxID) > 0) {
+        return;
+    }
+    m_favoriteCustomSFX.insert(sfxID);
+}
+
+void MusicDownloadManager::toggleMusicFavorite(int songID) {
+    if (songID < 1 || m_favoriteSongs.erase(songID) > 0) {
+        return;
+    }
+    m_favoriteSongs.insert(songID);
+}
+
+void MusicDownloadManager::toggleSFXFavorite(int sfxID) {
+    if (sfxID < 1 || m_favoriteSFX.erase(sfxID) > 0) {
+        return;
+    }
+    m_favoriteSFX.insert(sfxID);
+}
+
 void MusicDownloadManager::tryLoadLibraries() {
     if (m_triedToLoadLibraries) return;
     m_triedToLoadLibraries = true;
