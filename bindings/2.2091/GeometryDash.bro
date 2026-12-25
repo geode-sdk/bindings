@@ -3749,7 +3749,7 @@ class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProt
     void onToggleFavorite(cocos2d::CCObject* sender) = win 0x162080, imac 0x6b7310, m1 0x5d0970, ios 0x38ca58;
     void onToggleSelect(cocos2d::CCObject* sender) = win 0x1621e0, imac 0x6b7390, m1 0x5d09f0, ios 0x38cacc;
     void showLoadingArt() = win 0x161b30, imac 0x6b8230, m1 0x5d1804, ios 0x38d688;
-    void startDownload() = win inline, imac 0x6b8490, m1 0x5d1a30;
+    void startDownload() = win inline, imac 0x6b8490, m1 0x5d1a30, ios 0x38d870;
     void startMonitorDownload() = win 0x161fb0, imac 0x6b8080, m1 0x5d164c, ios 0x38d538;
     void updateDownloadProgress(float dt) = win 0x162480, imac 0x6b8550, m1 0x5d1ae8, ios 0x38d8a0;
     void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4, ios 0x38d9ec;
