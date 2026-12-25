@@ -3733,9 +3733,9 @@ class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProt
     virtual void songStateChanged() = win 0x1625e0, imac 0x6b86d0, m1 0x5d1c60, ios 0x38d944;
     virtual void FLAlert_Clicked(FLAlertLayer* layer, bool btn2) = win 0x163970, imac 0x6b8a10, m1 0x5d1f80, ios 0x38daa4;
 
-    void deleteSFX() = win 0x161950, imac 0x6b8130, m1 0x5d16f8;
-    void downloadFailed() = win inline, imac 0x6b8620, m1 0x5d1bac;
-    void hideLoadingArt() = win 0x161cf0, imac 0x6b7480, m1 0x5d0acc;
+    void deleteSFX() = win 0x161950, imac 0x6b8130, m1 0x5d16f8, ios 0x38d590;
+    void downloadFailed() = win inline, imac 0x6b8620, m1 0x5d1bac, ios 0x38d908;
+    void hideLoadingArt() = win 0x161cf0, imac 0x6b7480, m1 0x5d0acc, ios 0x38cba4;
     float infoBtnWidth() = win 0x1630c0;
     bool init(SFXInfoObject*, CustomSFXDelegate*, bool, bool, bool, bool, bool, bool, bool) = win 0x1601f0, imac 0x6b53c0, m1 0x5ceae4, ios 0x38b100;
     void onAddToFolder(cocos2d::CCObject* sender) = win 0x1621a0, imac 0x6b73d0, m1 0x5d0a34, ios 0x38cb0c;
@@ -3748,15 +3748,15 @@ class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProt
     void onShowInfo(cocos2d::CCObject* sender) = win 0x163130, imac 0x6b6d50, m1 0x5d0400, ios 0x38c5e0;
     void onToggleFavorite(cocos2d::CCObject* sender) = win 0x162080, imac 0x6b7310, m1 0x5d0970, ios 0x38ca58;
     void onToggleSelect(cocos2d::CCObject* sender) = win 0x1621e0, imac 0x6b7390, m1 0x5d09f0, ios 0x38cacc;
-    void showLoadingArt() = win 0x161b30, imac 0x6b8230, m1 0x5d1804;
+    void showLoadingArt() = win 0x161b30, imac 0x6b8230, m1 0x5d1804, ios 0x38d688;
     void startDownload() = win inline, imac 0x6b8490, m1 0x5d1a30;
-    void startMonitorDownload() = win 0x161fb0, imac 0x6b8080, m1 0x5d164c;
-    void updateDownloadProgress(float dt) = win 0x162480, imac 0x6b8550, m1 0x5d1ae8;
-    void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4;
+    void startMonitorDownload() = win 0x161fb0, imac 0x6b8080, m1 0x5d164c, ios 0x38d538;
+    void updateDownloadProgress(float dt) = win 0x162480, imac 0x6b8550, m1 0x5d1ae8, ios 0x38d8a0;
+    void updateError(GJSongError errorType) = win inline, imac 0x6b88b0, m1 0x5d1df4, ios 0x38d9ec;
     void updateLengthMod(float mod) = win inline, imac 0x6b8700, m1 0x5d1c6c;
     void updatePlaybackBtn() = win inline, imac 0x6b8120, m1 0x5d16f4, ios inline;
-    void updateProgressBar(int progress) = win 0x162550, imac 0x6b7400, m1 0x5d0a54;
-    void updateSFXInfo() = win 0x1625f0, imac 0x6b75a0, m1 0x5d0bec;
+    void updateProgressBar(int progress) = win 0x162550, imac 0x6b7400, m1 0x5d0a54, ios 0x38cb2c;
+    void updateSFXInfo() = win 0x1625f0, imac 0x6b75a0, m1 0x5d0bec, ios 0x38cc88;
     void updateSFXObject(SFXInfoObject* object) = win inline, imac 0x6b7510, m1 0x5d0b60;
     bool verifySFXID(int id) = win inline, imac 0x6b8720, m1 0x5d1c74, ios inline;
 
