@@ -8150,7 +8150,7 @@ class GameManager : GManager {
     void completedAchievement(std::string key) = win 0x278140, imac 0x362470, m1 0x2f0f5c, ios 0x3b03f0;
     int countForType(IconType type) = win 0x27d010, imac 0x36a1d0, m1 0x2f770c, ios 0x3b44d4;
     int defaultFrameForAnimation(int objectID) = win inline, imac 0x247950, m1 0x1f12f4, ios inline;
-    void didExitPlayscene() = win inline, imac 0x376490, m1 0x3026f8;
+    void didExitPlayscene() = win inline, imac 0x376490, m1 0x3026f8, ios 0x3baf90;
 
     /// Performs a "Quick Save" and saves the progress of the client.
     void doQuickSave() = win inline, imac 0x376460, m1 0x3026c8, ios 0x3baf60;
@@ -19515,9 +19515,9 @@ class PlayLayer : GJBaseGameLayer, CCCircleWaveDelegate, CurrencyRewardDelegate,
     void delayedResetLevel() = win 0x518a30, imac 0x88550, m1 0x7e5e0, ios 0x1484f8;
     int dtBumpCell(int cellX, int cellY, int percent) = win 0x51eb80;
     bool dtCellKnown(int cellX, int cellY);
-    void dtCommitPlaytime() = win 0x51e8e0, imac 0x9603b0, m1 0x83e0c0;
+    void dtCommitPlaytime() = win 0x51e8e0, imac 0x9603b0, m1 0x83e0c0, ios 0x51d674;
     bool dtDeathIsBarren(int cellX, int cellY, bool checkLocal, bool checkGlobal) = win 0x51ee20;
-    void dtFlushCells() = win 0x51e9b0, imac 0x960490, m1 0x83e178;
+    void dtFlushCells() = win 0x51e9b0, imac 0x960490, m1 0x83e178, ios 0x51d72c;
     void dtLiveMarkersChanged() = win 0x51f090, imac 0x9610a0, m1 0x83e90c;
     void dtLoadCells();
     void dtLocalCellTriples(std::vector<int>&) = win 0x51ed00;
