@@ -1420,7 +1420,8 @@ class ButtonSprite : cocos2d::CCSprite {
     cocos2d::CCLabelBMFont* m_label;
     cocos2d::CCSprite* m_subSprite;
     cocos2d::CCSprite* m_subBGSprite;
-    cocos2d::extension::CCScale9Sprite* m_BGSprite;
+	[[renamed_from(m_BGSprite)]]
+    cocos2d::extension::CCScale9Sprite* m_bgSprite;
     cocos2d::CCPoint m_textOffset;
     cocos2d::CCPoint m_spritePosition;
     std::string m_caption;
