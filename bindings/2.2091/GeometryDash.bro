@@ -3738,7 +3738,7 @@ class CustomSFXWidget : cocos2d::CCNode, MusicDownloadDelegate, FLAlertLayerProt
     void hideLoadingArt() = win 0x161cf0, imac 0x6b7480, m1 0x5d0acc;
     float infoBtnWidth() = win 0x1630c0;
     bool init(SFXInfoObject*, CustomSFXDelegate*, bool, bool, bool, bool, bool, bool, bool) = win 0x1601f0, imac 0x6b53c0, m1 0x5ceae4, ios 0x38b100;
-    void onAddToFolder(cocos2d::CCObject* sender) = win 0x1621a0, imac 0x6b7390, m1 0x5d0a34, ios 0x38cb0c;
+    void onAddToFolder(cocos2d::CCObject* sender) = win 0x1621a0, imac 0x6b73d0, m1 0x5d0a34, ios 0x38cb0c;
     void onCancelDownload(cocos2d::CCObject* sender) = win 0x161d90, imac 0x6b6a80, m1 0x5d0128, ios 0x38c3e0;
     void onDelete(cocos2d::CCObject* sender) = win 0x161810, imac 0x6b6ac0, m1 0x5d0164, ios 0x38c41c;
     void onDownload(cocos2d::CCObject* sender) = win 0x161e50, imac 0x6b6920, m1 0x5cffe4, ios 0x38c32c;
