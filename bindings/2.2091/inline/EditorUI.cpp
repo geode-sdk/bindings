@@ -303,7 +303,7 @@ void EditorUI::deselectObject() {
 void EditorUI::disableButton(CreateMenuItem* button) {
     auto sprite = static_cast<ButtonSprite*>(button->getNormalImage());
     if (sprite->m_subBGSprite) sprite->m_subBGSprite->setColor({ 127, 127, 127 });
-    else if (sprite->m_BGSprite) sprite->m_BGSprite->setColor({ 127, 127, 127 });
+    else if (sprite->m_bgSprite) sprite->m_bgSprite->setColor({ 127, 127, 127 });
     if (button->m_objectID < 0) return;
     auto object = static_cast<EffectGameObject*>(sprite->m_subSprite);
     if (object->m_classType == GameObjectClassType::Effect && object->isColorObject() && object->m_shouldPreview) {

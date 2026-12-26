@@ -50,7 +50,7 @@ void ButtonSprite::setColor(cocos2d::ccColor3B color) {
     if (m_label) m_label->setColor(color);
     if (m_subSprite) m_subSprite->setColor(color);
     if (m_subBGSprite) m_subBGSprite->setColor(color);
-    if (m_BGSprite) m_BGSprite->setColor(color);
+    if (m_bgSprite) m_bgSprite->setColor(color);
 }
 
 void ButtonSprite::updateSpriteOffset(cocos2d::CCPoint offset) {
@@ -70,6 +70,6 @@ ButtonSprite::ButtonSprite() {
     m_label = nullptr;
     m_subSprite = nullptr;
     m_subBGSprite = nullptr;
-    m_BGSprite = nullptr;
+    m_bgSprite = nullptr;
 }
 #endif
