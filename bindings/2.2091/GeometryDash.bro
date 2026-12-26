@@ -17502,7 +17502,7 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     SFXInfoObject* getCustomSFXFolderForID(int sfxID);
     std::string getCustomSFXFolderPath(int sfxID, bool startAtParent);
     std::string getCustomSFXLocationText(SFXInfoObject*) = win 0x487120, imac 0x6530d0, m1 0x58d91c, ios 0x1d759c;
-    SFXInfoObject* getCustomSFXObject(int sfxID) = win inline, imac inline, m1 inline, ios inline;
+    SFXInfoObject* getCustomSFXObject(int sfxID) = win inline, imac 0x651c80, m1 0x58c468, ios 0x1d6764;
     std::string getCustomSFXRawPath(SFXInfoObject* object) = win 0x486d70, imac 0x652d90, m1 0x58d5a8;
     SFXFolderObject* getCustomSFXRoot() = win 0x485a30, imac 0x6514e0, m1 0x58bcc8, ios 0x1d631c;
     cocos2d::CCObject* getDLObject(char const* id) = win 0x3c560, imac 0x64b770, m1 0x586644, ios 0x1d2e78;
@@ -17547,14 +17547,14 @@ class MusicDownloadManager : cocos2d::CCNode, PlatformDownloadDelegate {
     void loadSongInfoFailed(int id, GJSongError errorCode) = win 0x493eb0, imac 0x64c010, m1 0x586eb8, ios 0x1d3364;
     void loadSongInfoFinished(SongInfoObject* object) = win 0x493e30, imac 0x64bf70, m1 0x586e1c, ios 0x1d32f8;
     int mintCustomSFXID() = win inline, imac inline, m1 inline, ios 0x1d68f0;
-    bool moveCustomSFXObject(int, int) = win 0x489ec0;
+    bool moveCustomSFXObject(int, int) = win 0x489ec0, imac 0x656e40, m1 0x591160, ios 0x1d989c;
     void musicActionFailed(GJMusicAction action) = win 0x4940b0, imac 0x658dc0, m1 0x592ff8, ios 0x1dab94;
     void musicActionFinished(GJMusicAction action) = win 0x494030, imac 0x658e30, m1 0x593064;
     std::string nameForTagID(int id) = win inline, imac 0x65eb00, m1 0x5982c4;
     void newsImageDownloaded(std::string imageKey) = imac 0x664030, m1 0x59ce2c;
     void newsImageFailed(std::string imageKey) = win 0x494130, imac 0x663f60, m1 0x59cd58;
-    void noteSFXUsed(int, int) = win 0x484d90;
-    void noteSongUsed(int songID);
+    void noteSFXUsed(int sfxID, int customSFXID) = win 0x484d90, imac 0x650a00, m1 0x58b204, ios 0x1d5c9c;
+    void noteSongUsed(int songID) = win inline, imac 0x650f40, m1 0x58b710, ios 0x1d5fe4;
     void onDownloadMusicLibraryCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x48cd40, imac 0x65a3c0, m1 0x594428, ios 0x1dbb48;
     void onDownloadNewsFeedCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x491d80, imac 0x6614d0, m1 0x59a90c, ios 0x1e0334;
     void onDownloadNewsImageCompleted(cocos2d::extension::CCHttpClient* client, cocos2d::extension::CCHttpResponse* response) = win 0x4938e0, imac 0x663b10, m1 0x59c98c;

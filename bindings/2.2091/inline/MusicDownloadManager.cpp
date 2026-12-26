@@ -257,6 +257,11 @@ cocos2d::CCArray* MusicDownloadManager::getAllSongs() {
     return ret;
 }
 
+SFXInfoObject* MusicDownloadManager::getCustomSFXObject(int id) {
+    if (!m_customSFXObjects) return nullptr;
+    return static_cast<SFXInfoObject*>(m_customSFXObjects->objectForKey(id));
+}
+
 int MusicDownloadManager::getDownloadProgress(int id) {
     if (auto dlObject = static_cast<cocos2d::extension::CCHttpRequest*>(this->getDLObject(this->getSongDownloadKey(id)))) {
         return dlObject->getDownloadProgress();
@@ -313,6 +318,21 @@ void MusicDownloadManager::limitDownloadedSongs() {
 
 std::string MusicDownloadManager::nameForTagID(int id) {
     return m_musicTags.count(id) ? m_musicTags[id] : "";
+}
+
+void MusicDownloadManager::noteSongUsed(int songID) {
+    if (songID < 1) {
+        return;
+    }
+
+    m_recentSongs.erase(std::remove(m_recentSongs.begin(), m_recentSongs.end(), songID), m_recentSongs.end());
+    m_recentSongs.insert(m_recentSongs.begin(), songID);
+
+    if (m_recentSongs.size() > 20) {
+        m_recentSongs.resize(20);
+    }
+
+    ++m_songUseCounts[songID];
 }
 
 /*std::string MusicDownloadManager::pathForNewsImage(std::string imageKey) {
@@ -381,11 +401,6 @@ int MusicDownloadManager::mintCustomSFXID() {
 #endif
 
 #ifndef GEODE_IS_ANDROID
-SFXInfoObject* MusicDownloadManager::getCustomSFXObject(int id) {
-    if (!m_customSFXObjects) return nullptr;
-    return m_customSFXObjects->objectForKey(id);
-}
-
 bool MusicDownloadManager::isNewsFeedLoaded() {
     return this->m_newsFeedVersion != this->m_latestNewsID;
 }
