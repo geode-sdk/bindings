@@ -77,6 +77,12 @@ void CustomSongWidget::downloadFailed() {
     this->updateSongInfo();
 }
 
+void CustomSongWidget::setMultiAssetFilesize(int totalBytes, int uploadLimit) {
+    m_totalBytes = totalBytes;
+    m_uploadLimit = uploadLimit;
+    this->updateMultiAssetInfo(false);
+}
+
 void CustomSongWidget::updateLengthMod(float lengthMod) {
     this->m_lengthMod = lengthMod;
     this->updateSongInfo();

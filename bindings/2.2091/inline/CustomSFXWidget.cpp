@@ -68,3 +68,12 @@ void CustomSFXWidget::updateSFXObject(SFXInfoObject* object) {
 #if defined(GEODE_IS_IOS)
 #endif
 
+#if defined(GEODE_IS_MACOS)
+float CustomSFXWidget::infoBtnWidth() {
+    if (m_infoButton) {
+        auto image = m_infoButton->getNormalImage();
+        return image->getContentWidth() * image->getScale() + 6.0;
+    }
+    return 0.0;
+}
+#endif
