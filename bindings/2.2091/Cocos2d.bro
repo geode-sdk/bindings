@@ -2169,10 +2169,9 @@ class cocos2d::CCApplicationProtocol {
     virtual void trySaveGame(bool);
     virtual void gameDidSave();
     virtual void setAnimationInterval(double interval);
-    virtual ccLanguageType getCurrentLanguage();
-    virtual TargetPlatform getTargetPlatform();
+    virtual cocos2d::ccLanguageType getCurrentLanguage();
+    virtual cocos2d::TargetPlatform getTargetPlatform();
     virtual void openURL(const char* url);
-
 }
 
 [[link(win, android)]]
