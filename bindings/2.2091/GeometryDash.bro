@@ -5388,13 +5388,13 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     int editorLayerForArray(cocos2d::CCArray* objects, bool layer2) = win 0x1b5350, imac 0xc600, m1 0xad80, ios 0x473f48;
     void enableButton(CreateMenuItem* button) = win 0x1adb90, imac 0xd5a0, m1 0xbc54, ios 0x47488c;
     void findObject(int, bool, int) = win 0x1c8dd0, imac 0x5b96d0, m1 0x50639c, ios 0x1a680c;
-    bool findPassesFilters(GameObject*) = win 0x1c8a30, ios 0x1a6778;
+    bool findPassesFilters(GameObject* object) = win 0x1c8a30, imac 0x5b9640, m1 0x506300, ios 0x1a6778;
     void findSnapObject(cocos2d::CCArray* objects, float offset) = win 0x1bf500, imac 0x1a400, m1 0x170c0, ios 0x47cff8;
     void findSnapObject(cocos2d::CCPoint position, float offset) = win 0x1bf400, imac 0x1a2f0, m1 0x16fa8, ios 0x47cee8;
     void findTriggerTest() = win inline, imac 0x16580, m1 0x13fd8, ios inline;
     void finishTouchDelay() = win 0x1bfe90, imac 0x609c60, m1 0x549ebc, ios 0x161008;
-    void flipObjectsX(cocos2d::CCArray* objects) = win 0x1fff00, ios 0x15d86c;
-    void flipObjectsY(cocos2d::CCArray* objects) = win 0x2000f0, ios 0x15d9f4;
+    void flipObjectsX(cocos2d::CCArray* objects) = win 0x1fff00, imac 0x60f130, m1 0x54e2a4, ios 0x15d86c;
+    void flipObjectsY(cocos2d::CCArray* objects) = win 0x2000f0, imac 0x60f300, m1 0x54e444, ios 0x15d9f4;
     CCMenuItemSpriteExtra* getButton(char const* text, int width, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu) = win inline, imac 0xd790, m1 0xbe94, ios inline;
     CreateMenuItem* getCreateBtn(int id, int bg) = win 0x1f1390, imac 0x637ee0, m1 0x574884, ios 0x1843dc;
     CreateMenuItem* getCreateMenuItemButton(cocos2d::CCSprite* sprite, cocos2d::SEL_MenuHandler selector, cocos2d::CCMenu* menu, float scale, int background, cocos2d::CCPoint offset) = win inline, imac 0xda50, m1 0xc184, ios 0x474c4c;
@@ -5470,7 +5470,7 @@ class EditorUI : cocos2d::CCLayer, FLAlertLayerProtocol, ColorSelectDelegate, GJ
     void onResetSpecialFilter(cocos2d::CCObject* sender) = win 0x1b19c0, imac 0x10770, m1 0xed38, ios 0x476b88;
     void onSelectBuildTab(cocos2d::CCObject* sender) = win 0x1b56c0;
     void onSettings(cocos2d::CCObject* sender) = win 0x1ac4f0, imac 0x92c0, m1 0x828c, ios 0x471bbc;
-    void onShowUIBtn(cocos2d::CCObject* sender) = win 0x1b3d10, imac 0xb5b0, m1 0x9e6c;
+    void onShowUIBtn(cocos2d::CCObject* sender) = win 0x1b3d10, imac 0xb5b0, m1 0x9e6c, ios 0x4734b8;
     void onStickyToggle(cocos2d::CCObject* sender) = win 0x1b5020, imac 0x8b70, m1 0x7c08, ios 0x47165c;
     void onStopPlaytest(cocos2d::CCObject* sender) = win 0x1b4990, imac 0x8950, m1 0x7a28, ios 0x4715a8;
     void onTargetIDChange(int change) = win 0x1beea0, imac 0x1a000, m1 0x16cb4, ios 0x47cd4c;
