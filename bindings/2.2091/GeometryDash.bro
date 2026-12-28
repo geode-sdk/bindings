@@ -20700,11 +20700,11 @@ class SecretLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol {
 
 [[link(android)]]
 class SecretLayer2 : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol, DialogDelegate {
-    SecretLayer2() = inline;
+    SecretLayer2() = win inline, imac inline, m1 inline, ios 0x3AE798;
     ~SecretLayer2() = win inline, imac 0x495d00, m1 0x3fe384, ios 0x3a638c;
 
-    static SecretLayer2* create() = win inline, imac 0x496040, m1 0x3fe5c8;
-    static cocos2d::CCScene* scene() = win 0x577ca0, imac 0x496000, m1 0x3fe584;
+    static SecretLayer2* create() = win inline, imac 0x496040, m1 0x3fe5c8, ios 0x3a6408;
+    static cocos2d::CCScene* scene() = win 0x577ca0, imac 0x496000, m1 0x3fe584, ios 0x3a63C4;
 
     virtual bool init() = win 0x577e20, imac 0x496170, m1 0x3fe6b0, ios 0x3a647c;
     virtual void onExit() = win 0x57f4f0, imac 0x49c130, m1 0x404228, ios 0x3aa8ac;
