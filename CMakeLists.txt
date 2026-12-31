@@ -18,6 +18,18 @@ option(
 	OFF
 )
 
+if (GEODE_COMP_GD_VERSION LESS 22090)
+	set(BINDINGS_ENABLE_GDSTL_DEFAULT ON)
+else()
+	set(BINDINGS_ENABLE_GDSTL_DEFAULT OFF)
+endif()
+
+option(
+	BINDINGS_ENABLE_GDSTL
+	"Imports the gdstl header. Required for building on Geode versions prior to v6."
+	${BINDINGS_ENABLE_GDSTL_DEFAULT}
+)
+
 if (NOT GEODE_BINDINGS_PATH)
 	set(GEODE_BINDINGS_PATH ${CMAKE_CURRENT_SOURCE_DIR}/bindings/${GEODE_GD_VERSION})
 endif()
@@ -208,10 +220,16 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     UNITY_BUILD_BATCH_SIZE 128
 )
 
-if (NOT BINDINGS_VERSIONED_ONLY)
-	target_include_directories(${PROJECT_NAME} ${GEODE_INCLUDE_SYSTEM_SPECIFIER} PUBLIC
-		${CMAKE_CURRENT_SOURCE_DIR}/bindings/include
-	)
+target_include_directories(${PROJECT_NAME} ${GEODE_INCLUDE_SYSTEM_SPECIFIER} PUBLIC
+	${CMAKE_CURRENT_SOURCE_DIR}/bindings/include
+)
+
+if (BINDINGS_VERSIONED_ONLY)
+	target_compile_definitions(${PROJECT_NAME} PUBLIC -DBINDINGS_VERSIONED_ONLY=1)
+endif()
+
+if (BINDINGS_ENABLE_GDSTL)
+	target_compile_definitions(${PROJECT_NAME} PUBLIC -DBINDINGS_ENABLE_GDSTL=1)
 endif()
 
 set_target_properties(${PROJECT_NAME} PROPERTIES CXX_VISIBILITY_PRESET hidden)

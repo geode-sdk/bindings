@@ -9,6 +9,11 @@ namespace { namespace format_strings {
 
     constexpr char const* class_includes = R"GEN(#pragma once
 #include <Geode/platform/platform.hpp>
+#ifdef BINDINGS_ENABLE_GDSTL
+#include <Geode/c++stl/gdstdlib.hpp>
+#include <cocos2d.h>
+#include <cocos-ext.h>
+#endif
 #include <Geode/GeneratedPredeclare.hpp>
 #include <Geode/Enums.hpp>
 #include <Geode/modify/Codegen.hpp>

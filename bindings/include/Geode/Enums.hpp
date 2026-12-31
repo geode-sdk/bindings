@@ -1,5 +1,7 @@
 #pragma once
 
+#ifndef BINDINGS_VERSIONED_ONLY
+
 // Needed for GEODE_IS_MACOS
 #include <Geode/platform/cplatform.h>
 
@@ -1764,4 +1766,6 @@ enum class LeaderboardState {
     Creator = 3,
     Friends = 4,
 };
+#endif
+
 #endif
