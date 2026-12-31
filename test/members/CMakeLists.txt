@@ -67,6 +67,7 @@ elseif (GEODE_TARGET_PLATFORM STREQUAL "Android64")
 		${GEODE_LOADER_PATH}/include/link/android64/libcocos2dcpp.so
 		${GEODE_LOADER_PATH}/include/link/android64/libfmod.so
 		GLESv2
+		log
 	)
 
 	target_sources(${PROJECT_NAME} PRIVATE ${GEODE_GD_VERSION}/Android64.cpp)
@@ -84,6 +85,7 @@ elseif (GEODE_TARGET_PLATFORM STREQUAL "Android32")
 		${GEODE_LOADER_PATH}/include/link/android32/libcocos2dcpp.so
 		${GEODE_LOADER_PATH}/include/link/android32/libfmod.so
 		GLESv2
+		log
 	)
 
 	target_sources(${PROJECT_NAME} PRIVATE ${GEODE_GD_VERSION}/Android32.cpp)
