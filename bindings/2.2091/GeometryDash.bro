@@ -16149,7 +16149,7 @@ class LevelSelectLayer : cocos2d::CCLayer, BoomScrollLayerDelegate, DynamicScrol
     cocos2d::ccColor3B colorForPage(int page) = win 0x442960, imac 0x422070, m1 0x399c60;
     cocos2d::ccColor3B getColorValue(int page1, int page2, float progress) = win inline, imac 0x421dc0, m1 0x3999bc;
     bool init(int page) = win 0x4416a0, imac 0x41f370, m1 0x39707c, ios 0x4821b8;
-    void onBack(cocos2d::CCObject* sender) = win 0x442e20, imac 0x420250, m1 0x397e08;
+    void onBack(cocos2d::CCObject* sender) = win 0x442e20, imac 0x420250, m1 0x397e08, ios 0x482c34;
     void onDeathTracker(cocos2d::CCObject* sender) = win 0x443010, imac 0x4202c0, m1 0x397e6c;
     void onDownload(cocos2d::CCObject* sender) = win 0x442550, imac 0x4201a0, m1 0x397d50, ios 0x482b7c;
     void onInfo(cocos2d::CCObject* sender) = win 0x442fa0, imac 0x4202a0, m1 0x397e50;
