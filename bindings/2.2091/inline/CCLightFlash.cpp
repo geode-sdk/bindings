@@ -6,7 +6,7 @@
 CCLightFlash::CCLightFlash() {
     m_lightStripArray = nullptr;
     m_layerColor = nullptr;
-    m_dontFadeOut = false;
+    m_showScreenFlash = false;
     m_mainLayer = nullptr;
     m_layerColorZOrder = 0;
 }
