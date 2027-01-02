@@ -11671,7 +11671,7 @@ class GJGameState {
     void stopTweenAction(int action) = win inline, imac 0xea170, m1 0xcbee0, ios inline;
     void tweenValue(float from, float to, int action, float duration, int easing, float rate, int uniqueID, int controlID) = win 0x30b2b0, imac 0xea0c0, m1 0xcbe44, ios 0x27409c;
     void updateTweenAction(float value, int action) = win inline, imac 0xea5f0, m1 0xcc270;
-    void updateTweenActions(float tweenValue) = win 0x30b400, imac 0xea310, m1 0xcc078;
+    void updateTweenActions(float tweenValue) = win 0x30b400, imac 0xea310, m1 0xcc078, ios 0x2741d4;
 
     float m_cameraZoom;
     float m_targetCameraZoom;
