@@ -16,6 +16,24 @@
     } while (0);
 #endif
 
+#ifndef GEODE_MODIFY_WARN_NO_REF
+#if defined(__clang__) && !defined(GEODE_IGNORE_NO_REF)
+#define GEODE_MODIFY_WARN_NO_REF(ClassName_, FunctionName_, ...)                                                  \
+    do {                                                                                                          \
+        static auto constexpr different = Unique::different<                                                      \
+            Resolve<__VA_ARGS__>::func(&Base::FunctionName_),                                                     \
+            Resolve<__VA_ARGS__>::func(&Derived::FunctionName_)                                                   \
+        >();                                                                                                      \
+        static_assert(!different,                                                                                 \
+            "Function " #ClassName_ "::" #FunctionName_ " is not referenced on this platform. Your hook will "    \
+            "not be called by Geometry Dash. Define GEODE_IGNORE_NO_REF to override (not recommended)."           \
+        );                                                                                                        \
+    } while (0);
+#else
+#define GEODE_MODIFY_WARN_NO_REF(ClassName_, FunctionName_, ...)
+#endif
+#endif
+
 #ifndef GEODE_BINDINGS_CONCAT
 #define GEODE_BINDINGS_CONCAT_IMPL(x, y) x##y
 #define GEODE_BINDINGS_CONCAT(x, y) GEODE_BINDINGS_CONCAT_IMPL(x, y)

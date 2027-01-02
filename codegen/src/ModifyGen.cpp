@@ -50,6 +50,9 @@ namespace geode::modifier {{
         constexpr char const* apply_destructor = R"GEN(
 			GEODE_APPLY_MODIFY_FOR_DESTRUCTOR({address_inline}, {function_convention}, {class_name}))GEN";
 
+        constexpr char const* warn_no_ref_function = R"GEN(
+			GEODE_MODIFY_WARN_NO_REF({class_name}, {function_name}, {parameter_types}))GEN";
+
         constexpr char const* apply_error = R"GEN(
 			GEODE_APPLY_MODIFY_FOR_FUNCTION_ERROR({class_name}, {function_name}, {comma_parameter_types}))GEN";
 
@@ -191,7 +194,10 @@ std::string generateModifyHeader(Root const& root, std::filesystem::path const& 
                 // allow bound functions (including ctors/dtors)
                 switch (fn->prototype.type) {
                     case FunctionType::Normal:
-                        format_string = format_strings::apply_function;
+                        if (codegen::isNoRef(fn->prototype)) {
+                            format_string += format_strings::warn_no_ref_function;
+                        }
+                        format_string += format_strings::apply_function;
                         break;
                     case FunctionType::Ctor:
                         format_string = format_strings::apply_constructor;
