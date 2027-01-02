@@ -7793,7 +7793,7 @@ class GameLevelManager : cocos2d::CCNode {
     void parseRestoreData(std::string str) = win inline, imac 0x581310, m1 0x4d2fc4, ios inline;
     void performNetworkTest() = win inline, imac 0x51bde0, m1 0x4769a0;
     void ProcessHttpRequest(std::string endpoint, std::string params, std::string tag, GJHttpType httpType) = win 0x2192d0, imac 0x51c140, m1 0x476d14, ios 0x912e0;
-    void processOnDownloadLevelCompleted(std::string response, std::string tag, bool update) = win 0x232220;
+    void processOnDownloadLevelCompleted(std::string response, std::string tag, bool update) = win 0x232220, imac 0x55f180, m1 0x4b32c4, ios 0xb9b2c;
     void prunePlatformerJournalKeys(std::vector<std::pair<std::string, int>> const& keys) = win 0x223eb0;
     void purgeFriendRequestSearchCache(bool, int) = win 0x2583d0;
     void purgeUnusedLevels() = win 0x222670, imac 0x54b9e0, m1 0x4a1800;
@@ -20700,11 +20700,11 @@ class SecretLayer : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol {
 
 [[link(android)]]
 class SecretLayer2 : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol, DialogDelegate {
-    SecretLayer2() = inline;
+    SecretLayer2() = win inline, imac inline, m1 inline, ios 0x3AE798;
     ~SecretLayer2() = win inline, imac 0x495d00, m1 0x3fe384, ios 0x3a638c;
 
-    static SecretLayer2* create() = win inline, imac 0x496040, m1 0x3fe5c8;
-    static cocos2d::CCScene* scene() = win 0x577ca0, imac 0x496000, m1 0x3fe584;
+    static SecretLayer2* create() = win inline, imac 0x496040, m1 0x3fe5c8, ios 0x3a6408;
+    static cocos2d::CCScene* scene() = win 0x577ca0, imac 0x496000, m1 0x3fe584, ios 0x3a63C4;
 
     virtual bool init() = win 0x577e20, imac 0x496170, m1 0x3fe6b0, ios 0x3a647c;
     virtual void onExit() = win 0x57f4f0, imac 0x49c130, m1 0x404228, ios 0x3aa8ac;
@@ -20720,7 +20720,7 @@ class SecretLayer2 : cocos2d::CCLayer, TextInputDelegate, FLAlertLayerProtocol, 
     std::string getMessage() = win 0x57d040;
     std::string getThreadMessage() = win 0x57d1b0, imac 0x49bb00, m1 0x403b90;
     cocos2d::CCNode* nodeWithTag(int tag) = win inline, imac 0x496ff0, m1 0x3ff4f0, ios inline;
-    void onBack(cocos2d::CCObject* sender) = win 0x57f430, imac 0x497390, m1 0x3ff84c;
+    void onBack(cocos2d::CCObject* sender) = win 0x57f430, imac 0x497390, m1 0x3ff84c, ios 0x3a7408;
     void onDoor(cocos2d::CCObject* sender) = win 0x57a3e0, imac 0x498ae0, m1 0x400d1c, ios 0x3a863c;
     void onSecretLevel(cocos2d::CCObject* sender) = win 0x57a130, imac 0x498d10, m1 0x400f78, ios 0x3a8808;
     void onSubmit(cocos2d::CCObject* sender) = win 0x57ad00, imac 0x497400, m1 0x3ff8c0, ios 0x3a747c;
