@@ -7095,8 +7095,8 @@ class FollowRewardPage : FLAlertLayer, FLAlertLayerProtocol, GameRateDelegate, R
 
     void onClose(cocos2d::CCObject* sender) = win 0x99f60, imac 0x40d550, m1 0x386498;
     void onRewardedVideo(cocos2d::CCObject* sender);
-    void onSpecialItem(cocos2d::CCObject* sender) = win 0x20d720, imac 0x40d580, m1 0x3864d4;
-    void switchToOpenedState(CCMenuItemSpriteExtra* button) = win 0x20eb90, imac 0x40dbe0, m1 0x386afc;
+    void onSpecialItem(cocos2d::CCObject* sender) = win 0x20d720, imac 0x40d580, m1 0x3864d4, ios 0x4a7ad4;
+    void switchToOpenedState(CCMenuItemSpriteExtra* button) = win 0x20eb90, imac 0x40dbe0, m1 0x386afc, ios 0x4a8030;
 
     cocos2d::CCArray* m_chests;
     bool m_videoPlaying;
@@ -8172,7 +8172,7 @@ class GameManager : GManager {
     int framesForAnimation(int objectID) = win inline, imac 0x247b50, m1 0x1f14cc, ios inline;
     float frameTimeForAnimation(int objectID) = win inline, imac 0x247b80, m1 0x1f14fc, ios inline;
     bool friendRequestsRestricted();
-    int generateSecretNumber() = win 0x281680, imac 0x36ff10, m1 0x2fce58;
+    int generateSecretNumber() = win 0x281680, imac 0x36ff10, m1 0x2fce58, ios 0x3b75f0;
     const char* getBGTexture(int index) = win inline, imac 0x36cf00, m1 0x2fa224, ios 0x3b5a0c;
     LevelEditorLayer* getEditorLayer() = inline;
     const char* getFontFile(int index) = win inline, imac 0x36c4b0, m1 0x2f9758;
