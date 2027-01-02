@@ -8741,7 +8741,7 @@ class GameObject : CCSpritePlus {
     cocos2d::CCRect getOuterObjectRect() = win inline, imac 0x68d0a0, m1 0x5ad1d8, ios inline;
     int getParentMode() = win 0x297b80, imac 0x68e870, m1 0x5ae8a4, ios 0x2f943c;
     GJSpriteColor* getRelativeSpriteColor(int type) = win 0x29e9c0, imac 0x69b7c0, m1 0x5b9864, ios 0x2ff050;
-    cocos2d::CCPoint getScalePosDelta() = win 0x2995e0, imac 0x68f9d0, m1 0x5afbd8;
+    cocos2d::CCPoint getScalePosDelta() = win 0x2995e0, imac 0x68f9d0, m1 0x5afbd8, ios 0x2fa450;
     GJSpriteColor* getSecondaryColor() = win inline, imac 0x69b740, m1 0x5b97f4, ios 0x2fefe0;
     int getSecondaryColorMode() = win inline, imac 0x691370, m1 0x5b1404, ios 0x2fb234;
     float getSlopeAngle() = win inline, imac 0x68f950, m1 0x5afb54;
