@@ -257,6 +257,11 @@ cocos2d::CCArray* MusicDownloadManager::getAllSongs() {
     return ret;
 }
 
+SFXInfoObject* MusicDownloadManager::getCustomSFXObject(int id) {
+    if (!m_customSFXObjects) return nullptr;
+    return static_cast<SFXInfoObject*>(m_customSFXObjects->objectForKey(id));
+}
+
 int MusicDownloadManager::getDownloadProgress(int id) {
     if (auto dlObject = static_cast<cocos2d::extension::CCHttpRequest*>(this->getDLObject(this->getSongDownloadKey(id)))) {
         return dlObject->getDownloadProgress();
@@ -285,6 +290,18 @@ void MusicDownloadManager::incrementPriorityForSong(int id) {
     }
 }
 
+bool MusicDownloadManager::isCustomSFXFavorite(int sfxID) {
+    return m_favoriteCustomSFX.find(sfxID) != m_favoriteCustomSFX.end();
+}
+
+bool MusicDownloadManager::isMusicFavorite(int songID) {
+    return m_favoriteSongs.find(songID) != m_favoriteSongs.end();
+}
+
+bool MusicDownloadManager::isSFXFavorite(int sfxID) {
+    return m_favoriteSFX.find(sfxID) != m_favoriteSFX.end();
+}
+
 void MusicDownloadManager::limitDownloadedSongs() {
     auto gameManager = GameManager::sharedState();
     auto menuSongID = gameManager->m_customMenuSongID;
@@ -301,6 +318,21 @@ void MusicDownloadManager::limitDownloadedSongs() {
 
 std::string MusicDownloadManager::nameForTagID(int id) {
     return m_musicTags.count(id) ? m_musicTags[id] : "";
+}
+
+void MusicDownloadManager::noteSongUsed(int songID) {
+    if (songID < 1) {
+        return;
+    }
+
+    m_recentSongs.erase(std::remove(m_recentSongs.begin(), m_recentSongs.end(), songID), m_recentSongs.end());
+    m_recentSongs.insert(m_recentSongs.begin(), songID);
+
+    if (m_recentSongs.size() > 20) {
+        m_recentSongs.resize(20);
+    }
+
+    ++m_songUseCounts[songID];
 }
 
 /*std::string MusicDownloadManager::pathForNewsImage(std::string imageKey) {
@@ -324,6 +356,27 @@ void MusicDownloadManager::storeSFXInfoObject(SFXInfoObject* object) {
     }
 }
 
+void MusicDownloadManager::toggleCustomSFXFavorite(int sfxID) {
+    if (sfxID < 2 || m_favoriteCustomSFX.erase(sfxID) > 0) {
+        return;
+    }
+    m_favoriteCustomSFX.insert(sfxID);
+}
+
+void MusicDownloadManager::toggleMusicFavorite(int songID) {
+    if (songID < 1 || m_favoriteSongs.erase(songID) > 0) {
+        return;
+    }
+    m_favoriteSongs.insert(songID);
+}
+
+void MusicDownloadManager::toggleSFXFavorite(int sfxID) {
+    if (sfxID < 1 || m_favoriteSFX.erase(sfxID) > 0) {
+        return;
+    }
+    m_favoriteSFX.insert(sfxID);
+}
+
 void MusicDownloadManager::tryLoadLibraries() {
     if (m_triedToLoadLibraries) return;
     m_triedToLoadLibraries = true;
@@ -333,6 +386,18 @@ void MusicDownloadManager::tryLoadLibraries() {
 #endif
 
 #if defined(GEODE_IS_IOS)
+#endif
+
+#if defined(GEODE_IS_WINDOWS) || defined(GEODE_IS_MACOS)
+int MusicDownloadManager::mintCustomSFXID() {
+    int id = m_nextCustomSFXID;
+    while (getCustomSFXObject(id) != nullptr) {
+        id++;
+        m_nextCustomSFXID = id;
+    }
+    m_nextCustomSFXID = id + 1;
+    return id;
+}
 #endif
 
 #ifndef GEODE_IS_ANDROID
